@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>라피끄 (رفيق · JejuHufs) 최종 소개서</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      --ink: #1a1c20;
+      --muted: #53565e;
+      --subtle: #7c808a;
+      --canvas: #ffffff;
+      --tint: #f4f5f8;
+      --stone: #eff2f5;
+      --hairline: #e2e5ec;
+      --accent: #c24914;
+      --accent-soft: #fcefe9;
+      --blue: #0066cc;
+      --blue-soft: #eaf3fc;
+      --red: #c61f26;
+      --red-soft: #fdf1f1;
+      --amber: #8f5c00;
+      --amber-soft: #fcf6e8;
+      --green: #146c43;
+      --green-soft: #ecf8f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e9ecef;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-size: 9.8pt;
+      line-height: 1.54;
+      word-break: keep-all;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .ar { font-family: "IBM Plex Sans Arabic", sans-serif; unicode-bidi: isolate; line-height: 1.65; }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: var(--canvas);
+      margin: 0 auto;
+      padding: 16mm 17mm 15mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+      overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 14px;
+      font-size: 8.3pt;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .page-foot {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 9px;
+      border-top: 1px solid var(--hairline);
+      font-size: 7.8pt;
+      color: var(--subtle);
+    }
+    .cover-hero {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 6mm 0 5mm;
+    }
+    .cover-mascot {
+      width: 86px;
+      height: 86px;
+      border-radius: 22px;
+      background: var(--tint);
+      border: 1px solid var(--hairline);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .cover-mascot img { width: 70px; height: 70px; }
+    .cover-title { margin: 0; font-size: 26pt; font-weight: 800; letter-spacing: -0.035em; line-height: 1.15; }
+    .cover-title span { color: var(--accent); font-weight: 700; margin-left: 8px; }
+    .cover-sub { margin: 6px 0 0; font-size: 11.2pt; color: var(--muted); font-weight: 500; }
+    .oneliner {
+      background: var(--tint);
+      border-radius: 13px;
+      padding: 13px 16px;
+      margin: 3mm 0 5mm;
+      font-size: 10pt;
+      line-height: 1.58;
+    }
+    .oneliner strong { color: var(--accent); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 5mm; }
+    .kpi-card { border: 1px solid var(--hairline); border-radius: 12px; padding: 11px 12px; background: var(--canvas); }
+    .kpi-val { font-size: 15.5pt; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .kpi-label { margin-top: 3px; font-size: 7.8pt; color: var(--muted); line-height: 1.38; }
+    h2 { margin: 0 0 9px; font-size: 13.5pt; font-weight: 700; letter-spacing: -0.025em; }
+    h3 { margin: 0 0 5px; font-size: 10.2pt; font-weight: 700; letter-spacing: -0.015em; }
+    table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+    th, td { text-align: left; padding: 6.5px 9px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+    th { background: var(--tint); color: var(--muted); font-weight: 700; font-size: 8.2pt; }
+    tr.hl td { background: var(--accent-soft); font-weight: 600; }
+    .three-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .box { border: 1px solid var(--hairline); border-radius: 13px; padding: 12px 13px; background: var(--tint); font-size: 8.7pt; }
+    .box p { margin: 4px 0 0; color: var(--muted); }
+    .pill { display: inline-block; font-size: 7.5pt; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
+    .pill.accent { background: var(--accent-soft); color: var(--accent); }
+    .pill.blue { background: var(--blue-soft); color: var(--blue); }
+    .pill.green { background: var(--green-soft); color: var(--green); }
+    .pill.red { background: var(--red-soft); color: var(--red); }
+    .pill.amber { background: var(--amber-soft); color: var(--amber); }
+    .scenario-box { border: 1px solid var(--hairline); border-radius: 14px; padding: 14px 16px; margin-bottom: 13px; }
+    .chat-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 9px; }
+    .chat-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 11px; font-size: 9pt; }
+    .chat-row.tourist { background: var(--tint); }
+    .chat-row.jeju { background: var(--stone); }
+    .chat-row.merchant { background: #1a1c20; color: #f4f5f8; }
+    .chat-row.safe { background: var(--green-soft); color: var(--green); }
+    .role-tag { font-size: 7.4pt; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(0,0,0,0.08); white-space: nowrap; flex-shrink: 0; }
+    .chat-row.merchant .role-tag { background: rgba(255,255,255,0.16); color: #fff; }
+    .chat-row.safe .role-tag { background: rgba(20,108,67,0.14); color: var(--green); }
+    .two-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 13px; }
+    .card { border: 1px solid var(--hairline); border-radius: 12px; padding: 11px 13px; font-size: 8.7pt; }
+    .card p { margin: 4px 0 0; color: var(--muted); }
+    .dict-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .dict-item { border: 1px solid var(--hairline); border-radius: 10px; padding: 8px 10px; font-size: 8.2pt; }
+    .dict-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8.2pt; background: var(--stone); padding: 1px 4px; border-radius: 4px; }
+    .live-banner {
+      background: #1a1c20;
+      color: #f4f5f8;
+      border-radius: 13px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 9pt;
+    }
+    .live-banner strong { color: #f4915e; }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER & PROBLEM -->
+  <section class="page">
+    <div>
+      <div class="page-head">
+        <span>라피끄 (Rafiq · JejuHufs) 최종 통합 소개서</span>
+        <span>JEJU CONNECT · Global JEJU (2026-12-29)</span>
+      </div>
+
+      <div class="cover-hero">
+        <div class="cover-mascot">
+          <img src="../src/jejuhufs/web/static/assets/hareubang.svg" alt="제주 길동무 돌하르방 라피끄" />
+        </div>
+        <div>
+          <h1 class="cover-title">라피끄<span class="ar" dir="rtl">رفيق</span></h1>
+          <p class="cover-sub">무슬림 자유여행객을 위한 제주 길동무 AI — 먹기 · 사기 · 둘러보기</p>
+        </div>
+      </div>
+
+      <div class="oneliner">
+        <strong>'몸국'을 Body Soup으로, '제주화장품인증(JCC)'을 할랄 인증으로 혼동하지 않도록.</strong><br />
+        자체 파인튜닝 <strong>온디바이스 제주어 SLM</strong>과 <strong>제주 전용 RAG · 7개국 암미야 통번역</strong>을 결합해,
+        무슬림 자유여행객이 식당·매장·관광지에서 자기 기준으로 안심하고 제주를 즐기도록 돕는 실동작 웹 앱입니다.
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">$4,454</div>
+          <div class="kpi-label">GCC 방한객 1인 소비<br />전체 평균의 2.3배</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">85.79</div>
+          <div class="kpi-label">자체 Qwen3-0.6B 모델<br />봉인셋 chrF++ (누수 0%)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">389.5 MB</div>
+          <div class="kpi-label">온디바이스 4-bit MLX<br />오프라인 · API 비용 $0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">Live</div>
+          <div class="kpi-label">jejuhufs.vercel.app<br />실제 식당 6곳 · 7개국</div>
+        </div>
+      </div>
+
+      <h2>왜 지금 '라피끄'가 필요한가?</h2>
+      <div style="font-size:8.6pt; color:var(--muted); margin-bottom:10px;">
+        • 중동 방한객이 단체에서 여성·청년 개별여행(FIT)으로 전환 중이며, 무슬림 관광객 개선 1순위는 매 조사 <strong>음식</strong>(쿠키뉴스, 2024)<br />
+        • 제주 공식 포털 <strong>비짓제주(Visit Jeju) 언어 메뉴에 아랍어 부재</strong>(2026-12-28 확인) · 제주도 제주어 AI 도입 추진(파이낸셜뉴스, 2026)
+      </div>
+
+      <table>
+        <thead>
+          <tr><th style="width:24%;">기존 해결책</th><th style="width:26%;">잘하는 것</th><th style="width:50%;">제주 현장에서 남는 치명적 한계</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>일반 번역기</strong></td><td>표준어 텍스트 직역</td><td><code>몸국→Body Soup</code>·<code>빙떡→Ice Rice Cake</code> 오역, <code>수애·구살·객주리</code> 음역 누락</td></tr>
+          <tr><td><strong>비짓제주 / 할랄 지도</strong></td><td>일정 추천 · 인증 매장 목록</td><td>인증 매장이 도심에 극소수 편중 → 전통시장·노포·화장품 쇼핑 현장 미해결</td></tr>
+          <tr><td><strong>범용 생성형 AI</strong></td><td>일반 지식 설명</td><td>육지 레시피로 <code>고사리육개장</code> 소고기 환각, 조리 변수는 <em>"직원에 문의"</em> 유보</td></tr>
+          <tr class="hl"><td><strong>라피끄 (본 솔루션)</strong></td><td><strong>고르고 · 묻고 · 설명한다</strong></td><td><strong>제주 RAG + 온디바이스 제주어 SLM + 암미야 양방향 통역</strong>으로 현장 완결</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="page-foot">
+      <span>라피끄 (رفيق · JejuHufs) · 최종 통합본</span>
+      <span>1 / 5</span>
+    </div>
+  </section>
+
+  <!-- PAGE 2: THREE MOMENTS & LIVE SCENARIO -->
+  <section class="page">
+    <div>
+      <div class="page-head">
+        <span>세 가지 여행 순간 & 현장 실전 시나리오</span>
+        <span>라피끄 (رفيق)</span>
+      </div>
+
+      <h2>여행의 세 순간을 한 사람의 기준으로 연결합니다</h2>
+      <div class="three-grid">
+        <div class="box">
+          <span class="pill accent">핵심 구현 · 먹기 (80%)</span>
+          <h3>재료를 대신 묻습니다</h3>
+          <p>메뉴판 스캔 → 의심 재료 질문 자동 생성 → 사장님 제주 사투리 답변을 자체 SLM으로 해독해 7개국 암미야(RTL)로 전달.</p>
+        </div>
+        <div class="box">
+          <span class="pill blue">확장 구현 · 사기 JCC</span>
+          <h3>인증을 구분해 줍니다</h3>
+          <p>제주화장품인증(JCC)과 공식 할랄 인증을 분리 표시하고, 글리세린·콜라겐·에탄올을 묻는 3초 직원 질문 카드 제공.</p>
+        </div>
+        <div class="box">
+          <span class="pill green">확장 구현 · 둘러보기</span>
+          <h3>익숙한 이야기로 풉니다</h3>
+          <p>만장굴을 사우디 용암동굴 '움 지르산'에, 제주 해녀를 걸프 옛 진주잡이에 이어 1분 스토리와 현장 팁으로 설명.</p>
+        </div>
+      </div>
+
+      <div class="scenario-box">
+        <h3>대표 장면 · 먹기: 동문시장 국수집 '멸치국수' & 혼합 위험 답변 통제</h3>
+        <div class="chat-stack">
+          <div class="chat-row tourist">
+            <span class="role-tag">관광객 (걸프 암미야)</span>
+            <span class="ar" dir="rtl" lang="ar-SA" style="font-weight:600; flex:1; text-align:right;">هل المرقة فيها لحم أو عظم خنزير؟</span>
+          </div>
+          <div class="chat-row jeju">
+            <span class="role-tag">앱 → 사장님 (24px 카드)</span>
+            <span style="flex:1;"><strong>"사장님, 이 멸치국수 국물에 돗 육수(돼지 육수) 섞여 들엄수과?"</strong><br /><span style="font-size:8pt; color:var(--muted);">3초 터치 버튼(아니요 / 네 / 빼고 가능) + 한국어 음성 읽기(TTS) 동시 지원</span></span>
+          </div>
+          <div class="chat-row merchant">
+            <span class="role-tag">사장님 (제주 사투리 답변)</span>
+            <span style="flex:1;">"아니, 멸치랑 다시마만 놩 끓여신디 돗 육수 안 들엄수다!"</span>
+          </div>
+          <div class="chat-row safe">
+            <span class="role-tag">자체 SLM 해독 → 암미야</span>
+            <span style="flex:1; text-align:right;">
+              <span class="ar" dir="rtl" lang="ar-SA" style="font-weight:700; display:block;">صاحب المطعم أكد: ما فيه لحم خنزير ولا كحول طبخ — تقدر تطلب وأنت مرتاح!</span>
+              <span style="font-size:7.8pt;">해독된 표준어: 아니, 멸치랑 다시마만 넣어 끓였는데 돼지 육수 안 들어갑니다! → 보드 자동 갱신</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-grid">
+        <div class="card">
+          <h3>대표 장면 · 사기 (화장품 매장)</h3>
+          <p><strong>제주 녹차 크림(JCC)</strong> 선택 → <code>제주산 JCC: 확인됨</code> / <code>할랄 인증: 모름</code> 분리 표시 + 직원 카드 <em>"이 제품에 공식 할랄 인증이나 동물성 원료·에탄올 포함 정보가 있나요?"</em></p>
+        </div>
+        <div class="card">
+          <h3>대표 장면 · 둘러보기 (만장굴 · 해녀)</h3>
+          <p><strong>만장굴</strong> ↔ 사우디 <strong>움 지르산</strong> 용암동굴(내부 11~21℃·50분 팁) / <strong>제주 해녀</strong> ↔ 걸프 <strong>옛 진주잡이</strong>(기도 시간 동선 안내)를 7개국 구어체로 제공.</p>
+        </div>
+      </div>
+    </div>
+    <div class="page-foot">
+      <span>라피끄 (رفيق) · 3가지 여행 순간</span>
+      <span>2 / 5</span>
+    </div>
+  </section>
+
+  <!-- PAGE 3: TRUST PRINCIPLES, FALLBACKS & REAL 6 JEJU MENUS -->
+  <section class="page">
+    <div>
+      <div class="page-head">
+        <span>신뢰 원칙 · 현장 실패 대비책 · 실제 제주 식당 6곳 DB</span>
+        <span>라피끄 (رفيق)</span>
+      </div>
+
+      <h2>믿고 쓰게 하는 세 가지 안전 원칙</h2>
+      <div class="three-grid">
+        <div class="card">
+          <h3>① 할랄 여부를 단정하지 않습니다</h3>
+          <p>확인한 사실(돼지·육수·술 유무)만 보여주고 결정은 여행자가 합니다. 비인증 식당의 아랍어 <code>حلال</code> 단정은 CI 게이트에서 원천 차단.</p>
+        </div>
+        <div class="card">
+          <h3>② 모르면 모른다고 말합니다</h3>
+          <p>사진에 없는 변수는 추측하지 않고 주방 질문으로 넘깁니다. <em>"돼지는 없고 맛술 조금"</em> 같은 혼합 답변도 절 단위 분석으로 정확히 경고.</p>
+        </div>
+        <div class="card">
+          <h3>③ 국적으로 기준을 추측하지 않습니다</h3>
+          <p>종교 관련 기준은 완전한 선택 사항이며, 사용자가 원하는 확인 항목과 언어(7개국)를 직접 선택합니다.</p>
+        </div>
+      </div>
+
+      <h2>현장에서 잘 안 될 때도 준비했습니다</h2>
+      <table style="margin-bottom:14px;">
+        <thead>
+          <tr><th style="width:24%;">현장 돌발 상황</th><th style="width:46%;">라피끄 대비책</th><th style="width:30%;">구현 현황</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>현장이 시끄럽다</strong></td><td>24px 초대형 고대비 카드(<code>#merchantModal</code>)로 보여주기</td><td>구현·검수 완료</td></tr>
+          <tr><td><strong>상인이 바쁘다</strong></td><td>다시 조르지 않고 '다른 안전 후보 보기' 1탭 이동</td><td>구현·검수 완료</td></tr>
+          <tr><td><strong>제주말을 못 알아들었다</strong></td><td>추측 금지 → 3초 터치 버튼(<code>아니요 / 네 / 빼고 가능</code>)</td><td>구현·검수 완료</td></tr>
+          <tr><td><strong>인터넷이 끊겼다</strong></td><td>저장 질문 카드 + <strong>389.5MB 온디바이스 제주어 SLM</strong></td><td>모델 양자화 완료</td></tr>
+        </tbody>
+      </table>
+
+      <h2>실제 제주 식당 6곳 메뉴판 탑재 (테스터 1탭 비교)</h2>
+      <div class="dict-grid">
+        <div class="dict-item">
+          <div class="dict-head"><strong>우진해장국</strong><span class="pill red" style="margin:0;">적2 · 황1</span></div>
+          <span style="color:var(--muted);">고사리육개장·몸국(돼지) + 녹두빈대떡(기름 확인)</span>
+        </div>
+        <div class="dict-item">
+          <div class="dict-head"><strong>순옥이네명가</strong><span class="pill green" style="margin:0;">전원 해산물</span></div>
+          <span style="color:var(--muted);">전복물회·성게미역국·전복뚝배기·전복죽(양념 확인)</span>
+        </div>
+        <div class="dict-item">
+          <div class="dict-head"><strong>자매국수·동문</strong><span class="pill amber" style="margin:0;">적2 · 황3</span></div>
+          <span style="color:var(--muted);">고기국수·돔베고기(피함) → 멸치·보말국수 대안 이동</span>
+        </div>
+        <div class="dict-item">
+          <div class="dict-head"><strong>올레 갈치향토</strong><span class="pill green" style="margin:0;">해산물 5종</span></div>
+          <span style="color:var(--muted);">갈치조림·객주리조림·각재기국·고등어·옥돔구이</span>
+        </div>
+        <div class="dict-item">
+          <div class="dict-head"><strong>동문시장 떡간식</strong><span class="pill amber" style="margin:0;">적1 · 황4</span></div>
+          <span style="color:var(--muted);">수애(순대) + 빙떡·오메기떡·상애떡·쉰다리</span>
+        </div>
+        <div class="dict-item">
+          <div class="dict-head"><strong>연동 흑돼지집</strong><span class="pill red" style="margin:0;">극한 테스트</span></div>
+          <span style="color:var(--muted);">흑돼지·김치찌개 + 멜젓·된장찌개·계란찜 교차오염</span>
+        </div>
+      </div>
+    </div>
+    <div class="page-foot">
+      <span>라피끄 (رفيق) · 신뢰 원칙 & 실제 제주 DB</span>
+      <span>3 / 5</span>
+    </div>
+  </section>
+
+  <!-- PAGE 4: TECH ARCHITECTURE, BENCHMARK & DESIGN SYSTEM -->
+  <section class="page">
+    <div>
+      <div class="page-head">
+        <span>3-Layer 자체 AI 엔진 · 실측 리더보드 · 디자인 시스템</span>
+        <span>라피끄 (رفيق)</span>
+      </div>
+
+      <h2>자체 제주어 SLM 봉인 평가셋(200문장, 화자 분리 누수 0%) 실측</h2>
+      <table style="margin-bottom:10px;">
+        <thead>
+          <tr><th>모델</th><th>크기 / 환경</th><th>chrF++</th><th>sacreBLEU</th><th>CER</th><th>EM</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hl"><td>우리 Qwen3-0.6B Colab LoRA v1</td><td>0.6B (fp16)</td><td>85.79</td><td>82.08</td><td>6.66%</td><td>47.0%</td></tr>
+          <tr class="hl"><td>우리 Qwen3-0.6B 온디바이스 4-bit MLX</td><td>389.5MB (로컬)</td><td>84.93</td><td>80.47</td><td>7.40%</td><td>45.0%</td></tr>
+          <tr><td>postcn/Jeju-Standard_Korean_Translator</td><td>88M (공개 모델)</td><td>85.15</td><td>78.18</td><td>6.68%</td><td>47.0%</td></tr>
+          <tr><td>sbaru/jeju-satoru</td><td>124M (공개 모델)</td><td>83.02</td><td>70.91</td><td>8.92%</td><td>21.5%</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:8.4pt; color:var(--muted); margin-bottom:14px;">
+        <strong>v2 내재화 근거:</strong> 1차 오류 분석 최대 약점이 <strong>60대+ 고령층 토속 어휘(73.23)</strong>였고, 추론 시 사전 주입은 <code>-0.57</code> 하락 → 제주 식문화·상인 구어셋(<code>jeju_food_v2.jsonl</code>)을 v2 파인튜닝으로 가중치에 내재화.
+      </div>
+
+      <h2>3단계 AI 검증 프레임 (Ablation)</h2>
+      <div class="three-grid">
+        <div class="box">
+          <span class="pill red">1차 · 질문만</span>
+          <h3>범용 LLM 단독</h3>
+          <p>고사리육개장 소고기 환각, 몸국 Body Soup 오역, 조리 변수 누락 건수 측정.</p>
+        </div>
+        <div class="box">
+          <span class="pill amber">2차 · +RAG</span>
+          <h3>재료표·JCC·장소 결합</h3>
+          <p>향토 메뉴 26종·JCC 4종·문화 스토리 3종 결합 후 질문 적중률·환각 차단 검증.</p>
+        </div>
+        <div class="box">
+          <span class="pill green">3차 · +제주어 SLM</span>
+          <h3>상인 구어 해독 결합</h3>
+          <p>'돗궤기'·혼합 답변('돼지 없음, 맛술 조금') 절 단위 판정으로 누락 0건 달성.</p>
+        </div>
+      </div>
+
+      <h2>Apple HIG 디자인 시스템 × 하네스 자동 품질 게이트</h2>
+      <div class="two-grid">
+        <div class="card">
+          <h3>단일 토큰 SSOT (<code>DESIGN.md</code> · <code>tokens.css</code>)</h3>
+          <p>화이트·제주석·야시장 다크 3테마 통합, 7개국 UI 크롬 완전 현지화(아랍어 RTL + 사장님 카드 LTR 고정), 미니멀 돌하르방 SVG 컴패니언.</p>
+        </div>
+        <div class="card">
+          <h3>이중 안티-슬롭 CI 게이트 (<code>verify.sh</code>)</h3>
+          <p>Python 단위 테스트 <strong>19건 OK</strong> + <code>impeccable detect []</code> + <code>hallmark sloplint 0 FAIL</code> + 비인증 <code>حلال</code> 차단 게이트 상시 통과.</p>
+        </div>
+      </div>
+    </div>
+    <div class="page-foot">
+      <span>라피끄 (رفيق) · 기술 검증 & 디자인 시스템</span>
+      <span>4 / 5</span>
+    </div>
+  </section>
+
+  <!-- PAGE 5: 3-DAY JEJU VALIDATION, EXPANSION & TEAM ROLES -->
+  <section class="page">
+    <div>
+      <div class="page-head">
+        <span>제주 현장 3일 검증 · 운영 확장 · 팀 역할</span>
+        <span>라피끄 (رفيق)</span>
+      </div>
+
+      <h2>JEJU CONNECT 런케이션 3일 현장 검증 계획</h2>
+      <table style="margin-bottom:15px;">
+        <thead>
+          <tr><th style="width:18%;">일정</th><th style="width:48%;">현장 실행 내용</th><th style="width:34%;">정량 검증 목표</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1일차 (1/27)</strong></td><td>동문시장·원도심 상인 및 화장품 매장 직원 5명에게 질문 카드 시험, 관광지 1곳 설명 시험</td><td><strong>3명 이상이 30초 안에 응답</strong></td></tr>
+          <tr><td><strong>2일차 (1/28)</strong></td><td>못 알아들은 제주말·어색한 아랍어 표현 즉시 보정 및 v2 데이터셋 추가</td><td><strong>돼지고기·술 관련 누락 0건</strong></td></tr>
+          <tr><td><strong>3일차 (1/29)</strong></td><td>1~3차 AI 비교 지표와 현장 수정 전후 결과를 먹기·사기·둘러보기 사례로 발표</td><td><strong>대표 사례 각 1개 + 라이브 시연</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h2>운영 및 상권 확장 모델</h2>
+      <div class="three-grid">
+        <div class="card">
+          <h3>비짓제주 · QR 연동</h3>
+          <p>제주관광공사 포털에서 라피끄로 연결하고 매장에는 부담 없는 QR 안내만 비치(산·학·관 협력).</p>
+        </div>
+        <div class="card">
+          <h3>상권 데이터 환류</h3>
+          <p>자주 묻는 메뉴·화장품 데이터를 상권에 공유해 무슬림 친화 로컬 메뉴 확산을 유도.</p>
+        </div>
+        <div class="card">
+          <h3>다국어 · 목적 확장</h3>
+          <p>아랍어 3방언 + 인니·말레이·영어 이미 구현 완료 → 향후 의료·웰니스 예약 문의로 확장.</p>
+        </div>
+      </div>
+
+      <h2>팀원별 역할 분담</h2>
+      <table>
+        <thead>
+          <tr><th style="width:22%;">파트</th><th style="width:38%;">담당 영역</th><th style="width:40%;">핵심 산출물</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>AI · 모델링</strong></td><td>제주어 SLM v2 학습 · RAG · 3단계 검증</td><td><code>jeju_food_v2</code> 확충, <code>Qwen3-4B</code> 학습, 3단계 비교표</td></tr>
+          <tr><td><strong>아랍어 · 지역학</strong></td><td>암미야 검수 · JCC·문화 연결 스토리</td><td>걸프/이집트/레반트 자연화, 만장굴·해녀 원어민 감수</td></tr>
+          <tr><td><strong>FE · UX · 배포</strong></td><td>Apple 미니멀 앱 · 하네스 게이트 · Vercel</td><td>3-Mode 통합 웹 앱, 390px/1440px 시각 검수</td></tr>
+          <tr><td><strong>현장 · 제안서</strong></td><td>현장 3일 시험 · 메뉴판 수집 · HWP/발표</td><td>상인 5명 시험 로그, 최종 제출서 및 발표 데크</td></tr>
+        </tbody>
+      </table>
+
+      <div class="live-banner">
+        <div>
+          <strong>실동작 라이브 프로토타입 (Vercel 무료 Hobby · $0)</strong><br />
+          팀원·심사위원 누구나 스마트폰으로 바로 테스트 가능
+        </div>
+        <div style="font-family: ui-monospace, monospace; font-size:10.5pt; font-weight:700;">https://jejuhufs.vercel.app</div>
+      </div>
+    </div>
+    <div class="page-foot">
+      <span>라피끄 (رفيق · JejuHufs) · 최종 제출 및 팀 공유용</span>
+      <span>5 / 5</span>
+    </div>
+  </section>
+
+</body>
+</html>

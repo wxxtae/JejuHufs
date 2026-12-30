@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ko" data-surface="night">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>JejuHufs Draft C (Night Market Dark)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/tokens.css" />
+  <style>
+    body {
+      min-height: 100vh;
+    }
+
+    .draft-bar {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 12px 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .draft-pills {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .draft-pills a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      transition: background var(--motion-fast), color var(--motion-fast);
+    }
+    .draft-pills a[aria-current="page"] {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+    .lang-select {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .night-shell {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 2px 16px;
+    }
+    .top-bar h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+    .top-bar p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .hareubang-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--hairline);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .hareubang-badge img { width: 38px; height: 38px; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .dish-tile {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 13px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color var(--motion-fast), background var(--motion-fast);
+    }
+    .dish-tile[aria-selected="true"] {
+      border-color: var(--accent);
+      background: var(--surface-selected);
+    }
+    .tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .tile-name { font-size: 14.5px; font-weight: 600; }
+    .tile-sub { font-size: 12px; color: var(--text-secondary); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .dot.red { background: var(--red); }
+    .dot.yellow { background: var(--amber-dot); }
+    .dot.green { background: var(--green); }
+
+    .merchant-flip-card {
+      background: var(--flip-bg);
+      color: var(--flip-ink);
+      border-radius: var(--radius-xl);
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }
+    .flip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--flip-muted);
+      margin-bottom: 10px;
+    }
+    .flip-jeju {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+    .flip-ko {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--flip-muted);
+    }
+
+    .dark-panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .q-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .q-pill {
+      border: 1px solid var(--hairline);
+      background: var(--surface-subtle);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 11px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13.5px;
+      transition: border-color var(--motion-fast);
+    }
+    .q-pill:hover { border-color: var(--accent); }
+
+    .reply-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .r-chip {
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text-secondary);
+      border-radius: var(--radius-pill);
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .r-chip:hover {
+      color: var(--text);
+      border-color: var(--text-secondary);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .input-row input {
+      flex: 1;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    .input-row button {
+      border: none;
+      background: var(--accent);
+      color: var(--text-on-accent);
+      border-radius: 11px;
+      padding: 0 15px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--motion-fast);
+    }
+    .input-row button:hover { background: var(--accent-hover); }
+
+    .verdict-box {
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+    }
+    .verdict-box.green { background: var(--green-tint); color: var(--green); }
+    .verdict-box.red { background: var(--red-tint); color: var(--red); }
+    .verdict-box.yellow { background: var(--amber-tint); color: var(--amber); }
+  </style>
+</head>
+<body>
+  <nav class="draft-bar" aria-label="디자인 초안 비교">
+    <div class="draft-pills">
+      <a href="/draft-a">A 화이트</a>
+      <a href="/draft-b">B 제주석</a>
+      <a href="/draft-c" aria-current="page">C 야시장</a>
+    </div>
+    <select class="lang-select" id="langSelect" aria-label="관광객 언어 선택">
+      <option value="ar_gulf">걸프 암미야</option>
+      <option value="ar_egypt">이집트 암미야</option>
+      <option value="ar_levant">레반트 암미야</option>
+      <option value="id">인도네시아어</option>
+      <option value="ms">말레이어</option>
+      <option value="en">English</option>
+    </select>
+  </nav>
+
+  <main class="night-shell">
+    <header class="top-bar">
+      <div>
+        <h1>동문시장 야시장 스캔</h1>
+        <p>어두운 식당에서도 사장님께 큰 흰 카드로 바로 보여주세요.</p>
+      </div>
+      <div class="hareubang-badge">
+        <img src="/assets/hareubang.svg" alt="돌하르방 야시장 가이드" />
+      </div>
+    </header>
+
+    <section class="menu-grid" id="menuGrid" aria-label="스캔된 메뉴"></section>
+    <div id="stage" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const state = {
+      boards: [],
+      sampleReplies: [],
+      lang: "ar_gulf",
+      scan: null,
+      dishIdx: 2,
+      activeQ: null,
+      reply: null,
+    };
+    const $ = (id) => document.getElementById(id);
+
+    async function init() {
+      const res = await fetch("/api/menu-boards");
+      const data = await res.json();
+      state.boards = data.menu_boards;
+      state.sampleReplies = data.merchant_sample_replies;
+      await scan();
+    }
+
+    async function scan() {
+      const res = await fetch("/api/scan-menu", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ raw_menu: state.boards[0].raw_menu, target_lang: state.lang }),
+      });
+      state.scan = await res.json();
+      renderGrid();
+      renderStage();
+    }
+
+    function renderGrid() {
+      const grid = $("menuGrid");
+      grid.innerHTML = "";
+      state.scan.items.forEach((it, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "dish-tile";
+        b.setAttribute("aria-selected", String(i === state.dishIdx));
+        b.innerHTML = `
+          <div class="tile-top">
+            <span class="tile-name">${it.menu_name}</span>
+            <span class="dot ${it.traffic_light}"></span>
+          </div>
+          <div class="tile-sub">${it.standard_ko}</div>
+        `;
+        b.addEventListener("click", () => {
+          state.dishIdx = i;
+          state.activeQ = null;
+          state.reply = null;
+          renderGrid();
+          renderStage();
+        });
+        grid.appendChild(b);
+      });
+    }
+
+    async function sendMerchant(jeju) {
+      if (!jeju.trim()) return;
+      const res = await fetch("/api/dialogue", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ speaker: "merchant", text: jeju, target_lang: state.lang }),
+      });
+      state.reply = await res.json();
+      state.scan.items[state.dishIdx].traffic_light = state.reply.updated_traffic_light;
+      renderGrid();
+      renderStage();
+    }
+
+    function renderStage() {
+      const stage = $("stage");
+      const it = state.scan.items[state.dishIdx];
+      const lg = state.scan.target_lang;
+      stage.innerHTML = "";
+
+      if (it.suggested_questions.length) {
+        const qNow = state.activeQ || it.suggested_questions[0];
+        const flip = document.createElement("section");
+        flip.className = "merchant-flip-card";
+        flip.innerHTML = `
+          <div class="flip-head">
+            <span>사장님께 보여주세요</span>
+            <span>${it.menu_name}</span>
+          </div>
+          <p class="flip-jeju">${qNow.merchant_jeju}</p>
+          <p class="flip-ko">${qNow.merchant_korean}</p>
+        `;
+        stage.appendChild(flip);
+      }
+
+      const panel = document.createElement("section");
+      panel.className = "dark-panel";
+      panel.innerHTML = `<p class="ar" dir="${lg.dir}" lang="${lg.lang_attr}" style="margin:0 0 12px; font-size:14.5px;">${it.localized_summary}</p>`;
+
+      if (it.suggested_questions.length) {
+        const pills = document.createElement("div");
+        pills.className = "q-pills";
+        it.suggested_questions.forEach((q) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "q-pill ar";
+          b.dir = lg.dir;
+          b.lang = lg.lang_attr;
+          b.textContent = q.tourist_text;
+          b.addEventListener("click", () => {
+            state.activeQ = q;
+            state.reply = null;
+            renderStage();
+          });
+          pills.appendChild(b);
+        });
+        panel.appendChild(pills);
+
+        const rWrap = document.createElement("div");
+        rWrap.className = "reply-chips";
+        state.sampleReplies.slice(0, 3).forEach((r) => {
+          const rb = document.createElement("button");
+          rb.type = "button";
+          rb.className = "r-chip";
+          rb.textContent = r.label;
+          rb.addEventListener("click", () => sendMerchant(r.jeju));
+          rWrap.appendChild(rb);
+        });
+        panel.appendChild(rWrap);
+
+        const row = document.createElement("div");
+        row.className = "input-row";
+        row.innerHTML = `<input type="text" id="mIn" placeholder="사장님 제주어 답변 입력..." /><button type="button" id="mBtn">해독</button>`;
+        panel.appendChild(row);
+        const mIn = row.querySelector("#mIn");
+        row.querySelector("#mBtn").addEventListener("click", () => sendMerchant(mIn.value));
+
+        if (state.reply) {
+          const r = state.reply;
+          const vb = document.createElement("div");
+          vb.className = `verdict-box ${r.updated_traffic_light}`;
+          vb.innerHTML = `
+            <div class="ar" dir="${r.target_lang.dir}" lang="${r.target_lang.lang_attr}" style="font-weight:600;">${r.tourist_reply}</div>
+            <div style="margin-top:6px; font-size:12px; opacity:0.88;">해독: ${r.decoded_korean}</div>
+          `;
+          panel.appendChild(vb);
+        }
+      }
+      stage.appendChild(panel);
+    }
+
+    $("langSelect").addEventListener("change", (e) => {
+      state.lang = e.target.value;
+      state.reply = null;
+      scan();
+    });
+
+    init();
+  </script>
+</body>
+</html>

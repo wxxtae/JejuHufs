@@ -1,0 +1,467 @@
+"""Zero-dependency HTTP demo server for JejuHufs integrated prototype.
+
+Serves the interactive web prototype (tourist menu scanner + 3-tier strictness
+filter + 3-second Korean Yes/No kitchen card + Arabic Ammiya/SE Asian RTL output
++ merchant QR menu card) using Python's stdlib `ThreadingHTTPServer`.
+
+Optionally loads the local on-device MLX Qwen3-0.6B 4-bit model when invoked
+with `--use-mlx`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from collections import OrderedDict
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qs, urlparse
+from urllib.request import Request, urlopen
+
+from jejuhufs.domain.dialogue_engine import (
+    MERCHANT_SAMPLE_REPLIES,
+    SAMPLE_MENU_BOARDS,
+    scan_menu_board,
+    translate_dialogue_turn,
+)
+from jejuhufs.domain.halal_kb import (
+    LANG_PROFILES,
+    STRICTNESS_LEVELS,
+    evaluate_menu_input,
+    get_preset_scenarios,
+)
+from jejuhufs.domain.rafiq_guide import get_rafiq_extensions
+from jejuhufs.domain.translator_router import JejuTranslatorRouter
+
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+SYSTEM_PROMPT = (
+    "당신은 제주어(제주 방언)를 자연스러운 표준 한국어로 번역하는 전문가입니다. "
+    "의미와 어조를 정확히 유지하고 번역문만 출력하세요."
+)
+
+
+MODEL_BENCHMARKS: list[dict[str, Any]] = [
+    {
+        "track": "Pro v2 (Overall #1)",
+        "model": "JejuHufs Qwen3-4B LoRA v2 (Stage-2 Data-Centric)",
+        "chrf_pp": 87.93,
+        "sacrebleu": 84.10,
+        "cer_pct": 5.60,
+        "exact_match_pct": 54.5,
+        "hard_chrf_pp": 79.91,
+    },
+    {
+        "track": "Mobile v2 (SOTA #1)",
+        "model": "JejuHufs Qwen3-0.6B LoRA v2 (Data-Centric, 1ep)",
+        "chrf_pp": 87.10,
+        "sacrebleu": 83.24,
+        "cer_pct": 6.11,
+        "exact_match_pct": 50.0,
+        "hard_chrf_pp": 77.86,
+    },
+    {
+        "track": "Pro (Server #2)",
+        "model": "JejuHufs Qwen3-4B LoRA (ckpt-2000, 0.69ep)",
+        "chrf_pp": 86.81,
+        "sacrebleu": 82.21,
+        "cer_pct": 6.04,
+        "exact_match_pct": 49.0,
+        "hard_chrf_pp": 77.67,
+    },
+    {
+        "track": "Mobile v1 (fp16)",
+        "model": "JejuHufs Qwen3-0.6B LoRA v1 (1ep)",
+        "chrf_pp": 85.79,
+        "sacrebleu": 82.08,
+        "cer_pct": 6.66,
+        "exact_match_pct": 47.0,
+        "hard_chrf_pp": 73.56,
+    },
+    {
+        "track": "Baseline #1",
+        "model": "postcn/Jeju-Standard_Korean_Translator (88M)",
+        "chrf_pp": 85.15,
+        "sacrebleu": 78.18,
+        "cer_pct": 6.68,
+        "exact_match_pct": 47.0,
+        "hard_chrf_pp": 74.58,
+    },
+]
+
+
+class OptionalMLXTranslator:
+    """Lazy wrapper around our on-device 4-bit MLX Qwen3-0.6B model."""
+
+    def __init__(self, model_dir: Path | None = None) -> None:
+        self.model_dir = model_dir
+        self._loaded = False
+        self._model: Any = None
+        self._tokenizer: Any = None
+
+    def load(self) -> bool:
+        if self._loaded:
+            return self._model is not None
+        self._loaded = True
+        if not self.model_dir or not self.model_dir.exists():
+            return False
+        try:
+            from mlx_lm import load  # type: ignore
+
+            adapter_cfg_path = self.model_dir / "adapter_config.json"
+            if adapter_cfg_path.exists() and (self.model_dir / "adapters.safetensors").exists():
+                cfg = json.loads(adapter_cfg_path.read_text(encoding="utf-8"))
+                base_id = str(cfg.get("model") or "mlx-community/Qwen3-0.6B-4bit")
+                self._model, self._tokenizer = load(base_id, adapter_path=str(self.model_dir))
+            else:
+                self._model, self._tokenizer = load(str(self.model_dir))
+            return True
+        except Exception:
+            self._model = None
+            self._tokenizer = None
+            return False
+
+    def translate(self, text: str) -> str | None:
+        if not self.load() or self._model is None or self._tokenizer is None:
+            return None
+        try:
+            import re
+
+            from mlx_lm import generate  # type: ignore
+            from mlx_lm.sample_utils import make_logits_processors, make_sampler  # type: ignore
+
+            # Pre-guard rare Jeju culinary terms that 0.6B 4-bit misreads as "도둑/돼서"
+            pre_guards = (
+                ("돗궤기", "돼지고기"),
+                ("돗고기", "돼지고기"),
+                ("돗기름", "돼지기름"),
+                ("돗비계", "돼지비계"),
+                ("돗뼈", "돼지뼈"),
+                ("돗 육수", "돼지 육수"),
+                ("ᄀᆞ치", "같이"),
+                ("빼곡", "빼고"),
+            )
+            guarded_input = text
+            for src_tok, dst_tok in pre_guards:
+                if src_tok in guarded_input:
+                    guarded_input = guarded_input.replace(src_tok, dst_tok)
+
+            messages = [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": guarded_input},
+            ]
+            prompt = self._tokenizer.apply_chat_template(
+                messages,
+                tokenize=False,
+                add_generation_prompt=True,
+                enable_thinking=False,
+            )
+            logits_processors = make_logits_processors(repetition_penalty=1.18)
+            out = generate(
+                self._model,
+                self._tokenizer,
+                prompt=prompt,
+                max_tokens=96,
+                sampler=make_sampler(temp=0.0),
+                logits_processors=logits_processors,
+                verbose=False,
+            )
+            cleaned = str(out).strip()
+            first_line = cleaned.splitlines()[0].strip() if cleaned else ""
+            # Guard against 4-bit token repetition loops (e.g. "놔서 놔서 놔서")
+            if not first_line or "\ufffd" in first_line or re.search(r"(\S+)\s+\1\s+\1", first_line):
+                return None
+            return first_line
+        except Exception:
+            return None
+
+    def translate_with_source(self, text: str) -> tuple[str | None, str | None]:
+        out = self.translate(text)
+        return (out, "mlx_qwen3_0.6b") if out else (None, None)
+
+
+class RemoteJejuTranslator:
+    """HTTP client for our Hugging Face Spaces Free CPU Qwen3-0.6B inference API."""
+
+    def __init__(
+        self,
+        api_url: str | None = None,
+        timeout_sec: float = 12.0,
+        cache_max_size: int = 0,
+    ) -> None:
+        self.api_url = (api_url or "").strip() or None
+        self.timeout_sec = timeout_sec
+        self.model_dir = self.api_url  # truthy indicator for handler
+        self._cache_max_size = max(0, cache_max_size)
+        self._cache: OrderedDict[str, tuple[str, str]] = OrderedDict()
+
+    def translate_with_source(self, text: str) -> tuple[str | None, str | None]:
+        if not self.api_url:
+            return (None, None)
+        cleaned = text.strip()
+        if not cleaned:
+            return (None, None)
+        if self._cache_max_size > 0 and cleaned in self._cache:
+            self._cache.move_to_end(cleaned)
+            std, src = self._cache[cleaned]
+            return (std, f"{src}_cached" if not src.endswith("_cached") else src)
+
+        payload = json.dumps({"text": cleaned}, ensure_ascii=False).encode("utf-8")
+        req = Request(
+            self.api_url,
+            data=payload,
+            headers={"Content-Type": "application/json", "Accept": "application/json"},
+            method="POST",
+        )
+        try:
+            with urlopen(req, timeout=self.timeout_sec) as resp:
+                if getattr(resp, "status", 200) != 200:
+                    return (None, None)
+                data = json.loads(resp.read().decode("utf-8"))
+                std = str(data.get("standard", "")).strip()
+                src = str(data.get("source", "hf_space_qwen3_0.6b")).strip()
+                if std:
+                    if self._cache_max_size > 0:
+                        self._cache[cleaned] = (std, src)
+                        if len(self._cache) > self._cache_max_size:
+                            self._cache.popitem(last=False)
+                    return (std, src)
+                return (None, None)
+        except Exception:
+            return (None, None)
+
+
+def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
+    router = JejuTranslatorRouter(translator)
+
+    class DemoHandler(BaseHTTPRequestHandler):
+        def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
+            return
+
+        def _send_json(self, payload: Any, status: int = HTTPStatus.OK) -> None:
+            raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def _send_file(self, path: Path, content_type: str) -> None:
+            if not path.exists():
+                self.send_error(HTTPStatus.NOT_FOUND)
+                return
+            raw = path.read_bytes()
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def do_GET(self) -> None:  # noqa: N802
+            parsed = urlparse(self.path)
+            if parsed.path in ("/", "/index.html", "/app"):
+                self._send_file(STATIC_DIR / "app.html", "text/html; charset=utf-8")
+                return
+            if parsed.path == "/draft-a":
+                self._send_file(STATIC_DIR / "draft-a.html", "text/html; charset=utf-8")
+                return
+            if parsed.path == "/draft-b":
+                self._send_file(STATIC_DIR / "draft-b.html", "text/html; charset=utf-8")
+                return
+            if parsed.path == "/draft-c":
+                self._send_file(STATIC_DIR / "draft-c.html", "text/html; charset=utf-8")
+                return
+            if parsed.path == "/legacy":
+                self._send_file(STATIC_DIR / "index.html", "text/html; charset=utf-8")
+                return
+            if parsed.path == "/tokens.css":
+                self._send_file(STATIC_DIR / "tokens.css", "text/css; charset=utf-8")
+                return
+            if parsed.path == "/manifest.webmanifest":
+                self._send_file(STATIC_DIR / "manifest.webmanifest", "application/manifest+json; charset=utf-8")
+                return
+            if parsed.path == "/sw.js":
+                self._send_file(STATIC_DIR / "sw.js", "application/javascript; charset=utf-8")
+                return
+            if parsed.path == "/assets/hareubang.svg":
+                self._send_file(STATIC_DIR / "assets" / "hareubang.svg", "image/svg+xml; charset=utf-8")
+                return
+            if parsed.path == "/api/meta":
+                self._send_json(
+                    {
+                        "presets": get_preset_scenarios(),
+                        "menu_boards": SAMPLE_MENU_BOARDS,
+                        "merchant_sample_replies": MERCHANT_SAMPLE_REPLIES,
+                        "strictness_levels": list(STRICTNESS_LEVELS.values()),
+                        "languages": [
+                            {
+                                "code": v["code"],
+                                "name": v["name"],
+                                "short": v["short"],
+                                "dir": v["dir"],
+                            }
+                            for v in LANG_PROFILES.values()
+                        ],
+                        "mlx_enabled": translator.model_dir is not None,
+                        "model_benchmarks": MODEL_BENCHMARKS,
+                    }
+                )
+                return
+            if parsed.path == "/api/menu-boards":
+                self._send_json(
+                    {
+                        "menu_boards": SAMPLE_MENU_BOARDS,
+                        "merchant_sample_replies": MERCHANT_SAMPLE_REPLIES,
+                    }
+                )
+                return
+            if parsed.path == "/api/extensions":
+                qs = parse_qs(parsed.query)
+                lang = qs.get("lang", ["ar_gulf"])[0]
+                self._send_json(get_rafiq_extensions(lang))
+                return
+            if parsed.path == "/health":
+                self._send_json({"ok": True})
+                return
+            if parsed.path == "/api/metrics":
+                self._send_json(router.metrics_snapshot())
+                return
+            self.send_error(HTTPStatus.NOT_FOUND)
+
+        def do_POST(self) -> None:  # noqa: N802
+            parsed = urlparse(self.path)
+            if parsed.path not in ("/api/evaluate", "/api/scan-menu", "/api/dialogue", "/api/translate"):
+                self.send_error(HTTPStatus.NOT_FOUND)
+                return
+            length = int(self.headers.get("Content-Length", "0"))
+            body = self.rfile.read(length) if length > 0 else b"{}"
+            try:
+                data = json.loads(body.decode("utf-8"))
+            except json.JSONDecodeError:
+                self._send_json({"error": "Invalid JSON"}, status=HTTPStatus.BAD_REQUEST)
+                return
+
+            if parsed.path == "/api/translate":
+                text = str(data.get("text", "")).strip()
+                if not text:
+                    self._send_json({"error": "text is required"}, status=HTTPStatus.BAD_REQUEST)
+                    return
+                tr = router.translate(
+                    text,
+                    client_translation=str(data.get("model_translation") or "").strip() or None,
+                    client_source=str(data.get("translation_source") or "").strip() or None,
+                )
+                self._send_json(
+                    {
+                        "dialect": tr.dialect,
+                        "standard": tr.standard,
+                        "source": tr.source,
+                        "latency_ms": tr.latency_ms,
+                    }
+                )
+                return
+
+            if parsed.path == "/api/scan-menu":
+                raw_menu = str(data.get("raw_menu", "")).strip()
+                if not raw_menu:
+                    self._send_json({"error": "raw_menu is required"}, status=HTTPStatus.BAD_REQUEST)
+                    return
+                res = scan_menu_board(
+                    raw_menu_text=raw_menu,
+                    target_lang=str(data.get("target_lang", "ar_gulf")),
+                    strictness=str(data.get("strictness", "standard")),
+                )
+                self._send_json(res)
+                return
+
+            if parsed.path == "/api/dialogue":
+                speaker = str(data.get("speaker", "tourist"))
+                text = str(data.get("text", "")).strip()
+                if not text:
+                    self._send_json({"error": "text is required"}, status=HTTPStatus.BAD_REQUEST)
+                    return
+                model_translation = None
+                model_source = None
+                if speaker == "merchant":
+                    tr = router.translate(
+                        text,
+                        client_translation=str(data.get("model_translation") or "").strip() or None,
+                        client_source=str(data.get("translation_source") or "").strip() or None,
+                    )
+                    if tr.source != "rule_fallback":
+                        model_translation = tr.standard
+                        model_source = tr.source
+                res = translate_dialogue_turn(
+                    speaker=speaker,
+                    text=text,
+                    target_lang=str(data.get("target_lang", "ar_gulf")),
+                    dish_name=str(data.get("dish_name", "")),
+                    tone=str(data.get("tone", "jeju")),
+                    model_translation=model_translation,
+                    translation_source=model_source,
+                )
+                self._send_json(res)
+                return
+
+            text = str(data.get("text", "")).strip()
+            if not text:
+                self._send_json({"error": "text is required"}, status=HTTPStatus.BAD_REQUEST)
+                return
+
+            strictness = str(data.get("strictness", "standard"))
+            target_lang = str(data.get("target_lang", "ar_gulf"))
+            kitchen_answers = data.get("kitchen_answers") or {}
+            if not isinstance(kitchen_answers, dict):
+                kitchen_answers = {}
+
+            model_translation = None
+            if getattr(translator, "model_dir", None):
+                model_translation, _ = translator.translate_with_source(text)
+            result = evaluate_menu_input(
+                text=text,
+                strictness=strictness,
+                target_lang=target_lang,
+                kitchen_answers=kitchen_answers,
+                model_translation=model_translation,
+            )
+            self._send_json(result)
+
+    return DemoHandler
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run JejuHufs integrated prototype server")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--use-mlx", action="store_true", help="Enable local Qwen3-0.6B MLX inference")
+    parser.add_argument(
+        "--mlx-dir",
+        default=str(Path(__file__).resolve().parents[3] / "outputs" / "mlx-qwen3-0.6b-v2_1-food"),
+    )
+    args = parser.parse_args()
+
+    if args.use_mlx:
+        translator: Any = OptionalMLXTranslator(Path(args.mlx_dir))
+        mode_desc = "mlx_local"
+    elif os.environ.get("JEJU_MODEL_API_URL"):
+        translator = RemoteJejuTranslator(os.environ.get("JEJU_MODEL_API_URL"), cache_max_size=256)
+        mode_desc = "remote_hf_space"
+    else:
+        translator = OptionalMLXTranslator(None)
+        mode_desc = "rule_fallback"
+    server = ThreadingHTTPServer((args.host, args.port), make_handler(translator))
+    print(f"JejuHufs demo server running at http://{args.host}:{args.port} (engine={mode_desc})", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

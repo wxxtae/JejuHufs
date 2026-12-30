@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="ko" data-surface="white">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>JejuHufs Draft A (Apple Utility)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/tokens.css" />
+  <style>
+    body {
+      min-height: 100vh;
+    }
+
+    .draft-bar {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 12px 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .draft-pills {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .draft-pills a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      transition: background var(--motion-fast), color var(--motion-fast);
+    }
+    .draft-pills a[aria-current="page"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+    .lang-select {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .app-shell {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 16px 16px 96px;
+    }
+
+    .hero-companion {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 4px 18px;
+    }
+    .mascot-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .mascot-avatar img { width: 46px; height: 46px; display: block; }
+    .hero-companion h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+    .hero-companion p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .board-tabs {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 6px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+    .board-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background var(--motion-fast), color var(--motion-fast);
+    }
+    .board-tab[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ios-group {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+    }
+    .menu-row {
+      width: 100%;
+      border: none;
+      background: var(--surface);
+      color: var(--text);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      border-bottom: 1px solid var(--hairline);
+      font-family: inherit;
+      transition: background var(--motion-fast);
+    }
+    .menu-row:last-child { border-bottom: none; }
+    .menu-row:hover { background: var(--surface-hover); }
+    .menu-row[aria-selected="true"] { background: var(--surface-selected); }
+
+    .row-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-dot.red { background: var(--red); }
+    .status-dot.yellow { background: var(--amber-dot); }
+    .status-dot.green { background: var(--green); }
+
+    .dish-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .dish-price {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .dish-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .status-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .status-chip.red { background: var(--red-tint); color: var(--red); }
+    .status-chip.yellow { background: var(--amber-tint); color: var(--amber); }
+    .status-chip.green { background: var(--green-tint); color: var(--green); }
+
+    .detail-panel {
+      margin-top: 16px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--hairline);
+      padding: 18px;
+    }
+    .detail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .detail-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .detail-head p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .detail-note {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .trap-line {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .q-section { margin-top: 16px; }
+    .q-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    .q-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .q-chip {
+      width: 100%;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text);
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: inherit;
+      transition: border-color var(--motion-fast), background var(--motion-fast);
+    }
+    .q-chip:hover {
+      border-color: var(--accent);
+      background: var(--surface-selected);
+    }
+    .q-chip span {
+      font-size: 13.5px;
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .interpreter {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+    }
+    .tone-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .tone-toggle {
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .merchant-show {
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .merchant-show strong {
+      display: block;
+      font-size: 17px;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+    }
+    .merchant-show small {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .reply-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .mini-btn {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: var(--radius-pill);
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-btn:hover {
+      color: var(--text);
+      border-color: var(--text-secondary);
+    }
+
+    .input-bar {
+      display: flex;
+      gap: 8px;
+    }
+    .input-bar input {
+      flex: 1;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    .send-btn {
+      border: none;
+      background: var(--accent);
+      color: var(--text-on-accent);
+      border-radius: 11px;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--motion-fast);
+    }
+    .send-btn:hover { background: var(--accent-hover); }
+
+    .reply-bubble {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+    }
+    .reply-bubble.green { background: var(--green-tint); color: var(--green); }
+    .reply-bubble.red { background: var(--red-tint); color: var(--red); }
+    .reply-bubble.yellow { background: var(--amber-tint); color: var(--amber); }
+    .reply-meta {
+      margin-top: 6px;
+      font-size: 12px;
+      opacity: 0.88;
+    }
+
+    .floating-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 18px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .scan-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      background: var(--pill-dark);
+      color: var(--pill-dark-text);
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--shadow-float);
+      cursor: pointer;
+      transition: background var(--motion-fast);
+    }
+    .scan-pill:hover { background: var(--pill-dark-hover); }
+
+    dialog {
+      max-width: 400px;
+      width: calc(100% - 32px);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-dialog);
+    }
+    dialog::backdrop {
+      background: var(--backdrop-bg);
+      backdrop-filter: blur(4px);
+    }
+    dialog textarea {
+      width: 100%;
+      min-height: 110px;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      margin: 10px 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="draft-bar" aria-label="디자인 초안 비교">
+    <div class="draft-pills">
+      <a href="/draft-a" aria-current="page">A 화이트</a>
+      <a href="/draft-b">B 제주석</a>
+      <a href="/draft-c">C 야시장</a>
+    </div>
+    <select class="lang-select" id="langSelect" aria-label="관광객 언어 선택">
+      <option value="ar_gulf">걸프 암미야</option>
+      <option value="ar_egypt">이집트 암미야</option>
+      <option value="ar_levant">레반트 암미야</option>
+      <option value="id">인도네시아어</option>
+      <option value="ms">말레이어</option>
+      <option value="en">English</option>
+    </select>
+  </nav>
+
+  <main class="app-shell">
+    <header class="hero-companion">
+      <div class="mascot-avatar">
+        <img src="/assets/hareubang.svg" alt="돌하르방 가이드" />
+      </div>
+      <div>
+        <h1>제주 메뉴판, 찍고 바로 물어보세요</h1>
+        <p>메뉴를 누르면 꼭 물어볼 재료 질문과 사투리 통역이 열립니다.</p>
+      </div>
+    </header>
+
+    <div class="board-tabs" id="boardTabs"></div>
+
+    <section class="ios-group" id="menuList" aria-label="스캔된 메뉴 목록"></section>
+
+    <section class="detail-panel" id="detailPanel" aria-live="polite"></section>
+  </main>
+
+  <div class="floating-bar">
+    <button type="button" class="scan-pill" id="openScanBtn">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>
+      메뉴판 직접 스캔
+    </button>
+  </div>
+
+  <dialog id="scanDialog">
+    <h2 style="margin:0; font-size:17px;">메뉴판 텍스트 스캔</h2>
+    <p style="margin:4px 0 0; font-size:13px; color:var(--text-secondary);">촬영된 메뉴판 문구를 줄바꿈으로 입력하세요.</p>
+    <textarea id="rawMenuInput"></textarea>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button type="button" class="tone-toggle" id="closeScanBtn">취소</button>
+      <button type="button" class="send-btn" style="padding:8px 16px;" id="applyScanBtn">스캔하기</button>
+    </div>
+  </dialog>
+
+  <script>
+    const state = {
+      boards: [],
+      sampleReplies: [],
+      activeBoardIdx: 0,
+      rawMenu: "",
+      targetLang: "ar_gulf",
+      scanResult: null,
+      selectedIndex: 2,
+      tone: "jeju",
+      activeQuestion: null,
+      merchantResult: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const statusLabel = { red: "피해야 함", yellow: "확인 필요", green: "안심" };
+
+    async function init() {
+      const res = await fetch("/api/menu-boards");
+      const data = await res.json();
+      state.boards = data.menu_boards;
+      state.sampleReplies = data.merchant_sample_replies;
+      state.rawMenu = state.boards[0].raw_menu;
+      renderBoardTabs();
+      await runScan();
+    }
+
+    function renderBoardTabs() {
+      const wrap = $("boardTabs");
+      wrap.innerHTML = "";
+      state.boards.forEach((b, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "board-tab";
+        btn.setAttribute("aria-pressed", String(idx === state.activeBoardIdx));
+        btn.textContent = b.shop_name;
+        btn.addEventListener("click", () => {
+          state.activeBoardIdx = idx;
+          state.rawMenu = b.raw_menu;
+          state.selectedIndex = idx === 0 ? 2 : 1;
+          state.activeQuestion = null;
+          state.merchantResult = null;
+          renderBoardTabs();
+          runScan();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    async function runScan() {
+      const res = await fetch("/api/scan-menu", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ raw_menu: state.rawMenu, target_lang: state.targetLang }),
+      });
+      state.scanResult = await res.json();
+      if (state.selectedIndex >= state.scanResult.items.length) state.selectedIndex = 0;
+      renderMenuList();
+      renderDetail();
+    }
+
+    function renderMenuList() {
+      const list = $("menuList");
+      list.innerHTML = "";
+      state.scanResult.items.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "menu-row";
+        btn.setAttribute("aria-selected", String(idx === state.selectedIndex));
+        btn.innerHTML = `
+          <div class="row-left">
+            <span class="status-dot ${item.traffic_light}"></span>
+            <div>
+              <div class="dish-title">${item.menu_name} <span class="dish-price">${item.price}</span></div>
+              <div class="dish-sub">${item.standard_ko}</div>
+            </div>
+          </div>
+          <span class="status-chip ${item.traffic_light}">${statusLabel[item.traffic_light]}</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.selectedIndex = idx;
+          state.activeQuestion = null;
+          state.merchantResult = null;
+          renderMenuList();
+          renderDetail();
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    async function askQuestion(qObj) {
+      const item = state.scanResult.items[state.selectedIndex];
+      const res = await fetch("/api/dialogue", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          speaker: "tourist",
+          text: qObj.tourist_text,
+          target_lang: state.targetLang,
+          dish_name: item.menu_name,
+          tone: state.tone,
+        }),
+      });
+      state.activeQuestion = await res.json();
+      state.merchantResult = null;
+      renderDetail();
+    }
+
+    async function sendMerchantReply(jejuText) {
+      if (!jejuText.trim()) return;
+      const res = await fetch("/api/dialogue", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          speaker: "merchant",
+          text: jejuText,
+          target_lang: state.targetLang,
+        }),
+      });
+      state.merchantResult = await res.json();
+      state.scanResult.items[state.selectedIndex].traffic_light = state.merchantResult.updated_traffic_light;
+      renderMenuList();
+      renderDetail();
+    }
+
+    function renderDetail() {
+      const panel = $("detailPanel");
+      const item = state.scanResult.items[state.selectedIndex];
+      const lang = state.scanResult.target_lang;
+
+      panel.innerHTML = `
+        <div class="detail-head">
+          <div>
+            <h2>${item.menu_name}</h2>
+            <p>${item.standard_ko}</p>
+          </div>
+          <span class="status-chip ${item.traffic_light}">${statusLabel[item.traffic_light]}</span>
+        </div>
+        <p class="detail-note ar" dir="${lang.dir}" lang="${lang.lang_attr}">${item.localized_summary}</p>
+        <div class="trap-line">${item.mistranslation_trap}</div>
+      `;
+
+      if (item.suggested_questions.length) {
+        const qSec = document.createElement("div");
+        qSec.className = "q-section";
+        qSec.innerHTML = `<div class="q-label">사장님께 바로 물어볼 의심 재료</div><div class="q-chips" id="qChips"></div>`;
+        panel.appendChild(qSec);
+
+        const chips = qSec.querySelector("#qChips");
+        item.suggested_questions.forEach((q) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "q-chip";
+          b.innerHTML = `
+            <span class="ar" dir="${lang.dir}" lang="${lang.lang_attr}">${q.tourist_text}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          `;
+          b.addEventListener("click", () => askQuestion(q));
+          chips.appendChild(b);
+        });
+
+        const interp = document.createElement("div");
+        interp.className = "interpreter";
+        const shownQ = state.activeQuestion
+          ? (state.tone === "jeju" ? state.activeQuestion.merchant_jeju : state.activeQuestion.merchant_korean)
+          : (state.tone === "jeju" ? item.suggested_questions[0].merchant_jeju : item.suggested_questions[0].merchant_korean);
+        const altQ = state.activeQuestion
+          ? (state.tone === "jeju" ? state.activeQuestion.merchant_korean : state.activeQuestion.merchant_jeju)
+          : (state.tone === "jeju" ? item.suggested_questions[0].merchant_korean : item.suggested_questions[0].merchant_jeju);
+
+        interp.innerHTML = `
+          <div class="tone-row">
+            <span class="q-label" style="margin:0;">사장님께 보여줄 질문</span>
+            <button type="button" class="tone-toggle" id="toneBtn">${state.tone === "jeju" ? "표준어로 보기" : "제주어로 보기"}</button>
+          </div>
+          <div class="merchant-show">
+            <strong>${shownQ}</strong>
+            <small>${altQ}</small>
+          </div>
+          <div class="q-label">사장님 제주어 답변 입력 (실시간 해독)</div>
+          <div class="reply-presets" id="replyPresets"></div>
+          <div class="input-bar">
+            <input type="text" id="merchantInput" placeholder="예: 멸치만 놩 끓여신디 돗 육수 안 들엄수다" />
+            <button type="button" class="send-btn" id="decodeBtn">통역</button>
+          </div>
+        `;
+        panel.appendChild(interp);
+
+        interp.querySelector("#toneBtn").addEventListener("click", () => {
+          state.tone = state.tone === "jeju" ? "polite_ko" : "jeju";
+          renderDetail();
+        });
+        const presets = interp.querySelector("#replyPresets");
+        state.sampleReplies.slice(0, 3).forEach((r) => {
+          const mb = document.createElement("button");
+          mb.type = "button";
+          mb.className = "mini-btn";
+          mb.textContent = r.label;
+          mb.addEventListener("click", () => sendMerchantReply(r.jeju));
+          presets.appendChild(mb);
+        });
+        const mInput = interp.querySelector("#merchantInput");
+        interp.querySelector("#decodeBtn").addEventListener("click", () => sendMerchantReply(mInput.value));
+
+        if (state.merchantResult) {
+          const mr = state.merchantResult;
+          const bubble = document.createElement("div");
+          bubble.className = `reply-bubble ${mr.updated_traffic_light}`;
+          bubble.innerHTML = `
+            <div class="ar" dir="${mr.target_lang.dir}" lang="${mr.target_lang.lang_attr}" style="font-weight:600;">${mr.tourist_reply}</div>
+            <div class="reply-meta">해독된 표준어: ${mr.decoded_korean}</div>
+          `;
+          interp.appendChild(bubble);
+        }
+      }
+    }
+
+    $("langSelect").addEventListener("change", (e) => {
+      state.targetLang = e.target.value;
+      state.merchantResult = null;
+      runScan();
+    });
+
+    const scanDialog = $("scanDialog");
+    $("openScanBtn").addEventListener("click", () => {
+      $("rawMenuInput").value = state.rawMenu;
+      scanDialog.showModal();
+    });
+    $("closeScanBtn").addEventListener("click", () => scanDialog.close());
+    $("applyScanBtn").addEventListener("click", () => {
+      state.rawMenu = $("rawMenuInput").value;
+      state.selectedIndex = 0;
+      state.merchantResult = null;
+      scanDialog.close();
+      runScan();
+    });
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+.venv/
+.git/
+.harness/
+hf_space/
+data/
+outputs/
+docs/
+notebooks/
+scripts/
+tests/
+pyproject.toml
+DESIGN.md
+PRODUCT.md
+**/__pycache__/
+*.pyc
+.DS_Store

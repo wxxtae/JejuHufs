@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="제주 돌하르방 캐릭터">
+  <defs>
+    <linearGradient id="stoneBody" x1="60" y1="22" x2="60" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A4D52"/>
+      <stop offset="100%" stop-color="#2C2E33"/>
+    </linearGradient>
+    <linearGradient id="stoneHat" x1="60" y1="14" x2="60" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5A5E64"/>
+      <stop offset="100%" stop-color="#35383E"/>
+    </linearGradient>
+    <linearGradient id="stoneHighlight" x1="36" y1="24" x2="72" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft contact shadow -->
+  <ellipse cx="60" cy="109" rx="28" ry="5" fill="#111318" fill-opacity="0.14"/>
+  <!-- Torso -->
+  <path d="M31 86C31 73 41 66 60 66C79 66 89 73 89 86V99C89 104 85 107 79 107H41C35 107 31 104 31 99V86Z" fill="url(#stoneBody)"/>
+  <!-- Head -->
+  <rect x="34" y="34" width="52" height="40" rx="20" fill="url(#stoneBody)"/>
+  <!-- Iconic Dol Hareubang rounded wide-brim hat -->
+  <path d="M24 37C24 31 33 27 60 27C87 27 96 31 96 37C96 41 87 43 60 43C33 43 24 41 24 37Z" fill="url(#stoneHat)"/>
+  <path d="M36 31C36 20 45 14 60 14C75 14 84 20 84 31H36Z" fill="url(#stoneHat)"/>
+  <!-- Subtle matte ceramic highlight -->
+  <path d="M40 31C40 22 47 18 59 18C67 18 72 20 75 24" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Friendly minimalist eyes -->
+  <circle cx="49" cy="53" r="3.4" fill="#F5F5F7"/>
+  <circle cx="71" cy="53" r="3.4" fill="#F5F5F7"/>
+  <circle cx="49.6" cy="53" r="1.5" fill="#1C1C1E"/>
+  <circle cx="71.6" cy="53" r="1.5" fill="#1C1C1E"/>
+  <!-- Signature rounded nose -->
+  <rect x="57.2" y="54" width="5.6" height="8.5" rx="2.8" fill="#63676E"/>
+  <!-- Warm calm smile -->
+  <path d="M53.5 66.2C55.5 68.5 64.5 68.5 66.5 66.2" stroke="#D1D5DB" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Iconic folded hands on belly -->
+  <path d="M42 84C42 80.5 45 78 49 78H56C58.8 78 61 80.2 61 83C61 85.8 58.8 88 56 88H46C43.8 88 42 86.2 42 84Z" fill="#5A5E65"/>
+  <path d="M78 90C78 86.5 75 84 71 84H64C61.2 84 59 86.2 59 89C59 91.8 61.2 94 64 94H74C76.2 94 78 92.2 78 90Z" fill="#50545B"/>
+  <!-- Subtle basalt speckles -->
+  <circle cx="41" cy="46" r="1" fill="#FFFFFF" fill-opacity="0.16"/>
+  <circle cx="79" cy="60" r="1.1" fill="#FFFFFF" fill-opacity="0.14"/>
+  <circle cx="47" cy="98" r="1" fill="#FFFFFF" fill-opacity="0.12"/>
+  <rect x="34" y="34" width="52" height="73" rx="20" fill="url(#stoneHighlight)"/>
+</svg>

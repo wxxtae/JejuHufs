@@ -1,0 +1,284 @@
+"""Unit tests for Jeju culinary dietary guardrail & v2 food dataset."""
+
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from jejuhufs.data.build_food_v2 import build_food_v2_dataset
+from jejuhufs.domain.dialogue_engine import scan_menu_board, translate_dialogue_turn
+from jejuhufs.domain.halal_kb import LANG_PROFILES, evaluate_menu_input
+
+
+class TestHalalGuardrail(unittest.TestCase):
+    def test_hidden_pork_always_red(self) -> None:
+        for text in ("제주 몸국", "고사리육개장", "전통 수애국", "돗고기 수육"):
+            for strictness in ("strict", "standard", "flexible"):
+                res = evaluate_menu_input(text, strictness=strictness, target_lang="ar_gulf")
+                self.assertEqual(res["traffic_light"], "red", f"Expected red for {text} ({strictness})")
+                self.assertTrue(res["halal_claim_blocked"])
+                self.assertEqual(res["kitchen_questions"], [])
+
+    def test_bingtteok_kitchen_card_flow(self) -> None:
+        # Before kitchen check -> yellow with lard question
+        res = evaluate_menu_input("동문시장 빙떡", strictness="standard", target_lang="ar_egypt")
+        self.assertEqual(res["traffic_light"], "yellow")
+        q_ids = [q["id"] for q in res["kitchen_questions"]]
+        self.assertIn("lard", q_ids)
+
+        # Merchant taps "No" (no lard) -> green
+        res_safe = evaluate_menu_input(
+            "동문시장 빙떡",
+            strictness="standard",
+            target_lang="ar_egypt",
+            kitchen_answers={"lard": False},
+        )
+        self.assertEqual(res_safe["traffic_light"], "green")
+
+        # Merchant taps "Yes" (uses lard) -> red
+        res_avoid = evaluate_menu_input(
+            "동문시장 빙떡",
+            strictness="standard",
+            target_lang="ar_egypt",
+            kitchen_answers={"lard": True},
+        )
+        self.assertEqual(res_avoid["traffic_light"], "red")
+
+    def test_strictness_filter_differentiation(self) -> None:
+        # Gusal (sea urchin soup): flexible -> green immediately; standard -> yellow (ask mirin/dashida)
+        flex = evaluate_menu_input("제주 구살국", strictness="flexible", target_lang="id")
+        std = evaluate_menu_input("제주 구살국", strictness="standard", target_lang="id")
+        self.assertEqual(flex["traffic_light"], "green")
+        self.assertEqual(std["traffic_light"], "yellow")
+
+    def test_no_uncertified_arabic_halal_overclaim(self) -> None:
+        for lang in ("ar_gulf", "ar_egypt", "ar_levant"):
+            self.assertEqual(LANG_PROFILES[lang]["dir"], "rtl")
+            res = evaluate_menu_input(
+                "제주 구살국",
+                strictness="standard",
+                target_lang=lang,
+                kitchen_answers={"mirin": False, "beef_dashida": False},
+            )
+            combined = " ".join(
+                [
+                    res["localized_output"]["headline"],
+                    res["localized_output"]["disclaimer"],
+                    *res["localized_output"]["notes"],
+                ]
+            )
+            self.assertNotIn("حلال", combined, f"Uncertified Arabic output must not assert حلال ({lang})")
+
+    def test_unknown_item_never_hallucinates_green(self) -> None:
+        res = evaluate_menu_input("알 수 없는 신메뉴 볶음", strictness="standard", target_lang="en")
+        self.assertEqual(res["traffic_light"], "yellow")
+        self.assertGreaterEqual(len(res["kitchen_questions"]), 1)
+
+    def test_build_food_v2_dataset_schema(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "jeju_food_v2.jsonl"
+            count = build_food_v2_dataset(out)
+            self.assertGreaterEqual(count, 25)
+            lines = out.read_text(encoding="utf-8").strip().splitlines()
+            self.assertEqual(len(lines), count)
+            first = json.loads(lines[0])
+            self.assertEqual(first["direction"], "d2s")
+            self.assertEqual(first["age"], "60대 이상")
+            self.assertEqual(len(first["messages"]), 3)
+
+    def test_scan_menu_board_myeolchi_and_momguk(self) -> None:
+        raw = "몸국 10,000\n멸치국수 8,000\n빙떡 5,000"
+        res = scan_menu_board(raw, target_lang="ar_gulf")
+        self.assertEqual(len(res["items"]), 3)
+        by_id = {it["id"]: it for it in res["items"]}
+        self.assertEqual(by_id["momguk"]["traffic_light"], "red")
+        self.assertEqual(by_id["myeolchi_guksu"]["traffic_light"], "yellow")
+        q_ids = [q["id"] for q in by_id["myeolchi_guksu"]["suggested_questions"]]
+        self.assertIn("pork_broth", q_ids)
+
+    def test_dialogue_bidirectional_ammiya_and_jeju(self) -> None:
+        # Tourist asks in Gulf Ammiya -> Jeju dialect for merchant
+        t_turn = translate_dialogue_turn(
+            speaker="tourist",
+            text="هل المرقة فيها لحم خنزير؟",
+            target_lang="ar_gulf",
+            dish_name="멸치국수",
+            tone="jeju",
+        )
+        self.assertIn("돗 육수", t_turn["merchant_jeju"])
+        self.assertIn("돼지 육수", t_turn["merchant_korean"])
+
+        # Merchant replies in Jeju dialect (safe) -> Ammiya + green + no uncertified حلال
+        m_safe = translate_dialogue_turn(
+            speaker="merchant",
+            text="아니, 멸치랑 다시마만 놩 끓여신디 돗 육수 안 들엄수다!",
+            target_lang="ar_gulf",
+        )
+        self.assertEqual(m_safe["updated_traffic_light"], "green")
+        self.assertNotIn("حلال", m_safe["tourist_reply"])
+
+        # Merchant replies in Jeju dialect (pork mixed) -> Ammiya + red
+        m_risk = translate_dialogue_turn(
+            speaker="merchant",
+            text="우리 집은 고기국수 돗뼈 육수 쪼끔 섞언 끓임수다.",
+            target_lang="ar_egypt",
+        )
+        self.assertEqual(m_risk["updated_traffic_light"], "red")
+        self.assertNotIn("حلال", m_risk["tourist_reply"])
+
+        # Merchant replies conditionally (can omit mirin) -> yellow
+        m_cond = translate_dialogue_turn(
+            speaker="merchant",
+            text="원래 맛술 쪼끔 들어가긴 햄수다. 빼곡 맑게 해줄 수 이수다!",
+            target_lang="ar_levant",
+        )
+        self.assertEqual(m_cond["updated_traffic_light"], "yellow")
+
+    def test_snack_board_safe_alternatives_and_quick_touch_replies(self) -> None:
+        from jejuhufs.domain.dialogue_engine import SAMPLE_MENU_BOARDS
+
+        snack = next(b for b in SAMPLE_MENU_BOARDS if b["id"] == "dongmun_snack")
+        scan = scan_menu_board(snack["raw_menu"], target_lang="ar_gulf")
+        self.assertEqual(len(scan["items"]), 5)
+        self.assertIn("safe_alternatives", scan)
+        alt_ids = [a["id"] for a in scan["safe_alternatives"]]
+        self.assertNotIn("suae", alt_ids)
+        self.assertIn("bingtteok", alt_ids)
+
+        q_no = translate_dialogue_turn("merchant", "아니요, 안 들어가요", target_lang="ar_gulf")
+        self.assertEqual(q_no["updated_traffic_light"], "green")
+        self.assertNotIn("حلال", q_no["tourist_reply"])
+
+        q_yes = translate_dialogue_turn("merchant", "네, 들어가요", target_lang="ar_egypt")
+        self.assertEqual(q_yes["updated_traffic_light"], "red")
+        self.assertNotIn("حلال", q_yes["tourist_reply"])
+
+        q_opt = translate_dialogue_turn("merchant", "빼고 해줄 수 있어요", target_lang="id")
+        self.assertEqual(q_opt["updated_traffic_light"], "yellow")
+
+    def test_six_real_jeju_boards_and_ko_profile(self) -> None:
+        from jejuhufs.domain.dialogue_engine import SAMPLE_MENU_BOARDS
+
+        by_board = {b["id"]: b for b in SAMPLE_MENU_BOARDS}
+        self.assertEqual(len(SAMPLE_MENU_BOARDS), 6)
+        for expected in ("woojin", "sunok", "jamae_noodle", "olle_galchi", "dongmun_snack", "black_pork"):
+            self.assertIn(expected, by_board)
+
+        woojin = scan_menu_board(by_board["woojin"]["raw_menu"], target_lang="ar_gulf")
+        self.assertEqual(woojin["summary_counts"]["red"], 2)
+        self.assertEqual(woojin["summary_counts"]["yellow"], 1)
+
+        sunok = scan_menu_board(by_board["sunok"]["raw_menu"], target_lang="ar_egypt")
+        self.assertEqual(sunok["summary_counts"]["red"], 0)
+        self.assertEqual(sunok["summary_counts"]["yellow"], 4)
+
+        ko_scan = scan_menu_board(by_board["woojin"]["raw_menu"], target_lang="ko")
+        self.assertEqual(ko_scan["target_lang"]["code"], "ko")
+        self.assertIn("돼지고기", ko_scan["items"][0]["localized_summary"])
+
+    def test_clause_level_mixed_reply_and_jeju_normalization(self) -> None:
+        from jejuhufs.domain.halal_kb import normalize_jeju_text_rule
+
+        decoded = normalize_jeju_text_rule("아니, 멸치랑 다시마만 놩 끓여신디 돗 육수 안 들엄수다!")
+        for residue in ("놩", "끓여신디", "돗", "들엄수다"):
+            self.assertNotIn(residue, decoded, f"Jeju residue '{residue}' left in: {decoded}")
+
+        # Mixed reply: clause 1 denies pork, clause 2 admits cooking alcohol -> MUST be red!
+        mixed = translate_dialogue_turn(
+            speaker="merchant",
+            text="돗고기는 안 들엄수다, 맛술은 쪼끔 놩수다.",
+            target_lang="ar_gulf",
+        )
+        self.assertEqual(mixed["updated_traffic_light"], "red")
+        self.assertEqual(mixed["reason_code"], "confirmed_alcohol")
+        self.assertNotIn("حلال", mixed["tourist_reply"])
+
+    def test_tourist_intents_and_all_7_langs_no_halal_overclaim(self) -> None:
+        spicy = translate_dialogue_turn("tourist", "Is this dish very spicy?", target_lang="en", dish_name="갈치조림")
+        self.assertEqual(spicy["detected_intent"], "spicy")
+        self.assertIn("맵", spicy["merchant_korean"])
+
+        allergy = translate_dialogue_turn("tourist", "I have a shellfish allergy", target_lang="en", dish_name="전복죽")
+        self.assertEqual(allergy["detected_intent"], "seafood_allergy")
+
+        general = translate_dialogue_turn("tourist", "What is in this plate?", target_lang="en", dish_name="빙떡")
+        self.assertEqual(general["detected_intent"], "general_ingredients")
+
+        for lang in ("ar_gulf", "ar_egypt", "ar_levant", "id", "ms", "en", "ko"):
+            scan = scan_menu_board("몸국 11,000\n전복물회 18,000\n오메기떡 11,000", target_lang=lang)
+            for it in scan["items"]:
+                self.assertNotIn("حلال", it["localized_summary"])
+            reply = translate_dialogue_turn("merchant", "아니요, 안 들어가요", target_lang=lang)
+            self.assertNotIn("حلال", reply["tourist_reply"])
+            self.assertNotIn("حلال", reply["disclaimer"])
+
+    def test_vercel_api_handler_importable(self) -> None:
+        import importlib.util
+        from pathlib import Path
+
+        api_file = Path(__file__).resolve().parents[1] / "api" / "index.py"
+        spec = importlib.util.spec_from_file_location("vercel_api_index", api_file)
+        assert spec is not None and spec.loader is not None
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        self.assertTrue(hasattr(mod, "handler"))
+
+    def test_rafiq_extensions_jcc_and_culture_all_7_langs(self) -> None:
+        from jejuhufs.domain.rafiq_guide import get_rafiq_extensions
+
+        for lang in ("ar_gulf", "ar_egypt", "ar_levant", "id", "ms", "en", "ko"):
+            ext = get_rafiq_extensions(lang)
+            self.assertEqual(len(ext["shopping"]), 4)
+            self.assertEqual(len(ext["explore"]), 3)
+            self.assertTrue(ext["halal_claim_blocked"])
+            for s in ext["shopping"]:
+                self.assertNotIn("حلال", s["summary"])
+                self.assertNotIn("حلال", s["cert_badge"])
+            for sp in ext["explore"]:
+                self.assertNotIn("حلال", sp["story"])
+
+    def test_remote_jeju_translator_and_fallback(self) -> None:
+        from unittest.mock import MagicMock, patch
+
+        from jejuhufs.web.demo_server import RemoteJejuTranslator
+
+        # Disabled URL -> clean None fallback
+        disabled = RemoteJejuTranslator(None)
+        self.assertEqual(disabled.translate_with_source("돗고기 안 들엄수다"), (None, None))
+
+        # Mocked HF Space 200 response
+        mock_resp = MagicMock()
+        mock_resp.status = 200
+        mock_resp.read.return_value = json.dumps(
+            {"standard": "돼지고기 안 들어갑니다", "source": "hf_space_qwen3_0.6b"}
+        ).encode("utf-8")
+        mock_resp.__enter__.return_value = mock_resp
+
+        remote = RemoteJejuTranslator("https://example.hf.space/translate", timeout_sec=3.0)
+        with patch("jejuhufs.web.demo_server.urlopen", return_value=mock_resp):
+            std, src = remote.translate_with_source("돗고기 안 들엄수다")
+        self.assertEqual(std, "돼지고기 안 들어갑니다")
+        self.assertEqual(src, "hf_space_qwen3_0.6b")
+
+        # Unreachable/timeout -> safe fallback (None, None)
+        with patch("jejuhufs.web.demo_server.urlopen", side_effect=TimeoutError("sleep")):
+            self.assertEqual(remote.translate_with_source("돗고기 안 들엄수다"), (None, None))
+
+    def test_browser_ondevice_translation_source_propagation(self) -> None:
+        res = translate_dialogue_turn(
+            speaker="merchant",
+            text="돗고기 안 들엄수다, 멸치 국물만 씁니다.",
+            target_lang="ar_gulf",
+            model_translation="돼지고기 안 들어갑니다, 멸치 육수만 씁니다.",
+            translation_source="browser_qwen3_0.6b",
+        )
+        self.assertEqual(res["translation_source"], "browser_qwen3_0.6b")
+        self.assertEqual(res["updated_traffic_light"], "green")
+        self.assertIn("돼지고기", res["decoded_korean"])
+        self.assertNotIn("حلال", res["tourist_reply"])
+
+
+if __name__ == "__main__":
+    unittest.main()

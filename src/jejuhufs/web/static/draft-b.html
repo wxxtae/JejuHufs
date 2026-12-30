@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ko" data-surface="stone">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>JejuHufs Draft B (Jeju Stone and Hallabong)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/tokens.css" />
+  <style>
+    body {
+      min-height: 100vh;
+    }
+
+    .draft-bar {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 12px 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .draft-pills {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .draft-pills a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      transition: background var(--motion-fast), color var(--motion-fast);
+    }
+    .draft-pills a[aria-current="page"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+    .lang-select {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sheet {
+      max-width: 440px;
+      margin: 14px auto 32px;
+      padding: 0 18px;
+    }
+
+    .mascot-hero {
+      text-align: center;
+      padding: 18px 8px 20px;
+    }
+    .mascot-hero img {
+      width: 72px;
+      height: 72px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .mascot-hero h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+    .mascot-hero p {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .shop-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .shop-btn {
+      flex: 1;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 9px 10px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color var(--motion-fast), background var(--motion-fast), color var(--motion-fast);
+    }
+    .shop-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .menu-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .menu-strip::-webkit-scrollbar { display: none; }
+    .dish-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      transition: border-color var(--motion-fast), background var(--motion-fast), color var(--motion-fast);
+    }
+    .dish-pill[aria-selected="true"] {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--surface);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .dot.red { background: var(--red); }
+    .dot.yellow { background: var(--amber-dot); }
+    .dot.green { background: var(--green); }
+
+    .canvas {
+      margin-top: 14px;
+      background: var(--surface);
+      border-radius: 22px;
+      border: 1px solid var(--hairline);
+      padding: 20px 18px;
+    }
+    .dish-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .dish-banner h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .dish-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .verdict-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+    .verdict-tag.red { background: var(--red-tint); color: var(--red); }
+    .verdict-tag.yellow { background: var(--amber-tint); color: var(--amber); }
+    .verdict-tag.green { background: var(--green-tint); color: var(--green); }
+
+    .summary-ar {
+      margin: 14px 0 0;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .ask-chips {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .ask-chip {
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 13px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: border-color var(--motion-fast), background var(--motion-fast);
+    }
+    .ask-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .exchange {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .host-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .host-line img {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .host-speech {
+      flex: 1;
+      background: var(--bg);
+      border-radius: 4px 16px 16px 16px;
+      padding: 13px 15px;
+    }
+    .host-speech strong {
+      display: block;
+      font-size: 16.5px;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+    }
+    .host-speech small {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .reply-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .reply-chip {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .reply-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .compose {
+      display: flex;
+      gap: 8px;
+    }
+    .compose input {
+      flex: 1;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    .compose button {
+      border: none;
+      background: var(--accent);
+      color: var(--text-on-accent);
+      border-radius: var(--radius-md);
+      padding: 0 15px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--motion-fast);
+    }
+    .compose button:hover { background: var(--accent-hover); }
+
+    .ammiya-result {
+      padding: 14px 16px;
+      border-radius: 16px 4px 16px 16px;
+      font-size: 14.5px;
+    }
+    .ammiya-result.green { background: var(--green-tint); color: var(--green); }
+    .ammiya-result.red { background: var(--red-tint); color: var(--red); }
+    .ammiya-result.yellow { background: var(--amber-tint); color: var(--amber); }
+  </style>
+</head>
+<body>
+  <nav class="draft-bar" aria-label="디자인 초안 비교">
+    <div class="draft-pills">
+      <a href="/draft-a">A 화이트</a>
+      <a href="/draft-b" aria-current="page">B 제주석</a>
+      <a href="/draft-c">C 야시장</a>
+    </div>
+    <select class="lang-select" id="langSelect" aria-label="관광객 언어 선택">
+      <option value="ar_gulf">걸프 암미야</option>
+      <option value="ar_egypt">이집트 암미야</option>
+      <option value="ar_levant">레반트 암미야</option>
+      <option value="id">인도네시아어</option>
+      <option value="ms">말레이어</option>
+      <option value="en">English</option>
+    </select>
+  </nav>
+
+  <main class="sheet">
+    <header class="mascot-hero">
+      <img src="/assets/hareubang.svg" alt="제주 돌하르방 통역 친구" />
+      <h1>혼저 옵서예, 메뉴 같이 볼게요</h1>
+      <p>메뉴를 고르면 돌하르방이 제주 사투리로 사장님께 여쭤봐 드려요.</p>
+    </header>
+
+    <div class="shop-switch" id="shopSwitch"></div>
+    <div class="menu-strip" id="menuStrip" role="tablist" aria-label="스캔된 메뉴"></div>
+
+    <section class="canvas" id="canvas" aria-live="polite"></section>
+  </main>
+
+  <script>
+    const state = {
+      boards: [],
+      sampleReplies: [],
+      boardIdx: 0,
+      lang: "ar_gulf",
+      scan: null,
+      dishIdx: 2,
+      activeQ: null,
+      reply: null,
+    };
+    const $ = (id) => document.getElementById(id);
+    const labelMap = { red: "피해야 함", yellow: "확인 필요", green: "안심" };
+
+    async function init() {
+      const res = await fetch("/api/menu-boards");
+      const data = await res.json();
+      state.boards = data.menu_boards;
+      state.sampleReplies = data.merchant_sample_replies;
+      renderShops();
+      await scan();
+    }
+
+    function renderShops() {
+      const wrap = $("shopSwitch");
+      wrap.innerHTML = "";
+      state.boards.forEach((b, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "shop-btn";
+        btn.setAttribute("aria-pressed", String(i === state.boardIdx));
+        btn.textContent = b.shop_name;
+        btn.addEventListener("click", () => {
+          state.boardIdx = i;
+          state.dishIdx = i === 0 ? 2 : 1;
+          state.activeQ = null;
+          state.reply = null;
+          renderShops();
+          scan();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    async function scan() {
+      const res = await fetch("/api/scan-menu", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ raw_menu: state.boards[state.boardIdx].raw_menu, target_lang: state.lang }),
+      });
+      state.scan = await res.json();
+      renderStrip();
+      renderCanvas();
+    }
+
+    function renderStrip() {
+      const strip = $("menuStrip");
+      strip.innerHTML = "";
+      state.scan.items.forEach((it, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "dish-pill";
+        b.setAttribute("aria-selected", String(i === state.dishIdx));
+        b.innerHTML = `<span class="dot ${it.traffic_light}"></span>${it.menu_name}`;
+        b.addEventListener("click", () => {
+          state.dishIdx = i;
+          state.activeQ = null;
+          state.reply = null;
+          renderStrip();
+          renderCanvas();
+        });
+        strip.appendChild(b);
+      });
+    }
+
+    async function sendMerchant(jeju) {
+      if (!jeju.trim()) return;
+      const res = await fetch("/api/dialogue", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ speaker: "merchant", text: jeju, target_lang: state.lang }),
+      });
+      state.reply = await res.json();
+      state.scan.items[state.dishIdx].traffic_light = state.reply.updated_traffic_light;
+      renderStrip();
+      renderCanvas();
+    }
+
+    function renderCanvas() {
+      const c = $("canvas");
+      const it = state.scan.items[state.dishIdx];
+      const lg = state.scan.target_lang;
+
+      c.innerHTML = `
+        <div class="dish-banner">
+          <div>
+            <h2>${it.menu_name}</h2>
+            <div class="dish-meta"><span>${it.standard_ko}</span><span>${it.price}</span></div>
+          </div>
+          <span class="verdict-tag ${it.traffic_light}">${labelMap[it.traffic_light]}</span>
+        </div>
+        <p class="summary-ar ar" dir="${lg.dir}" lang="${lg.lang_attr}">${it.localized_summary}</p>
+      `;
+
+      if (it.suggested_questions.length) {
+        const chips = document.createElement("div");
+        chips.className = "ask-chips";
+        it.suggested_questions.forEach((q) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ask-chip";
+          btn.innerHTML = `<span class="ar" dir="${lg.dir}" lang="${lg.lang_attr}">${q.tourist_text}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+          btn.addEventListener("click", () => {
+            state.activeQ = q;
+            state.reply = null;
+            renderCanvas();
+          });
+          chips.appendChild(btn);
+        });
+        c.appendChild(chips);
+
+        const qNow = state.activeQ || it.suggested_questions[0];
+        const ex = document.createElement("div");
+        ex.className = "exchange";
+        ex.innerHTML = `
+          <div class="host-line">
+            <img src="/assets/hareubang.svg" alt="" aria-hidden="true" />
+            <div class="host-speech">
+              <strong>${qNow.merchant_jeju}</strong>
+              <small>${qNow.merchant_korean}</small>
+            </div>
+          </div>
+          <div class="reply-row" id="rRow"></div>
+          <div class="compose">
+            <input type="text" id="mIn" placeholder="사장님 제주어 답변 입력..." />
+            <button type="button" id="mBtn">전달</button>
+          </div>
+        `;
+        c.appendChild(ex);
+
+        const rRow = ex.querySelector("#rRow");
+        state.sampleReplies.slice(0, 3).forEach((r) => {
+          const rb = document.createElement("button");
+          rb.type = "button";
+          rb.className = "reply-chip";
+          rb.textContent = r.label;
+          rb.addEventListener("click", () => sendMerchant(r.jeju));
+          rRow.appendChild(rb);
+        });
+        const mIn = ex.querySelector("#mIn");
+        ex.querySelector("#mBtn").addEventListener("click", () => sendMerchant(mIn.value));
+
+        if (state.reply) {
+          const r = state.reply;
+          const out = document.createElement("div");
+          out.className = `ammiya-result ${r.updated_traffic_light}`;
+          out.innerHTML = `
+            <div class="ar" dir="${r.target_lang.dir}" lang="${r.target_lang.lang_attr}" style="font-weight:600;">${r.tourist_reply}</div>
+            <div style="margin-top:6px; font-size:12px; opacity:0.88;">해독: ${r.decoded_korean}</div>
+          `;
+          ex.appendChild(out);
+        }
+      }
+    }
+
+    $("langSelect").addEventListener("change", (e) => {
+      state.lang = e.target.value;
+      state.reply = null;
+      scan();
+    });
+
+    init();
+  </script>
+</body>
+</html>

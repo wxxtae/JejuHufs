@@ -1,0 +1,3185 @@
+<!doctype html>
+<html lang="ko" data-surface="stone">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#eff2f5" id="themeColorMeta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Rafiq" />
+  <title>Rafiq (라피끄)</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/assets/hareubang.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/tokens.css" />
+  <style>
+    body {
+      min-height: 100dvh;
+    }
+
+    /* 99% Mobile-First Shell (centered calmly on desktop) */
+    .app-frame {
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 44px);
+    }
+
+    @media (min-width: 600px) {
+      body {
+        padding-block: 16px;
+      }
+      .app-frame {
+        min-height: calc(100dvh - 32px);
+        background: var(--bg);
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-md);
+        padding: 20px 20px calc(var(--bottom-nav-h) + 44px);
+      }
+    }
+
+    /* 1-Row Ultra-Slim Topbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 0 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .brand-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-avatar img {
+      width: 26px;
+      height: 26px;
+      display: block;
+    }
+    .brand-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .lang-btn,
+    .surface-cycle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      height: var(--target-size);
+      min-inline-size: var(--target-size);
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--motion-fast), border-color var(--motion-fast);
+    }
+    .lang-btn:hover,
+    .surface-cycle-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--text-secondary);
+    }
+    .lang-popover {
+      margin: auto;
+      inset: auto;
+      top: 64px;
+      right: 16px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-lg);
+      padding: 6px;
+      min-width: 196px;
+      box-shadow: var(--shadow-float);
+    }
+    .lang-popover::backdrop {
+      background: transparent;
+    }
+    .lang-option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .lang-option {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      min-block-size: 40px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: start;
+      transition: background var(--motion-fast), color var(--motion-fast);
+    }
+    .lang-option:hover {
+      background: var(--surface-hover);
+    }
+    .lang-option[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .surface-cycle-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--text-secondary);
+    }
+
+    /* Views */
+    .view[hidden] {
+      display: none;
+    }
+
+    /* Compact Jeju Companion Header Band (No vertical bloat) */
+    .companion-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 2px 14px;
+    }
+    .companion-copy {
+      min-width: 0;
+      flex: 1;
+    }
+    .companion-copy h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+    .companion-copy p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .scan-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      background: var(--accent);
+      color: var(--text-on-accent);
+      border-radius: var(--radius-pill);
+      min-block-size: 44px;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background var(--motion-fast), transform var(--motion-fast);
+    }
+    .scan-cta:hover {
+      background: var(--accent-hover);
+    }
+    .scan-cta:active {
+      transform: scale(0.98);
+    }
+
+    /* Horizontal Snap Strip for Restaurants (1 crisp row, never wraps 3 lines) */
+    .board-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      padding: 2px 0 10px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+    }
+    .board-pill {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: var(--radius-pill);
+      min-block-size: 38px;
+      padding: 0 13px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
+    }
+    .board-pill[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Status Filter Chips */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .filter-chip {
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: var(--radius-pill);
+      min-block-size: 36px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast);
+    }
+    .filter-chip[aria-pressed="true"] {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--surface);
+    }
+
+    /* Attached Menu Photo Strip */
+    .photo-preview {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+    .photo-preview[hidden] {
+      display: none;
+    }
+    .photo-preview img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline);
+      flex-shrink: 0;
+    }
+    .photo-preview-info {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .photo-preview-info strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    /* Flat Grouped Menu List (Zero Nested Cards) */
+    .menu-group {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .menu-row {
+      width: 100%;
+      border: none;
+      background: var(--surface);
+      color: var(--text);
+      min-block-size: 64px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: start;
+      cursor: pointer;
+      border-bottom: 1px solid var(--hairline);
+      font-family: inherit;
+      transition: background var(--motion-fast);
+    }
+    .menu-row:last-child {
+      border-bottom: none;
+    }
+    .menu-row:hover {
+      background: var(--surface-hover);
+    }
+    .row-main {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-dot.red { background: var(--red); }
+    .status-dot.yellow { background: var(--amber-dot); }
+    .status-dot.green { background: var(--green); }
+    .row-copy {
+      min-width: 0;
+      flex: 1;
+    }
+    .row-title {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      flex-wrap: wrap;
+    }
+    .row-price {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .row-summary {
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .chev {
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    [dir="rtl"] .chev-flip {
+      transform: scaleX(-1);
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge.red { background: var(--red-tint); color: var(--red); border: 1px solid var(--red-border); }
+    .badge.yellow { background: var(--amber-tint); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge.green { background: var(--green-tint); color: var(--green); border: 1px solid var(--green-border); }
+
+    .board-disclaimer {
+      margin: 14px 4px 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .empty-state {
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+    }
+
+    /* Dish Detail View */
+    .detail-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      min-block-size: var(--target-size);
+      padding: 0 13px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--motion-fast);
+    }
+    .back-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .detail-sheet {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-xl);
+      padding: 16px 15px;
+    }
+    .detail-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+    .detail-sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .detail-summary {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .trap-note {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .divider-sec {
+      margin-top: 13px;
+      padding-top: 13px;
+      border-top: 1px solid var(--hairline);
+    }
+    .sec-title {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* Safe Alternatives */
+    .alt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .alt-btn {
+      width: 100%;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      min-block-size: 54px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: start;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color var(--motion-fast), background var(--motion-fast);
+    }
+    .alt-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .alt-btn strong {
+      display: block;
+      font-size: 14.5px;
+    }
+    .alt-btn small {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Question Chips + Custom Ask */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .q-btn {
+      width: 100%;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      min-block-size: 46px;
+      padding: 10px 13px;
+      text-align: start;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color var(--motion-fast), background var(--motion-fast);
+    }
+    .q-btn[aria-pressed="true"],
+    .q-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .ask-row {
+      display: flex;
+      gap: 7px;
+      margin-top: 9px;
+    }
+    .text-input {
+      flex: 1;
+      min-width: 0;
+      min-block-size: 44px;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .action-btn {
+      border: none;
+      background: var(--accent);
+      color: var(--text-on-accent);
+      border-radius: var(--radius-md);
+      min-block-size: 44px;
+      padding: 0 15px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--motion-fast);
+    }
+    .action-btn:hover {
+      background: var(--accent-hover);
+    }
+    .voice-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      min-block-size: 44px;
+      min-inline-size: 44px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: border-color var(--motion-fast), color var(--motion-fast);
+    }
+    .voice-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* High-Contrast Merchant Show Block (always dir="ltr" lang="ko") */
+    .merchant-surface {
+      background: var(--flip-bg);
+      color: var(--flip-ink);
+      border: 1px solid var(--flip-border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+    .merchant-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .merchant-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--flip-muted);
+    }
+    .merchant-tools {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid var(--flip-border);
+      background: transparent;
+      color: var(--flip-ink);
+      border-radius: var(--radius-pill);
+      min-block-size: 36px;
+      padding: 0 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--motion-fast);
+    }
+    .ghost-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+    .surface-outline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      min-block-size: 42px;
+      padding: 0 13px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--motion-fast), border-color var(--motion-fast);
+    }
+    .surface-outline-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--text-secondary);
+    }
+    .result-banner .ghost-btn {
+      border-color: currentColor;
+      color: inherit;
+    }
+    .merchant-question {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.42;
+      letter-spacing: -0.02em;
+      color: var(--flip-ink);
+    }
+    .merchant-alt {
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      color: var(--flip-muted);
+    }
+    .merchant-cta-row {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+    }
+    .expand-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      background: var(--pill-dark);
+      color: var(--pill-dark-text);
+      border-radius: var(--radius-md);
+      min-block-size: 46px;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--motion-fast);
+    }
+    .expand-btn:hover {
+      background: var(--pill-dark-hover);
+    }
+
+    /* 3-Second Kitchen Touch Buttons */
+    .quick-touch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .touch-btn {
+      width: 100%;
+      border: 1.5px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      min-block-size: 48px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background var(--motion-fast), border-color var(--motion-fast);
+    }
+    .touch-btn.safe {
+      border-color: var(--green-border);
+      background: var(--green-tint);
+      color: var(--green);
+    }
+    .touch-btn.risk {
+      border-color: var(--red-border);
+      background: var(--red-tint);
+      color: var(--red);
+    }
+    .touch-btn.opt {
+      border-color: var(--amber-border);
+      background: var(--amber-tint);
+      color: var(--amber);
+    }
+
+    /* Progressive Disclosure for Jeju Dialect Input & On-Device SLM */
+    .dialect-disclosure {
+      margin-top: 14px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 12px;
+    }
+    .dialect-disclosure summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-block-size: 40px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      list-style: none;
+    }
+    .dialect-disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+    .disclosure-caret {
+      transition: transform var(--motion-fast);
+      flex-shrink: 0;
+    }
+    .dialect-disclosure[open] .disclosure-caret {
+      transform: rotate(180deg);
+    }
+    .dialect-body {
+      padding-top: 10px;
+    }
+
+    .sample-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 8px;
+    }
+    .sample-chip {
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text-secondary);
+      border-radius: var(--radius-pill);
+      min-block-size: 34px;
+      padding: 0 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sample-chip:hover {
+      color: var(--text);
+      border-color: var(--text-secondary);
+    }
+    .status-feedback {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+      min-height: 16px;
+    }
+
+    .result-banner {
+      margin-top: 14px;
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      border: 1px solid var(--hairline);
+    }
+    .result-banner.green {
+      background: var(--green-tint);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+    .result-banner.red {
+      background: var(--red-tint);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+    .result-banner.yellow {
+      background: var(--amber-tint);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+    .result-banner-main {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .result-banner-sub {
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      opacity: 0.92;
+    }
+    .result-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .engine-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+    }
+    .engine-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      min-width: 0;
+    }
+    .engine-meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .engine-btn {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      min-block-size: var(--target-size);
+      padding: 0 13px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color var(--motion-fast), background var(--motion-fast), color var(--motion-fast);
+    }
+    .engine-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .engine-btn[aria-pressed="true"] {
+      border-color: var(--green-border);
+      background: var(--green-tint);
+      color: var(--green);
+    }
+    .engine-btn:disabled {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border-color: var(--hairline);
+      cursor: wait;
+    }
+
+    .busy-fallback {
+      margin-top: 12px;
+      width: 100%;
+      border: 1px solid var(--hairline);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border-radius: var(--radius-md);
+      min-block-size: 44px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .busy-fallback:hover {
+      color: var(--text);
+      border-color: var(--text-secondary);
+    }
+
+    /* Quick 3-Second Stall Card View (UC-2) & Shop / Explore Sheets */
+    .section-head {
+      padding: 4px 2px 14px;
+    }
+    .section-head h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.28;
+    }
+    .section-head p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .quick-custom-box {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+    .quick-custom-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .ext-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ext-sheet {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+    .ext-sheet h2 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .ext-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ext-summary {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .ext-meta {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .staff-strip {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+    }
+    .staff-strip p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .staff-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .staff-show-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      background: var(--pill-dark);
+      color: var(--pill-dark-text);
+      border-radius: var(--radius-md);
+      min-block-size: 42px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .staff-show-btn:hover {
+      background: var(--pill-dark-hover);
+    }
+    .bridge-cta {
+      margin-top: 12px;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: var(--radius-md);
+      min-block-size: 44px;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--motion-fast), color var(--motion-fast);
+    }
+    .bridge-cta:hover {
+      background: var(--accent);
+      color: var(--text-on-accent);
+    }
+
+    /* Fixed Mobile Bottom Tab Bar (Thumb-Zone First) */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      z-index: 20;
+      background: var(--surface-bar);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--hairline);
+      padding: 6px max(10px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+    @media (min-width: 600px) {
+      .bottom-nav {
+        bottom: 16px;
+        border: 1px solid var(--hairline);
+        border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      }
+    }
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: var(--radius-md);
+      min-block-size: 48px;
+      padding: 4px 2px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color var(--motion-fast), background var(--motion-fast);
+    }
+    .tab-btn[aria-current="page"] {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Native Dialogs (Full-Screen Merchant Card + Menu Scan) */
+    dialog {
+      max-width: 440px;
+      width: calc(100% - 24px);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-dialog);
+    }
+    dialog::backdrop {
+      background: var(--backdrop-bg);
+      backdrop-filter: blur(4px);
+    }
+    dialog.merchant-modal {
+      background: var(--flip-bg);
+      color: var(--flip-ink);
+      border-color: var(--flip-border);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .close-btn {
+      border: 1px solid var(--hairline);
+      background: var(--surface-subtle);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      min-block-size: 38px;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .merchant-modal .close-btn {
+      border-color: var(--flip-border);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .modal-big-q {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: -0.025em;
+      color: var(--flip-ink);
+    }
+    .modal-sub-q {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--flip-muted);
+    }
+    .modal-speak-row {
+      margin-bottom: 16px;
+    }
+    .modal-touch-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .modal-touch-btn {
+      width: 100%;
+      border: 1.5px solid var(--flip-border);
+      border-radius: var(--radius-lg);
+      min-block-size: 56px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 17.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .modal-touch-btn.safe {
+      background: var(--flip-green-tint);
+      border-color: var(--flip-green-border);
+      color: var(--flip-green);
+    }
+    .modal-touch-btn.risk {
+      background: var(--flip-red-tint);
+      border-color: var(--flip-red-border);
+      color: var(--flip-red);
+    }
+    .modal-touch-btn.opt {
+      background: var(--flip-amber-tint);
+      border-color: var(--flip-amber-border);
+      color: var(--flip-amber);
+    }
+
+    .file-drop {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1.5px dashed var(--hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      min-block-size: 52px;
+      padding: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .file-drop:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .file-drop input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .modal-textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      margin: 6px 0 12px;
+      resize: vertical;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .modal-note {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-frame" id="appFrame" dir="rtl">
+    <!-- 1-Row Slim Topbar -->
+    <header class="topbar" dir="ltr">
+      <div class="brand">
+        <div class="brand-avatar">
+          <img src="/assets/hareubang.svg" alt="Rafiq Dol Hareubang" width="26" height="26" />
+        </div>
+        <span class="brand-name" id="brandName">رفيق</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="lang-btn" id="langBtn" popovertarget="langPopover" aria-haspopup="menu" aria-label="Language">
+          <span id="langBtnLabel">الخليج</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div id="langPopover" class="lang-popover" popover="auto" dir="ltr">
+          <div class="lang-option-list" id="langOptionList" role="menu"></div>
+        </div>
+        <button type="button" class="surface-cycle-btn" id="surfaceCycleBtn" aria-label="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/>
+            <path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.41 1.41"/>
+            <path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/>
+            <path d="M20 12h2"/>
+            <path d="m6.34 17.66-1.41 1.41"/>
+            <path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <span id="surfaceLabel">حجر</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="appMain">
+      <!-- VIEW 1: Eat / Menu Board Scanner -->
+      <section id="boardView" class="view">
+        <div class="companion-bar">
+          <div class="companion-copy">
+            <h1 id="heroTitle"></h1>
+            <p id="heroSub"></p>
+          </div>
+          <button type="button" class="scan-cta" id="openScanBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            <span id="scanBtnLabel">스캔</span>
+          </button>
+        </div>
+
+        <div class="board-strip" id="boardStrip" role="region" aria-label="Sample Jeju restaurants" tabindex="0"></div>
+        <div class="filter-row" id="filterRow" role="group" aria-label="Dish filters"></div>
+
+        <div class="photo-preview" id="photoPreview" hidden>
+          <div id="photoThumbSlot"></div>
+          <div class="photo-preview-info">
+            <strong id="photoName"></strong>
+            <span id="photoHint"></span>
+          </div>
+        </div>
+
+        <section class="menu-group" id="menuList" aria-live="polite"></section>
+        <p class="board-disclaimer" id="boardDisclaimer"></p>
+      </section>
+
+      <!-- VIEW 1B: Dish Detail & Bidirectional Interpreter -->
+      <section id="detailView" class="view" hidden aria-live="polite"></section>
+
+      <!-- VIEW 2: Quick 3-Second Stall Cards (No Menu Board Needed) -->
+      <section id="quickView" class="view" hidden aria-live="polite"></section>
+
+      <!-- VIEW 3: Shop (JCC vs Official Religious Cert) -->
+      <section id="shopView" class="view" hidden aria-live="polite"></section>
+
+      <!-- VIEW 4: Explore (Jeju x Middle East Cultural Stories) -->
+      <section id="exploreView" class="view" hidden aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- Fixed Bottom Thumb-Zone Navigation -->
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button type="button" class="tab-btn" data-mode="eat" aria-current="page" id="modeEatBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+        <path d="M7 2v20"/>
+        <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+      </svg>
+      <span id="modeEatLabel">먹기</span>
+    </button>
+    <button type="button" class="tab-btn" data-mode="quick" id="modeQuickBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        <path d="M8 10h8"/>
+        <path d="M8 14h5"/>
+      </svg>
+      <span id="modeQuickLabel">3초 카드</span>
+    </button>
+    <button type="button" class="tab-btn" data-mode="shop" id="modeShopBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+        <path d="M3 6h18"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      <span id="modeShopLabel">사기 JCC</span>
+    </button>
+    <button type="button" class="tab-btn" data-mode="explore" id="modeExploreBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+      </svg>
+      <span id="modeExploreLabel">둘러보기</span>
+    </button>
+  </nav>
+
+  <!-- Native Dialog 1: Full-Screen High-Contrast Merchant Card (always dir="ltr" lang="ko") -->
+  <dialog id="merchantModal" class="merchant-modal" dir="ltr" lang="ko" closedby="any">
+    <div class="modal-head">
+      <h2 id="merchantModalShop">사장님, 3초만 확인해주세요</h2>
+      <button type="button" class="close-btn" id="closeMerchantModal">닫기</button>
+    </div>
+    <p class="modal-big-q" id="modalBigQ"></p>
+    <p class="modal-sub-q" id="modalSubQ"></p>
+    <div class="modal-speak-row">
+      <button type="button" class="ghost-btn" id="modalSpeakBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        음성으로 읽어주기
+      </button>
+    </div>
+    <div class="modal-touch-stack" id="modalTouchStack"></div>
+  </dialog>
+
+  <!-- Native Dialog 2: Menu Board Camera / Text Scan -->
+  <dialog id="scanModal" closedby="any">
+    <div class="modal-head">
+      <h2 id="scanModalTitle">메뉴판 스캔</h2>
+      <button type="button" class="close-btn" id="closeScanModal">닫기</button>
+    </div>
+    <p class="modal-note" id="scanModalHint"></p>
+    <label class="file-drop">
+      <input type="file" id="menuFileInput" accept="image/*" capture="environment" />
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+      </svg>
+      <span id="fileDropLabel">사진 촬영 또는 메뉴판 이미지 선택</span>
+    </label>
+    <div class="sample-chips" id="scanSampleChips"></div>
+    <textarea class="modal-textarea" id="rawMenuInput" aria-label="Menu text"></textarea>
+    <div class="modal-footer">
+      <button type="button" class="close-btn" id="cancelScanBtn">취소</button>
+      <button type="button" class="action-btn" id="applyScanBtn">스캔 적용</button>
+    </div>
+  </dialog>
+
+  <script>
+    const SURFACES = [
+      { id: "stone", themeColor: "#eff2f5" },
+      { id: "night", themeColor: "#0d0f13" },
+      { id: "white", themeColor: "#f4f5f8" },
+    ];
+
+    const LANG_OPTIONS = [
+      { code: "ar_gulf", label: "العربية (الخليج)", short: "الخليج" },
+      { code: "ar_egypt", label: "العربية (مصر)", short: "مصر" },
+      { code: "ar_levant", label: "العربية (الشام)", short: "الشام" },
+      { code: "id", label: "Bahasa Indonesia", short: "ID" },
+      { code: "ms", label: "Bahasa Melayu", short: "MY" },
+      { code: "en", label: "English", short: "EN" },
+      { code: "ko", label: "한국어", short: "한국어" },
+    ];
+
+    const QUICK_CARDS = [
+      {
+        id: "pork_broth",
+        jeju: "사장님, 여기 돗고기나 돗 육수(돼지 뼈 국물) 들엄수과?",
+        ko: "사장님, 이 음식에 돼지고기나 돼지 육수가 들어가나요?",
+        riskReply: "네, 돼지 육수가 들어가요",
+        label: {
+          ar_gulf: "لحم خنزير أو مرقة خنزير؟",
+          ar_egypt: "فيه لحم أو مرقة خنزير؟",
+          ar_levant: "فيه لحم أو مرقة خنزير؟",
+          id: "Ada daging atau kaldu babi?",
+          ms: "Ada daging atau sup babi?",
+          en: "Pork meat or pork broth?",
+          ko: "돼지고기나 돼지 육수 여부",
+        },
+        sub: {
+          ar_gulf: "الأهم للشوربات والنودلز في جيجو",
+          ar_egypt: "مهم جداً للشوربة والنودلز في جيجو",
+          ar_levant: "مهم للشوربات والنودلز في جيجو",
+          id: "Wajib cek untuk kuah & mi Jeju",
+          ms: "Penting untuk sup & mi Jeju",
+          en: "Essential for Jeju soups and noodles",
+          ko: "국수, 탕, 조림 주문 전 필수 확인",
+        },
+      },
+      {
+        id: "lard_oil",
+        jeju: "사장님, 지질 때 돗지름(돼지기름) 써신가요?",
+        ko: "사장님, 부치거나 볶을 때 돼지기름(라드)을 쓰시나요?",
+        riskReply: "네, 돼지기름(라드)을 써요",
+        label: {
+          ar_gulf: "يستخدمون شحم خنزير للطبخ؟",
+          ar_egypt: "بتستخدموا دهن خنزير في القلي؟",
+          ar_levant: "بتستخدموا دهن خنزير بالطبخ؟",
+          id: "Pakai minyak babi (lard)?",
+          ms: "Guna lemak babi untuk masak?",
+          en: "Cooked with pork lard?",
+          ko: "돼지기름(라드) 사용 여부",
+        },
+        sub: {
+          ar_gulf: "مهم لفطائر السوق وأكشاك الشارع",
+          ar_egypt: "مهم للفطاير وأكشاك السوق",
+          ar_levant: "مهم للفطاير وأكشاك السوق",
+          id: "Cek untuk jajanan goreng & bingtteok",
+          ms: "Semak untuk kuih goreng & bingtteok",
+          en: "Check for griddle snacks like bingtteok",
+          ko: "빙떡, 전, 시장 간식 조리 확인",
+        },
+      },
+      {
+        id: "alcohol_mirin",
+        jeju: "사장님, 요리에 술이나 맛술(미림) 들엄수과?",
+        ko: "사장님, 요리할 때 술이나 맛술(미림)이 들어가나요?",
+        riskReply: "네, 맛술이 들어가요",
+        label: {
+          ar_gulf: "فيه كحول طبخ (ميرين أو سوجو)؟",
+          ar_egypt: "فيه كحول طبخ أو ميرين في الأكل؟",
+          ar_levant: "فيه كحول طبخ أو ميرين؟",
+          id: "Pakai alkohol masak (mirin)?",
+          ms: "Ada alkohol masakan (mirin)?",
+          en: "Cooking alcohol or mirin?",
+          ko: "조리용 술, 맛술 포함 여부",
+        },
+        sub: {
+          ar_gulf: "يُضاف أحياناً لصلصة السمك المشوي أو المطبوخ",
+          ar_egypt: "أحياناً بيتحط على صلصة السمك",
+          ar_levant: "أحياناً بينضاف لصلصة السمك",
+          id: "Sering dipakai di saus ikan rebus",
+          ms: "Kerap digunakan dalam sos ikan",
+          en: "Often added to braised seafood glazes",
+          ko: "갈치조림, 생선조림, 양념장 확인",
+        },
+      },
+      {
+        id: "cross_grill",
+        jeju: "사장님, 돗고기 굽던 불판이나 지름 같이 씀수과?",
+        ko: "사장님, 돼지고기를 굽던 불판이나 기름을 같이 쓰시나요?",
+        riskReply: "네, 돼지고기 불판과 기름을 같이 써요",
+        label: {
+          ar_gulf: "تستخدمون نفس الشواية أو الزيت للخنزير؟",
+          ar_egypt: "بتستخدموا نفس الشواية أو الزيت للخنزير؟",
+          ar_levant: "بتستخدموا نفس الشواية أو الزيت للخنزير؟",
+          id: "Alat panggang atau minyak terpisah?",
+          ms: "Gril atau minyak berasingan?",
+          en: "Shared grill or frying oil?",
+          ko: "불판, 튀김 기름 교차 사용 여부",
+        },
+        sub: {
+          ar_gulf: "للتحقق في مطاعم الشواء والمقليات",
+          ar_egypt: "مهم في مطاعم الشواء والمقليات",
+          ar_levant: "مهم بمطاعم الشوي والمقالي",
+          id: "Penting di kedai panggang & gorengan",
+          ms: "Penting di restoran panggang & goreng",
+          en: "Check at BBQ and market fry stalls",
+          ko: "구이집, 야시장 튀김 좌판 확인",
+        },
+      },
+    ];
+
+    const UI_COPY = {
+      ar_gulf: {
+        brand: "رفيق",
+        close: "إغلاق",
+        surfaces: { stone: "حجر", night: "ليلي", white: "أبيض" },
+        engineLabel: "محرك اللهجة",
+        engineFallback: "قواعد سريعة",
+        engineOnDeviceBtn: "تشغيل Qwen3-0.6B محلياً",
+        engineReady: "Qwen3-0.6B محلي نشط",
+        modes: { eat: "الأكل", quick: "بطاقة ٣ث", shop: "التسوق", explore: "الاستكشاف" },
+        busyBtn: "البائع مشغول؟ شوف خيارات ثانية بالمطعم",
+        trustLine: "نعرض الحقائق المؤكدة فقط والقرار لك، والمعايير الدينية اختيارية بالكامل.",
+        shopTitle: "التسوق وشهادة جيجو JCC",
+        shopIntro: "شهادة JCC تعني أصل جيجو فقط وليست شهادة دينية. افتح البطاقة للموظف.",
+        exploreTitle: "قصص جيجو في دقيقة",
+        exploreIntro: "نربط معالم جيجو بقصص قريبة من ثقافتنا خلال دقيقة واحدة.",
+        exploreGoMarket: "افتح قائمة سوق دونغمون الآن",
+        quickTitle: "اسأل البائع في ٣ ثواني",
+        quickIntro: "اضغط أي سؤال لعرضه فوراً بخط كبير لصاحب الكشك أو المطعم.",
+        quickCustomLabel: "أو اكتب سؤالك بلهجتك لتحويله لبطاقة جيجو",
+        dialectToggle: "هل ردّ البائع بلهجة جيجو؟ (ترجمة فورية / نموذج محلي)",
+        showStaffBig: "اعرض للموظف بخط كبير",
+        dir: "rtl",
+        langAttr: "ar-SA",
+        scanBtn: "مسح",
+        heroTitle: "قائمة جيجو في ٣ ثواني",
+        heroSub: "اختر الطبق أو صوّر القائمة للسؤال فوراً.",
+        filters: { all: "الكل", candidate: "خيارات محتملة", checked: "تم التأكيد" },
+        status: { red: "تجنّبه", yellow: "تأكد", green: "مناسب لك" },
+        back: "القائمة",
+        safeAlts: "بدائل أنسب في نفس المطعم",
+        noAlts: "ما فيه بدائل ثانية مسجّلة هنا، جرّب مطعم بحري.",
+        askTitle: "اسأل عن المكون المشبوه",
+        askPlaceholder: "اكتب سؤالك بلهجتك...",
+        askSend: "ترجم",
+        merchantTitle: "بطاقة لصاحب المطعم",
+        toneToStd: "كوري فصيح",
+        toneToJeju: "لهجة جيجو",
+        speak: "اقرأ صوتياً",
+        expand: "اعرضها بخط كبير (٣ ثواني)",
+        touchTitle: "رد المطبخ السريع",
+        touchNo: "لا، غير موجود",
+        touchYes: "نعم، موجود",
+        touchOpt: "يقدرون يشيلونه لو طلبت",
+        jejuPlaceholder: "مثال: 멸치만 놩 끓여신디 돗 육수 안 들엄수다",
+        decodeBtn: "ترجم",
+        decodedLabel: "الترجمة الكورية",
+        emptyFilter: "ما فيه أطباق بهالفلتر.",
+        scanTitle: "مسح قائمة الطعام",
+        scanHint: "اختر صورة القائمة أو عدّل أسماء الأطباق بالأسفل.",
+        fileLabel: "التقاط صورة أو اختيار صورة القائمة",
+        photoHint: "تم إرفاق الصورة محلياً (تجريبي بدون رسوم)",
+        applyScan: "تطبيق المسح",
+        cancel: "إلغاء",
+        voiceUnsupported: "الإدخال الصوتي غير مدعوم هنا، استخدم الأزرار أو الكتابة.",
+      },
+      ar_egypt: {
+        brand: "رفيق",
+        close: "قفل",
+        surfaces: { stone: "حجر", night: "ليلي", white: "أبيض" },
+        engineLabel: "محرك اللهجة",
+        engineFallback: "قواعد سريعة",
+        engineOnDeviceBtn: "شغّل Qwen3-0.6B محلياً",
+        engineReady: "Qwen3-0.6B شغال محلياً",
+        modes: { eat: "الأكل", quick: "كارت ٣ث", shop: "التسوق", explore: "الاستكشاف" },
+        busyBtn: "البائع مشغول؟ شوف اختيارات تانية هنا",
+        trustLine: "بنعرضلك الحقيقة المؤكدة بس والقرار قرارك، والمعايير الدينية اختيارية.",
+        shopTitle: "التسوق وعلامة جيجو JCC",
+        shopIntro: "علامة JCC معناها أصل جيجو بس ومش شهادة دينية. ورّي الكارت للموظف.",
+        exploreTitle: "حكايات جيجو في دقيقة",
+        exploreIntro: "بنربطلك معالم جيجو بقصص قريبة من ثقافتنا في دقيقة واحدة.",
+        exploreGoMarket: "افتح منيو سوق دونجمون دلوقتي",
+        quickTitle: "اسأل البائع في ٣ ثواني",
+        quickIntro: "دوس على أي سؤال عشان يظهر بخط كبير لصاحب المحل على طول.",
+        quickCustomLabel: "أو اكتب سؤالك براحتك نحوله لكارت بلهجة جيجو",
+        dialectToggle: "البائع ردّ بلهجة جيجو؟ (ترجمة فورية / نموذج محلي)",
+        showStaffBig: "ورّيه للموظف بخط كبير",
+        dir: "rtl",
+        langAttr: "ar-EG",
+        scanBtn: "صوّر",
+        heroTitle: "منيو جيجو في ٣ ثواني",
+        heroSub: "اختار الأكلة أو صوّر المنيو واسأل المطبخ.",
+        filters: { all: "الكل", candidate: "اختيارات ممكنة", checked: "اتأكدنا منها" },
+        status: { red: "بلاش منه", yellow: "اسأل", green: "مناسب ليك" },
+        back: "المنيو",
+        safeAlts: "بدائل أحسن في نفس المطعم",
+        noAlts: "مفيش بدائل مؤكدة هنا، جرب مطعم مأكولات بحرية.",
+        askTitle: "اسأل عن المكونات المشبوهة",
+        askPlaceholder: "اكتب سؤالك براحتك...",
+        askSend: "ترجم",
+        merchantTitle: "كارت لصاحب المطعم",
+        toneToStd: "كوري عادي",
+        toneToJeju: "لهجة جيجو",
+        speak: "اقرأ بصوت",
+        expand: "اعرضه بخط كبير (٣ ثواني)",
+        touchTitle: "رد المطبخ السريع",
+        touchNo: "لا، مش موجود",
+        touchYes: "أيوة، موجود",
+        touchOpt: "ممكن يتشال لو طلبت",
+        jejuPlaceholder: "مثال: 멸치만 놩 끓여신디 돗 육수 안 들엄수다",
+        decodeBtn: "ترجم",
+        decodedLabel: "المعنى بالكوري",
+        emptyFilter: "مفيش أطباق في الفلتر ده.",
+        scanTitle: "تصوير أو إدخال المنيو",
+        scanHint: "اختار صورة المنيو أو عدل أسماء الأكلات تحت.",
+        fileLabel: "صوّر المنيو أو اختار صورة",
+        photoHint: "تم إرفاق الصورة محلياً (تجريبي مجاني)",
+        applyScan: "اعرض النتائج",
+        cancel: "إلغاء",
+        voiceUnsupported: "المايك مش مدعوم هنا، استخدم الأزرار أو الكتابة.",
+      },
+      ar_levant: {
+        brand: "رفيق",
+        close: "إغلاق",
+        surfaces: { stone: "حجر", night: "ليلي", white: "أبيض" },
+        engineLabel: "محرك اللهجة",
+        engineFallback: "قواعد سريعة",
+        engineOnDeviceBtn: "تشغيل Qwen3-0.6B محلياً",
+        engineReady: "Qwen3-0.6B محلي نشط",
+        modes: { eat: "الأكل", quick: "بطاقة ٣ث", shop: "التسوق", explore: "الاستكشاف" },
+        busyBtn: "البائع مشغول؟ شوف خيارات تانية بالمطعم",
+        trustLine: "منعرض الحقائق المؤكدة فقط والقرار إلك، والمعايير الدينية اختيارية.",
+        shopTitle: "التسوق وشهادة جيجو JCC",
+        shopIntro: "شهادة JCC بتأكد أصل جيجو فقط ومو شهادة دينية. فرجي البطاقة للموظف.",
+        exploreTitle: "قصص جيجو بدقيقة",
+        exploreIntro: "منربط معالم جيجو بقصص قريبة من ثقافتنا خلال دقيقة.",
+        exploreGoMarket: "افتح منيو سوق دونغمون هلق",
+        quickTitle: "اسأل البائع بـ ٣ ثواني",
+        quickIntro: "اكبس على أي سؤال لينعرض بخط كبير فوراً لصاحب الكشك.",
+        quickCustomLabel: "أو اكتب سؤالك بلهجتك لبطاقة جيجو",
+        dialectToggle: "ردّ البائع بلهجة جيجو؟ (ترجمة / نموذج محلي)",
+        showStaffBig: "فرجيها للموظف بخط كبير",
+        dir: "rtl",
+        langAttr: "ar-JO",
+        scanBtn: "مسح",
+        heroTitle: "منيو جيجو بـ ٣ ثواني",
+        heroSub: "اكبس عالطبق أو صوّر المنيو واسأل فوراً.",
+        filters: { all: "الكل", candidate: "خيارات محتملة", checked: "تأكدنا منها" },
+        status: { red: "تجنّبه", yellow: "تأكد", green: "مناسب إلك" },
+        back: "المنيو",
+        safeAlts: "بدائل أنسب بنفس المطعم",
+        noAlts: "ما في بدائل مسجلة حالياً، جرب مطعم بحري.",
+        askTitle: "اسأل عن المكون المشبوه",
+        askPlaceholder: "اكتب سؤالك بلهجتك...",
+        askSend: "ترجم",
+        merchantTitle: "بطاقة لصاحب المطعم",
+        toneToStd: "كوري رسمي",
+        toneToJeju: "لهجة جيجو",
+        speak: "اقرأ صوتياً",
+        expand: "اعرضها بخط كبير (٣ ثواني)",
+        touchTitle: "جواب المطبخ السريع",
+        touchNo: "لا، مو موجود",
+        touchYes: "إيه، موجود",
+        touchOpt: "بيقدر يشيله إذا طلبت",
+        jejuPlaceholder: "مثال: 멸치만 놩 끓여신디 돗 육수 안 들엄수다",
+        decodeBtn: "ترجم",
+        decodedLabel: "الترجمة الكورية",
+        emptyFilter: "ما في أطباق ضمن هاد الفلتر.",
+        scanTitle: "مسح قائمة الطعام",
+        scanHint: "اختار صورة القائمة أو عدّل الأسماء بالأسفل.",
+        fileLabel: "التقاط صورة أو اختيار صورة",
+        photoHint: "تم إرفاق الصورة محلياً",
+        applyScan: "تطبيق المسح",
+        cancel: "إلغاء",
+        voiceUnsupported: "الإدخال الصوتي غير مدعوم هنا.",
+      },
+      id: {
+        brand: "Rafiq",
+        close: "Tutup",
+        surfaces: { stone: "Batu", night: "Malam", white: "Putih" },
+        engineLabel: "Mesin dialek",
+        engineFallback: "Aturan cepat",
+        engineOnDeviceBtn: "Aktifkan Qwen3-0.6B lokal",
+        engineReady: "Qwen3-0.6B lokal aktif",
+        modes: { eat: "Makan", quick: "Kartu 3d", shop: "JCC", explore: "Jelajah" },
+        busyBtn: "Penjual sibuk? Lihat pilihan lain",
+        trustLine: "Kami hanya menampilkan fakta terkonfirmasi; keputusan di tangan Anda.",
+        shopTitle: "Belanja & Label JCC Jeju",
+        shopIntro: "JCC hanya menandakan bahan asli Jeju, bukan sertifikat keagamaan.",
+        exploreTitle: "Kisah 1 Menit Jeju",
+        exploreIntro: "Menghubungkan warisan Jeju dengan budaya yang akrab.",
+        exploreGoMarket: "Buka menu Pasar Dongmun",
+        quickTitle: "Tanya Kios dalam 3 Detik",
+        quickIntro: "Ketuk pertanyaan untuk langsung menampilkan kartu besar ke penjual.",
+        quickCustomLabel: "Atau tulis pertanyaan sendiri ke dialek Jeju",
+        dialectToggle: "Penjual menjawab dialek Jeju? (Penerjemah & SLM)",
+        showStaffBig: "Tampilkan kartu besar ke staf",
+        dir: "ltr",
+        langAttr: "id",
+        scanBtn: "Pindai",
+        heroTitle: "Menu Jeju, cek 3 detik",
+        heroSub: "Ketuk hidangan atau foto papan menu.",
+        filters: { all: "Semua", candidate: "Kandidat aman", checked: "Sudah dicek" },
+        status: { red: "Hindari", yellow: "Tanya", green: "Sesuai" },
+        back: "Menu",
+        safeAlts: "Alternatif lebih aman di kedai ini",
+        noAlts: "Belum ada alternatif lain di menu ini.",
+        askTitle: "Tanya bahan yang perlu dicek",
+        askPlaceholder: "Tulis pertanyaan Anda...",
+        askSend: "Terjemah",
+        merchantTitle: "Kartu untuk pemilik kedai",
+        toneToStd: "Korea standar",
+        toneToJeju: "Dialek Jeju",
+        speak: "Bacakan",
+        expand: "Tampilkan layar penuh",
+        touchTitle: "Jawaban cepat dapur",
+        touchNo: "Tidak dipakai",
+        touchYes: "Ya, dipakai",
+        touchOpt: "Bisa dihilangkan",
+        jejuPlaceholder: "Contoh: 멸치만 놩 끓여신디 돗 육수 안 들엄수다",
+        decodeBtn: "Terjemah",
+        decodedLabel: "Arti Korea standar",
+        emptyFilter: "Tidak ada menu di filter ini.",
+        scanTitle: "Pindai papan menu",
+        scanHint: "Pilih foto menu atau sunting teks di bawah.",
+        fileLabel: "Ambil foto atau pilih gambar menu",
+        photoHint: "Foto dilampirkan secara lokal",
+        applyScan: "Terapkan",
+        cancel: "Batal",
+        voiceUnsupported: "Input suara tidak didukung di browser ini.",
+      },
+      ms: {
+        brand: "Rafiq",
+        close: "Tutup",
+        surfaces: { stone: "Batu", night: "Malam", white: "Putih" },
+        engineLabel: "Enjin dialek",
+        engineFallback: "Peraturan pantas",
+        engineOnDeviceBtn: "Aktifkan Qwen3-0.6B lokal",
+        engineReady: "Qwen3-0.6B lokal aktif",
+        modes: { eat: "Makan", quick: "Kad 3s", shop: "JCC", explore: "Teroka" },
+        busyBtn: "Peniaga sibuk? Lihat pilihan lain",
+        trustLine: "Kami memaparkan fakta yang disahkan sahaja; keputusan di tangan anda.",
+        shopTitle: "Beli-Belah & Sijil JCC",
+        shopIntro: "JCC mengesahkan asal Jeju sahaja, bukan pensijilan agama.",
+        exploreTitle: "Kisah 1 Minit Jeju",
+        exploreIntro: "Menghubungkan warisan Jeju dengan budaya yang dekat.",
+        exploreGoMarket: "Buka menu Pasar Dongmun",
+        quickTitle: "Tanya Gerai dalam 3 Saat",
+        quickIntro: "Ketik soalan untuk papar kad besar kepada peniaga serta-merta.",
+        quickCustomLabel: "Atau tulis soalan sendiri ke dialek Jeju",
+        dialectToggle: "Peniaga balas dialek Jeju? (Penterjemah & SLM)",
+        showStaffBig: "Papar kad besar kepada staf",
+        dir: "ltr",
+        langAttr: "ms",
+        scanBtn: "Imbas",
+        heroTitle: "Menu Jeju, semak 3 saat",
+        heroSub: "Ketik hidangan atau gambar menu.",
+        filters: { all: "Semua", candidate: "Pilihan selamat", checked: "Disahkan" },
+        status: { red: "Elakkan", yellow: "Sahkan", green: "Sesuai" },
+        back: "Menu",
+        safeAlts: "Alternatif lebih sesuai di kedai ini",
+        noAlts: "Tiada alternatif lain direkodkan lagi.",
+        askTitle: "Tanya ramuan yang perlu disemak",
+        askPlaceholder: "Tulis soalan anda...",
+        askSend: "Terjemah",
+        merchantTitle: "Kad untuk peniaga",
+        toneToStd: "Korea standard",
+        toneToJeju: "Dialek Jeju",
+        speak: "Baca kuat",
+        expand: "Papar skrin penuh",
+        touchTitle: "Jawapan pantas dapur",
+        touchNo: "Tidak guna",
+        touchYes: "Ya, guna",
+        touchOpt: "Boleh dibuang",
+        jejuPlaceholder: "Contoh: 멸치만 놩 끓여신디 돗 육수 안 들엄수다",
+        decodeBtn: "Terjemah",
+        decodedLabel: "Maksud Korea standard",
+        emptyFilter: "Tiada hidangan dalam penapis ini.",
+        scanTitle: "Imbas papan menu",
+        scanHint: "Pilih foto menu atau sunting teks di bawah.",
+        fileLabel: "Ambil foto atau pilih imej menu",
+        photoHint: "Foto dilampirkan secara tempatan",
+        applyScan: "Guna pakai",
+        cancel: "Batal",
+        voiceUnsupported: "Input suara tidak disokong oleh pelayar ini.",
+      },
+      en: {
+        brand: "Rafiq",
+        close: "Close",
+        surfaces: { stone: "Stone", night: "Night", white: "White" },
+        engineLabel: "Dialect engine",
+        engineFallback: "Fast rules",
+        engineOnDeviceBtn: "Enable local Qwen3-0.6B",
+        engineReady: "Qwen3-0.6B on-device active",
+        modes: { eat: "Eat", quick: "3s Card", shop: "Shop JCC", explore: "Explore" },
+        busyBtn: "Merchant busy? View safer menu options",
+        trustLine: "Verified facts only; final choice is always yours.",
+        shopTitle: "Jeju Shopping & JCC",
+        shopIntro: "JCC verifies Jeju origin only, not religious certification. Tap to ask staff.",
+        exploreTitle: "1-Minute Jeju Stories",
+        exploreIntro: "Connecting Jeju landmarks with familiar Gulf culture.",
+        exploreGoMarket: "Open Dongmun Market menu",
+        quickTitle: "3-Second Stall Cards",
+        quickIntro: "Tap any question to show a large high-contrast Korean card immediately.",
+        quickCustomLabel: "Or ask your own question in Jeju dialect",
+        dialectToggle: "Did the merchant reply in Jeju dialect? (SLM decoder)",
+        showStaffBig: "Show large card to staff",
+        dir: "ltr",
+        langAttr: "en",
+        scanBtn: "Scan",
+        heroTitle: "Jeju menu, 3-second check",
+        heroSub: "Tap a dish or snap the board to ask the kitchen.",
+        filters: { all: "All", candidate: "Safe candidates", checked: "Checked" },
+        status: { red: "Avoid", yellow: "Ask", green: "Safe" },
+        back: "Menu",
+        safeAlts: "Safer alternatives at this restaurant",
+        noAlts: "No safe alternatives listed yet.",
+        askTitle: "Ask about suspected ingredients",
+        askPlaceholder: "Type your question...",
+        askSend: "Translate",
+        merchantTitle: "Card to show the merchant",
+        toneToStd: "Standard KO",
+        toneToJeju: "Jeju dialect",
+        speak: "Speak Korean",
+        expand: "Full-screen card (3 sec)",
+        touchTitle: "3-second kitchen reply",
+        touchNo: "No, not used",
+        touchYes: "Yes, included",
+        touchOpt: "Can omit on request",
+        jejuPlaceholder: "e.g. 멸치만 놩 끓여신디 돗 육수 안 들엄수다",
+        decodeBtn: "Decode",
+        decodedLabel: "Decoded Korean",
+        emptyFilter: "No dishes match this filter.",
+        scanTitle: "Scan menu board",
+        scanHint: "Attach a menu photo or edit the lines below.",
+        fileLabel: "Take photo or choose menu image",
+        photoHint: "Photo attached locally",
+        applyScan: "Apply scan",
+        cancel: "Cancel",
+        voiceUnsupported: "Voice input is not supported in this browser.",
+      },
+      ko: {
+        brand: "라피끄",
+        close: "닫기",
+        surfaces: { stone: "제주석", night: "야시장", white: "화이트" },
+        engineLabel: "엔진",
+        engineFallback: "규칙 폴백",
+        engineOnDeviceBtn: "Qwen3-0.6B 온디바이스 켜기",
+        engineReady: "Qwen3-0.6B 온디바이스 활성",
+        modes: { eat: "먹기", quick: "3초 카드", shop: "사기 JCC", explore: "둘러보기" },
+        busyBtn: "상인이 바쁘면 다른 메뉴 후보 보기",
+        trustLine: "확인한 사실만 보여드리며 최종 결정은 여행자가 합니다. 종교 기준은 선택 사항입니다.",
+        shopTitle: "사기 (제주화장품인증 JCC)",
+        shopIntro: "JCC는 제주산 원료 인증이며 할랄 인증과 다릅니다. 카드로 직원에게 바로 확인하세요.",
+        exploreTitle: "1분 제주 문화 이야기",
+        exploreIntro: "만장굴, 해녀, 동문시장을 아랍권 친숙한 문화와 이어 풀어드립니다.",
+        exploreGoMarket: "동문시장 메뉴판 바로 확인하기",
+        quickTitle: "메뉴판 없이 3초 질문",
+        quickIntro: "시장 좌판이나 노포에서 질문을 누르면 사장님용 큰 카드가 바로 열립니다.",
+        quickCustomLabel: "직접 질문을 입력해 제주어 카드 만들기",
+        dialectToggle: "사장님이 제주 사투리로 답하셨나요? (제주어 해독)",
+        showStaffBig: "직원에게 크게 보여주기",
+        dir: "ltr",
+        langAttr: "ko",
+        scanBtn: "스캔",
+        heroTitle: "제주 메뉴판, 3초 확인",
+        heroSub: "메뉴를 누르거나 찍어서 바로 물어보세요.",
+        filters: { all: "전체", candidate: "먹을 후보", checked: "확인 완료" },
+        status: { red: "피해야 함", yellow: "확인 필요", green: "안심" },
+        back: "메뉴판",
+        safeAlts: "이 식당의 안전한 대안",
+        noAlts: "이 메뉴판에 확인 가능한 대안이 없습니다.",
+        askTitle: "사장님께 물어볼 의심 재료",
+        askPlaceholder: "직접 질문을 입력하세요...",
+        askSend: "전달",
+        merchantTitle: "사장님께 보여줄 질문 카드",
+        toneToStd: "표준어",
+        toneToJeju: "제주어",
+        speak: "읽어주기",
+        expand: "크게 보여주기 (3초 터치)",
+        touchTitle: "3초 주방 터치 답변",
+        touchNo: "아니요, 안 들어가요",
+        touchYes: "네, 들어가요",
+        touchOpt: "빼고 해줄 수 있어요",
+        jejuPlaceholder: "예: 멸치만 놩 끓여신디 돗 육수 안 들엄수다",
+        decodeBtn: "해독",
+        decodedLabel: "해독된 표준어",
+        emptyFilter: "선택한 조건에 맞는 메뉴가 없습니다.",
+        scanTitle: "메뉴판 스캔",
+        scanHint: "사진을 첨부하거나 아래 메뉴 문구를 수정하세요.",
+        fileLabel: "사진 촬영 또는 메뉴판 이미지 선택",
+        photoHint: "로컬 미리보기 완료",
+        applyScan: "스캔 적용",
+        cancel: "취소",
+        voiceUnsupported: "이 브라우저에서는 음성 인식을 지원하지 않습니다.",
+      },
+    };
+
+    const state = {
+      surfaceIdx: 0,
+      boards: [],
+      sampleReplies: [],
+      activeBoardIdx: 0,
+      rawMenu: "",
+      targetLang: "ar_gulf",
+      filter: "all",
+      mode: "eat",
+      view: "board",
+      scanResult: null,
+      extResult: null,
+      selectedIndex: 2,
+      tone: "jeju",
+      activeQObj: null,
+      merchantResultByIdx: {},
+      quickResult: null,
+      shopResult: null,
+      modalContext: "dish",
+      dialectOpen: false,
+      photoUrl: null,
+      photoName: "",
+      voiceNote: "",
+      onDeviceStatus: "idle",
+      onDeviceProgress: "",
+      onDeviceDevice: "",
+      onDeviceError: "",
+      sttStatus: "idle",
+      sttProgress: "",
+      sttDevice: "",
+      sttError: "",
+    };
+
+    const HF_ONNX_MODEL_ID = "wxxtae/jejuhufs-qwen3-0.6b-onnx";
+    const HF_WHISPER_MODEL_ID = "onnx-community/whisper-base";
+    const JEJU_SYSTEM_PROMPT =
+      "당신은 제주어(제주 방언)를 자연스러운 표준 한국어로 번역하는 전문가입니다. 의미와 어조를 정확히 유지하고 번역문만 출력하세요.";
+
+    const onDeviceEngine = {
+      tokenizer: null,
+      model: null,
+      async load() {
+        if (state.onDeviceStatus === "ready" || state.onDeviceStatus === "loading") return;
+        state.onDeviceStatus = "loading";
+        state.onDeviceError = "";
+        state.onDeviceProgress = "초기화 중";
+        renderDetail();
+        try {
+          const tf = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/+esm");
+          tf.env.allowLocalModels = false;
+          tf.env.useBrowserCache = true;
+          const onProgress = (ev) => {
+            if (ev && typeof ev.progress === "number") {
+              state.onDeviceProgress = `${Math.round(ev.progress)}%`;
+              const statusEl = $("engineStatusText");
+              if (statusEl) statusEl.textContent = `Qwen3-0.6B 불러오는 중 (${state.onDeviceProgress})`;
+            }
+          };
+          this.tokenizer = await tf.AutoTokenizer.from_pretrained(HF_ONNX_MODEL_ID, {
+            progress_callback: onProgress,
+          });
+          const tryDevice = navigator.gpu ? "webgpu" : "wasm";
+          try {
+            this.model = await tf.AutoModelForCausalLM.from_pretrained(HF_ONNX_MODEL_ID, {
+              dtype: "q4f16",
+              device: tryDevice,
+              progress_callback: onProgress,
+            });
+            state.onDeviceDevice = tryDevice.toUpperCase();
+          } catch (_gpuErr) {
+            this.model = await tf.AutoModelForCausalLM.from_pretrained(HF_ONNX_MODEL_ID, {
+              dtype: "q4f16",
+              device: "wasm",
+              progress_callback: onProgress,
+            });
+            state.onDeviceDevice = "WASM";
+          }
+          state.onDeviceStatus = "ready";
+          state.onDeviceProgress = "";
+          renderDetail();
+        } catch (err) {
+          state.onDeviceStatus = "error";
+          state.onDeviceError = (err && err.message) ? String(err.message).slice(0, 80) : "브라우저 로드 실패";
+          renderDetail();
+        }
+      },
+      async translate(jejuText) {
+        if (!this.tokenizer || !this.model) return null;
+        const messages = [
+          { role: "system", content: JEJU_SYSTEM_PROMPT },
+          { role: "user", content: jejuText },
+        ];
+        const prompt = this.tokenizer.apply_chat_template(messages, {
+          tokenize: false,
+          add_generation_prompt: true,
+          enable_thinking: false,
+        });
+        const inputs = this.tokenizer(prompt);
+        const outputs = await this.model.generate({
+          ...inputs,
+          max_new_tokens: 64,
+          do_sample: false,
+        });
+        const promptLen = inputs.input_ids.dims[1];
+        const newTokens = outputs.slice(null, [promptLen, null]);
+        const raw = this.tokenizer.batch_decode(newTokens, { skip_special_tokens: true })[0] || "";
+        return raw.replace(/<think>[\s\S]*?<\/think>/g, "").trim() || null;
+      },
+    };
+
+    const whisperEngine = {
+      pipe: null,
+      mediaRecorder: null,
+      stream: null,
+      chunks: [],
+      stopTimer: null,
+      async load() {
+        if (state.sttStatus === "ready" || state.sttStatus === "loading") return;
+        state.sttStatus = "loading";
+        state.sttError = "";
+        state.sttProgress = "초기화 중";
+        renderDetail();
+        try {
+          const tf = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/+esm");
+          tf.env.allowLocalModels = false;
+          tf.env.useBrowserCache = true;
+          const onProgress = (ev) => {
+            if (ev && typeof ev.progress === "number") {
+              state.sttProgress = `${Math.round(ev.progress)}%`;
+              const el = $("sttStatusText");
+              if (el) el.textContent = `Whisper-base 불러오는 중 (${state.sttProgress})`;
+            }
+          };
+          const tryDevice = navigator.gpu ? "webgpu" : "wasm";
+          try {
+            this.pipe = await tf.pipeline("automatic-speech-recognition", HF_WHISPER_MODEL_ID, {
+              dtype: { encoder_model: "fp32", decoder_model_merged: "q4" },
+              device: tryDevice,
+              progress_callback: onProgress,
+            });
+            state.sttDevice = tryDevice.toUpperCase();
+          } catch (_gpuErr) {
+            this.pipe = await tf.pipeline("automatic-speech-recognition", HF_WHISPER_MODEL_ID, {
+              dtype: { encoder_model: "fp32", decoder_model_merged: "q4" },
+              device: "wasm",
+              progress_callback: onProgress,
+            });
+            state.sttDevice = "WASM";
+          }
+          state.sttStatus = "ready";
+          state.sttProgress = "";
+          renderDetail();
+        } catch (err) {
+          state.sttStatus = "error";
+          state.sttError = (err && err.message) ? String(err.message).slice(0, 80) : "Whisper 로드 실패";
+          renderDetail();
+        }
+      },
+      async toggleRecord(onText) {
+        if (!this.pipe) return false;
+        if (this.mediaRecorder && this.mediaRecorder.state === "recording") {
+          clearTimeout(this.stopTimer);
+          this.mediaRecorder.stop();
+          return true;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          state.voiceNote = ui().voiceUnsupported;
+          renderDetail();
+          return true;
+        }
+        try {
+          this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          this.chunks = [];
+          this.mediaRecorder = new MediaRecorder(this.stream);
+          this.mediaRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) this.chunks.push(ev.data);
+          };
+          this.mediaRecorder.onstop = async () => {
+            if (this.stream) {
+              this.stream.getTracks().forEach((t) => t.stop());
+              this.stream = null;
+            }
+            state.sttStatus = "transcribing";
+            state.voiceNote = "Whisper 온디바이스 음성 인식 중...";
+            renderDetail();
+            try {
+              const blob = new Blob(this.chunks);
+              const buf = await blob.arrayBuffer();
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              const ctx = new AudioCtx({ sampleRate: 16000 });
+              const decoded = await ctx.decodeAudioData(buf);
+              const pcm = decoded.getChannelData(0);
+              await ctx.close();
+              const out = await this.pipe(pcm, { language: "korean", task: "transcribe" });
+              const text = (out && out.text ? out.text : "").trim();
+              state.sttStatus = "ready";
+              state.voiceNote = text ? `Whisper 인식: ${text}` : "음성이 감지되지 않았습니다.";
+              if (text) onText(text);
+              else renderDetail();
+            } catch (_err) {
+              state.sttStatus = "ready";
+              state.voiceNote = "Whisper 음성 변환 실패 — 다시 시도해주세요.";
+              renderDetail();
+            }
+          };
+          state.sttStatus = "recording";
+          state.voiceNote = "녹음 중... (최대 6초, 다시 누르면 종료)";
+          renderDetail();
+          this.mediaRecorder.start();
+          this.stopTimer = setTimeout(() => {
+            if (this.mediaRecorder && this.mediaRecorder.state === "recording") {
+              this.mediaRecorder.stop();
+            }
+          }, 6000);
+          return true;
+        } catch (_err) {
+          state.voiceNote = ui().voiceUnsupported;
+          renderDetail();
+          return true;
+        }
+      },
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const ui = () => UI_COPY[state.targetLang] || UI_COPY.ar_gulf;
+    const apiLang = () => state.targetLang;
+
+    function applySurface(idx, persist = true) {
+      state.surfaceIdx = ((idx % SURFACES.length) + SURFACES.length) % SURFACES.length;
+      const picked = SURFACES[state.surfaceIdx];
+      document.documentElement.setAttribute("data-surface", picked.id);
+      const c = ui();
+      $("surfaceLabel").textContent = (c.surfaces && c.surfaces[picked.id]) || picked.id;
+      const meta = $("themeColorMeta");
+      if (meta) meta.setAttribute("content", picked.themeColor);
+      if (persist) {
+        try {
+          localStorage.setItem("rafiq_surface", picked.id);
+        } catch (_e) {}
+      }
+    }
+
+    function renderLangOptions() {
+      const list = $("langOptionList");
+      list.innerHTML = "";
+      LANG_OPTIONS.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lang-option";
+        btn.setAttribute("role", "menuitemradio");
+        btn.setAttribute("aria-pressed", String(opt.code === state.targetLang));
+        btn.dataset.langCode = opt.code;
+        btn.innerHTML = `<span>${opt.label}</span>`;
+        btn.addEventListener("click", () => {
+          state.targetLang = opt.code;
+          const pop = $("langPopover");
+          if (pop && typeof pop.hidePopover === "function") pop.hidePopover();
+          Promise.all([runScan(true), loadExtensions()]);
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function applyChromeLanguage() {
+      const c = ui();
+      const frame = $("appFrame");
+      document.documentElement.dir = c.dir;
+      document.documentElement.lang = c.langAttr;
+      frame.dir = c.dir;
+      frame.lang = c.langAttr;
+      $("brandName").textContent = c.brand;
+      const curLang = LANG_OPTIONS.find((o) => o.code === state.targetLang) || LANG_OPTIONS[0];
+      $("langBtnLabel").textContent = curLang.short;
+      const curSurf = SURFACES[state.surfaceIdx];
+      $("surfaceLabel").textContent = (c.surfaces && c.surfaces[curSurf.id]) || curSurf.id;
+      renderLangOptions();
+      $("modeEatLabel").textContent = c.modes.eat;
+      $("modeQuickLabel").textContent = c.modes.quick;
+      $("modeShopLabel").textContent = c.modes.shop;
+      $("modeExploreLabel").textContent = c.modes.explore;
+      $("scanBtnLabel").textContent = c.scanBtn;
+      $("heroTitle").textContent = c.heroTitle;
+      $("heroSub").textContent = c.heroSub;
+      $("scanModalTitle").textContent = c.scanTitle;
+      $("scanModalHint").textContent = c.scanHint;
+      $("closeScanModal").textContent = c.close;
+      $("fileDropLabel").textContent = c.fileLabel;
+      $("applyScanBtn").textContent = c.applyScan;
+      $("cancelScanBtn").textContent = c.cancel;
+      $("photoHint").textContent = c.photoHint;
+    }
+
+    function speechLangCode() {
+      const map = {
+        ar_gulf: "ar-SA",
+        ar_egypt: "ar-EG",
+        ar_levant: "ar-JO",
+        id: "id-ID",
+        ms: "ms-MY",
+        en: "en-US",
+        ko: "ko-KR",
+      };
+      return map[state.targetLang] || "ko-KR";
+    }
+
+    function speakText(text, langCode = "ko-KR") {
+      if (!("speechSynthesis" in window)) {
+        state.voiceNote = ui().voiceUnsupported;
+        render();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = langCode;
+      utter.rate = 0.94;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakKorean(text) {
+      speakText(text, "ko-KR");
+    }
+
+    function listenSpeech(langCode, onResult) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        state.voiceNote = ui().voiceUnsupported;
+        render();
+        return;
+      }
+      const rec = new SR();
+      rec.lang = langCode;
+      rec.interimResults = false;
+      state.voiceNote = "음성 듣는 중...";
+      render();
+      rec.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        state.voiceNote = "";
+        onResult(transcript);
+      };
+      rec.onerror = () => {
+        state.voiceNote = ui().voiceUnsupported;
+        render();
+      };
+      rec.start();
+    }
+
+    async function init() {
+      try {
+        const savedSurface = localStorage.getItem("rafiq_surface");
+        const foundIdx = SURFACES.findIndex((s) => s.id === savedSurface);
+        applySurface(foundIdx >= 0 ? foundIdx : 0, false);
+      } catch (_e) {
+        applySurface(0, false);
+      }
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      }
+
+      const res = await fetch("/api/menu-boards");
+      const data = await res.json();
+      state.boards = data.menu_boards;
+      state.sampleReplies = data.merchant_sample_replies;
+      state.rawMenu = state.boards[0].raw_menu;
+      renderScanSampleChips();
+      applyChromeLanguage();
+      await Promise.all([runScan(), loadExtensions()]);
+    }
+
+    async function loadExtensions() {
+      const res = await fetch(`/api/extensions?lang=${encodeURIComponent(apiLang())}`);
+      state.extResult = await res.json();
+      render();
+    }
+
+    function renderScanSampleChips() {
+      const wrap = $("scanSampleChips");
+      wrap.innerHTML = "";
+      state.boards.forEach((b) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sample-chip";
+        btn.textContent = b.shop_name;
+        btn.addEventListener("click", () => {
+          $("rawMenuInput").value = b.raw_menu;
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    async function runScan(preserveChecks = false) {
+      try {
+        const res = await fetch("/api/scan-menu", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ raw_menu: state.rawMenu, target_lang: apiLang() }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        state.scanResult = await res.json();
+        if (!preserveChecks) {
+          state.merchantResultByIdx = {};
+        } else if (state.scanResult && state.scanResult.items) {
+          Object.entries(state.merchantResultByIdx).forEach(([idxStr, saved]) => {
+            const i = Number(idxStr);
+            if (state.scanResult.items[i] && saved && saved.updated_traffic_light) {
+              state.scanResult.items[i].traffic_light = saved.updated_traffic_light;
+            }
+          });
+        }
+        if (state.selectedIndex >= state.scanResult.items.length) state.selectedIndex = 0;
+        render();
+      } catch (_err) {
+        const list = $("menuList");
+        if (list) {
+          list.innerHTML = `<div class="empty-state">연결이 끊어졌습니다. 서버 상태를 확인하고 다시 눌러주세요.</div>`;
+        }
+      }
+    }
+
+    function render() {
+      applyChromeLanguage();
+      document.querySelectorAll("[data-mode]").forEach((btn) => {
+        if (btn.dataset.mode === state.mode) {
+          btn.setAttribute("aria-current", "page");
+        } else {
+          btn.removeAttribute("aria-current");
+        }
+      });
+      $("boardView").hidden = !(state.mode === "eat" && state.view === "board");
+      $("detailView").hidden = !(state.mode === "eat" && state.view === "detail");
+      $("quickView").hidden = state.mode !== "quick";
+      $("shopView").hidden = state.mode !== "shop";
+      $("exploreView").hidden = state.mode !== "explore";
+      renderBoardView();
+      if (state.mode === "eat" && state.view === "detail") renderDetail();
+      if (state.mode === "quick") renderQuickView();
+      if (state.mode === "shop") renderShopView();
+      if (state.mode === "explore") renderExploreView();
+    }
+
+    function renderBoardView() {
+      const c = ui();
+      const bStrip = $("boardStrip");
+      bStrip.dir = "ltr";
+      bStrip.innerHTML = "";
+      state.boards.forEach((b, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "board-pill";
+        btn.setAttribute("aria-pressed", String(idx === state.activeBoardIdx));
+        btn.textContent = b.shop_name;
+        btn.addEventListener("click", () => {
+          state.activeBoardIdx = idx;
+          state.rawMenu = b.raw_menu;
+          state.filter = "all";
+          state.photoUrl = null;
+          state.view = "board";
+          renderBoardView();
+          btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          runScan();
+        });
+        bStrip.appendChild(btn);
+      });
+
+      const pWrap = $("photoPreview");
+      const thumbSlot = $("photoThumbSlot");
+      if (state.photoUrl) {
+        pWrap.hidden = false;
+        thumbSlot.innerHTML = "";
+        const img = document.createElement("img");
+        img.src = state.photoUrl;
+        img.alt = state.photoName || "Menu board photo";
+        thumbSlot.appendChild(img);
+        $("photoName").textContent = state.photoName;
+      } else {
+        pWrap.hidden = true;
+        thumbSlot.innerHTML = "";
+      }
+
+      const fRow = $("filterRow");
+      fRow.innerHTML = "";
+      const allItems = state.scanResult ? state.scanResult.items : [];
+      const candCount = allItems.filter((it) => it.traffic_light !== "red").length;
+      const checkedCount = Object.keys(state.merchantResultByIdx).length;
+      const filters = [
+        ["all", `${c.filters.all} ${allItems.length}`],
+        ["candidate", `${c.filters.candidate} ${candCount}`],
+        ["checked", `${c.filters.checked} ${checkedCount}`],
+      ];
+      filters.forEach(([key, label]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-chip";
+        btn.setAttribute("aria-pressed", String(state.filter === key));
+        btn.textContent = label;
+        btn.addEventListener("click", () => {
+          state.filter = key;
+          renderBoardView();
+        });
+        fRow.appendChild(btn);
+      });
+
+      const list = $("menuList");
+      list.innerHTML = "";
+      const items = state.scanResult ? state.scanResult.items : [];
+      const filtered = items
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item, idx }) => {
+          if (state.filter === "candidate") return item.traffic_light !== "red";
+          if (state.filter === "checked") return Boolean(state.merchantResultByIdx[idx]);
+          return true;
+        });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty-state">${c.emptyFilter}</div>`;
+      } else {
+        filtered.forEach(({ item, idx }) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "menu-row";
+          const summaryText = state.targetLang === "ko" ? item.standard_ko : item.localized_summary;
+          btn.innerHTML = `
+            <div class="row-main">
+              <span class="status-dot ${item.traffic_light}"></span>
+              <div class="row-copy">
+                <div class="row-title">
+                  <span>${item.menu_name}</span>
+                  <span class="row-price">${item.price}</span>
+                </div>
+                <div class="row-summary ${state.targetLang.startsWith("ar_") ? "ar" : ""}">${summaryText}</div>
+              </div>
+            </div>
+            <div class="row-right">
+              <span class="badge ${item.traffic_light}">${c.status[item.traffic_light]}</span>
+              <svg class="chev chev-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          `;
+          btn.addEventListener("click", () => {
+            state.selectedIndex = idx;
+            state.activeQObj = null;
+            state.voiceNote = "";
+            state.view = "detail";
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      $("boardDisclaimer").textContent = state.scanResult ? `${state.scanResult.disclaimer} ${c.trustLine}` : c.trustLine;
+      $("boardDisclaimer").className = `board-disclaimer ${state.targetLang.startsWith("ar_") ? "ar" : ""}`;
+    }
+
+    /* UC-2: 3-Second Stall Cards (No Menu Board Needed) */
+    function renderQuickView() {
+      const view = $("quickView");
+      const c = ui();
+      const isAr = state.targetLang.startsWith("ar_");
+      view.innerHTML = `
+        <section class="section-head">
+          <h1 class="${isAr ? "ar" : ""}">${c.quickTitle}</h1>
+          <p class="${isAr ? "ar" : ""}">${c.quickIntro}</p>
+        </section>
+        <section class="menu-group" id="quickCardList"></section>
+        <div class="quick-custom-box">
+          <label class="quick-custom-label ${isAr ? "ar" : ""}" for="quickAskInput">${c.quickCustomLabel}</label>
+          <div class="ask-row">
+            <button type="button" class="voice-btn" id="quickVoiceBtn" aria-label="Voice input">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+            <input class="text-input" id="quickAskInput" type="text" placeholder="${c.askPlaceholder}" />
+            <button type="button" class="action-btn" id="quickAskBtn">${c.askSend}</button>
+          </div>
+          <div id="quickResultSlot"></div>
+        </div>
+      `;
+
+      const list = view.querySelector("#quickCardList");
+      QUICK_CARDS.forEach((qc) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "menu-row";
+        btn.innerHTML = `
+          <div class="row-copy">
+            <div class="row-title ${isAr ? "ar" : ""}">${qc.label[state.targetLang] || qc.label.en}</div>
+            <div class="row-summary ${isAr ? "ar" : ""}">${qc.sub[state.targetLang] || qc.sub.en}</div>
+          </div>
+          <svg class="chev chev-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        `;
+        btn.addEventListener("click", () => {
+          openMerchantModal(
+            { merchant_jeju: qc.jeju, merchant_korean: qc.ko, riskReply: qc.riskReply },
+            "사장님, 3초만 확인해주세요",
+            "quick"
+          );
+        });
+        list.appendChild(btn);
+      });
+
+      const qInput = view.querySelector("#quickAskInput");
+      const askNow = async (txt) => {
+        if (!txt.trim()) return;
+        const res = await fetch("/api/dialogue", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            speaker: "tourist",
+            text: txt,
+            target_lang: apiLang(),
+            dish_name: "",
+            tone: "jeju",
+          }),
+        });
+        const data = await res.json();
+        openMerchantModal(
+          { merchant_jeju: data.merchant_jeju, merchant_korean: data.merchant_korean },
+          "사장님, 3초만 확인해주세요",
+          "quick"
+        );
+      };
+      view.querySelector("#quickVoiceBtn").addEventListener("click", () => listenSpeech(speechLangCode(), askNow));
+      view.querySelector("#quickAskBtn").addEventListener("click", () => askNow(qInput.value));
+
+      const rSlot = view.querySelector("#quickResultSlot");
+      if (state.quickResult) {
+        const res = state.quickResult;
+        rSlot.innerHTML = `
+          <div class="result-banner ${res.updated_traffic_light}">
+            <p class="result-banner-main ${isAr ? "ar" : ""}" dir="${c.dir}" lang="${c.langAttr}">${res.tourist_reply}</p>
+            <p class="result-banner-sub"><bdi dir="${c.dir}">${c.decodedLabel}</bdi>: <bdi dir="ltr" lang="ko">${res.decoded_korean}</bdi></p>
+          </div>
+        `;
+      }
+    }
+
+    function renderShopView() {
+      const view = $("shopView");
+      const c = ui();
+      const isAr = state.targetLang.startsWith("ar_");
+      const items = state.extResult ? state.extResult.shopping : [];
+      view.innerHTML = `
+        <section class="section-head">
+          <h1 class="${isAr ? "ar" : ""}">${c.shopTitle}</h1>
+          <p class="${isAr ? "ar" : ""}">${c.shopIntro}</p>
+          <div id="shopResultSlot"></div>
+        </section>
+        <div class="ext-stack" id="shopStack"></div>
+      `;
+      if (state.shopResult) {
+        const res = state.shopResult;
+        view.querySelector("#shopResultSlot").innerHTML = `
+          <div class="result-banner ${res.updated_traffic_light}">
+            <p class="result-banner-main ${isAr ? "ar" : ""}" dir="${c.dir}" lang="${c.langAttr}">${res.tourist_reply}</p>
+            <p class="result-banner-sub"><bdi dir="${c.dir}">${c.decodedLabel}</bdi>: <bdi dir="ltr" lang="ko">${res.decoded_korean}</bdi></p>
+          </div>
+        `;
+      }
+      const stack = view.querySelector("#shopStack");
+      items.forEach((it) => {
+        const card = document.createElement("article");
+        card.className = "ext-sheet";
+        const jccCls = it.jcc_verified ? "green" : "yellow";
+        const certCls = it.halal_cert_status === "caution" ? "red" : "yellow";
+        card.innerHTML = `
+          <h2 class="${isAr ? "ar" : ""}">${it.title}</h2>
+          <div class="ext-badges">
+            <span class="badge ${jccCls}">${it.jcc_badge}</span>
+            <span class="badge ${certCls}">${it.cert_badge}</span>
+          </div>
+          <p class="ext-summary ${isAr ? "ar" : ""}">${it.summary}</p>
+          <p class="ext-meta ${isAr ? "ar" : ""}">${it.check_items}</p>
+          <div class="staff-strip" dir="ltr" lang="ko">
+            <p>${it.staff_card_ko}</p>
+            <div class="staff-actions">
+              <button type="button" class="staff-show-btn" data-show-staff="1">${c.showStaffBig}</button>
+              <button type="button" class="surface-outline-btn" data-speak="1">${c.speak}</button>
+            </div>
+          </div>
+        `;
+        card.querySelector("[data-show-staff]").addEventListener("click", () => {
+          openMerchantModal(
+            { merchant_jeju: it.staff_card_ko, merchant_korean: it.name_ko },
+            `${it.name_ko} 확인`,
+            "shop"
+          );
+        });
+        card.querySelector("[data-speak]").addEventListener("click", () => speakKorean(it.staff_card_ko));
+        stack.appendChild(card);
+      });
+    }
+
+    function renderExploreView() {
+      const view = $("exploreView");
+      const c = ui();
+      const isAr = state.targetLang.startsWith("ar_");
+      const spots = state.extResult ? state.extResult.explore : [];
+      view.innerHTML = `
+        <section class="section-head">
+          <h1 class="${isAr ? "ar" : ""}">${c.exploreTitle}</h1>
+          <p class="${isAr ? "ar" : ""}">${c.exploreIntro}</p>
+        </section>
+        <div class="ext-stack" id="exploreStack"></div>
+      `;
+      const stack = view.querySelector("#exploreStack");
+      spots.forEach((sp) => {
+        const card = document.createElement("article");
+        card.className = "ext-sheet";
+        const isDongmun = sp.id === "dongmun_market";
+        card.innerHTML = `
+          <h2 class="${isAr ? "ar" : ""}">${sp.title}</h2>
+          <p class="ext-summary ${isAr ? "ar" : ""}">${sp.story}</p>
+          <p class="ext-meta ${isAr ? "ar" : ""}">${sp.tip}</p>
+          ${isDongmun ? `<button type="button" class="bridge-cta" id="goDongmunBtn">${c.exploreGoMarket}</button>` : ""}
+        `;
+        if (isDongmun) {
+          card.querySelector("#goDongmunBtn").addEventListener("click", () => {
+            let dmIdx = state.boards.findIndex((b) => b.shop_name.includes("동문시장"));
+            if (dmIdx < 0) dmIdx = state.boards.findIndex((b) => b.shop_name.includes("동문"));
+            if (dmIdx >= 0) {
+              state.activeBoardIdx = dmIdx;
+              state.rawMenu = state.boards[dmIdx].raw_menu;
+              runScan();
+            }
+            state.mode = "eat";
+            state.view = "board";
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+        stack.appendChild(card);
+      });
+    }
+
+    async function askCustomQuestion(text) {
+      if (!text.trim()) return;
+      const item = state.scanResult.items[state.selectedIndex];
+      const res = await fetch("/api/dialogue", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          speaker: "tourist",
+          text,
+          target_lang: apiLang(),
+          dish_name: item.menu_name,
+          tone: state.tone,
+        }),
+      });
+      const data = await res.json();
+      state.activeQObj = {
+        tourist_text: text,
+        merchant_jeju: data.merchant_jeju,
+        merchant_korean: data.merchant_korean,
+      };
+      renderDetail();
+    }
+
+    async function sendMerchantReply(replyText, closeModal = false) {
+      if (!replyText.trim()) return;
+      let modelTranslation = null;
+      let translationSource = null;
+      if (state.onDeviceStatus === "ready") {
+        state.voiceNote = "Qwen3-0.6B 온디바이스 해독 중...";
+        render();
+        try {
+          const decoded = await onDeviceEngine.translate(replyText);
+          if (decoded) {
+            modelTranslation = decoded;
+            translationSource = "browser_qwen3_0.6b";
+          }
+        } catch (_err) {
+          modelTranslation = null;
+        }
+        state.voiceNote = "";
+      }
+      const res = await fetch("/api/dialogue", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          speaker: "merchant",
+          text: replyText,
+          target_lang: apiLang(),
+          model_translation: modelTranslation,
+          translation_source: translationSource,
+        }),
+      });
+      const data = await res.json();
+      if (state.modalContext === "shop" && state.mode === "shop") {
+        state.shopResult = data;
+      } else if (state.modalContext === "quick" && state.mode !== "eat") {
+        state.quickResult = data;
+      } else if (state.scanResult && state.scanResult.items[state.selectedIndex]) {
+        state.merchantResultByIdx[state.selectedIndex] = data;
+        state.scanResult.items[state.selectedIndex].traffic_light = data.updated_traffic_light;
+      }
+      if (closeModal) $("merchantModal").close();
+      render();
+      const scrollTarget =
+        (state.mode === "quick" && $("quickResultSlot")) ||
+        (state.mode === "shop" && $("shopResultSlot")) ||
+        $("resultBannerSlot");
+      if (scrollTarget && scrollTarget.firstElementChild) {
+        scrollTarget.firstElementChild.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function openMerchantModal(qNow, titleText, context = "dish") {
+      state.modalContext = context;
+      $("merchantModalShop").textContent = titleText;
+      const primaryText = state.tone === "jeju" ? qNow.merchant_jeju : qNow.merchant_korean;
+      const secondaryText = state.tone === "jeju" ? qNow.merchant_korean : qNow.merchant_jeju;
+      $("modalBigQ").textContent = primaryText;
+      $("modalSubQ").textContent = secondaryText === primaryText ? "" : secondaryText;
+      $("modalSpeakBtn").onclick = () => speakKorean(qNow.merchant_korean || primaryText);
+
+      const stack = $("modalTouchStack");
+      stack.innerHTML = "";
+      const riskText = qNow.riskReply || "네, 들어가요";
+      const SHOP_REPLY_COPY = {
+        safe: {
+          ar_gulf: "الموظف أكد: المنتج بدون مكونات حيوانية أو إيثانول — تقدر تشتريه وأنت مرتاح.",
+          ar_egypt: "الموظف أكد إنه من غير مكونات حيوانية أو كحول — تقدر تشتريه وأنت مطمّن.",
+          ar_levant: "الموظف أكد: المنتج بدون مكونات حيوانية أو كحول — فيك تشتريه وأنت مرتاح.",
+          id: "Staf mengonfirmasi: produk bebas bahan hewani dan etanol.",
+          ms: "Staf mengesahkan: produk bebas ramuan haiwan dan etanol.",
+          en: "Staff confirmed: no animal-derived ingredients or ethanol in this item.",
+          ko: "직원 확인 완료: 동물성 원료와 에탄올이 포함되지 않은 제품입니다.",
+        },
+        risk: {
+          ar_gulf: "تنبيه: الموظف أكد إن المنتج فيه مكون حيواني أو إيثانول — راجع معيارك قبل الشراء.",
+          ar_egypt: "خد بالك: الموظف أكد إن المنتج فيه مكون حيواني أو كحول — راجع اختيارك قبل ما تشتريه.",
+          ar_levant: "انتبه: الموظف أكد إن المنتج فيه مكون حيواني أو إيثانول — راجع معيارك قبل الشراء.",
+          id: "Perhatian: staf mengonfirmasi produk mengandung bahan hewani atau etanol.",
+          ms: "Perhatian: staf mengesahkan produk mengandungi ramuan haiwan atau etanol.",
+          en: "Caution: staff confirmed this product contains animal-derived ingredients or ethanol.",
+          ko: "주의: 동물성 원료 또는 에탄올(알코올)이 포함된 제품으로 확인되었습니다.",
+        },
+        opt: {
+          ar_gulf: "الموظف يحتاج يراجع قائمة المكونات — تأكد من ملصق العلبة قبل الشراء.",
+          ar_egypt: "الموظف محتاج يراجع جدول المكونات على العلبة — اتأكد منه قبل ما تشتري.",
+          ar_levant: "الموظف بدّه يراجع قائمة المكونات عالعلبة — تأكد قبل الشراء.",
+          id: "Staf perlu mengecek daftar bahan pada kemasan terlebih dahulu.",
+          ms: "Staf perlu menyemak senarai ramuan pada pembungkusan dahulu.",
+          en: "Staff needs to check the full ingredient label on the box before confirming.",
+          ko: "성분표 확인이 필요합니다. 포장 뒷면의 전성분을 함께 확인해 주세요.",
+        },
+      };
+
+      const options =
+        context === "shop"
+          ? [
+              ["safe", "아니요, 동물성·알코올 없어요", "shop_safe"],
+              ["risk", "네, 포함돼 있어요", "shop_risk"],
+              ["opt", "성분표 확인이 필요해요", "shop_opt"],
+            ]
+          : [
+              ["safe", "아니요, 안 들어가요", "아니요, 안 들어가요"],
+              ["risk", "네, 들어가요", riskText],
+              ["opt", "빼고 해줄 수 있어요", "빼고 해줄 수 있어요"],
+            ];
+      options.forEach(([cls, label, replyPayload]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `modal-touch-btn ${cls}`;
+        b.innerHTML = `<span>${label}</span>`;
+        b.addEventListener("click", () => {
+          if (context === "shop") {
+            const lightMap = { safe: "green", risk: "red", opt: "yellow" };
+            const copyBucket = SHOP_REPLY_COPY[cls] || SHOP_REPLY_COPY.opt;
+            state.shopResult = {
+              updated_traffic_light: lightMap[cls],
+              tourist_reply: copyBucket[state.targetLang] || copyBucket.en,
+              decoded_korean: label,
+            };
+            $("merchantModal").close();
+            render();
+            const slot = $("shopResultSlot");
+            if (slot && slot.firstElementChild) {
+              slot.firstElementChild.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+          } else {
+            sendMerchantReply(replyPayload, true);
+          }
+        });
+        stack.appendChild(b);
+      });
+      $("merchantModal").showModal();
+    }
+
+    function renderDetail() {
+      const view = $("detailView");
+      const c = ui();
+      const item = state.scanResult.items[state.selectedIndex];
+      const lang = state.scanResult.target_lang;
+      const isAr = state.targetLang.startsWith("ar_");
+
+      view.innerHTML = `
+        <div class="detail-nav">
+          <button type="button" class="back-btn" id="backToBoardBtn">
+            <svg class="chev-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>${c.back}</span>
+          </button>
+          <span class="badge ${item.traffic_light}">${c.status[item.traffic_light]}</span>
+        </div>
+        <article class="detail-sheet" id="detailSheet"></article>
+      `;
+      view.querySelector("#backToBoardBtn").addEventListener("click", () => {
+        state.view = "board";
+        render();
+      });
+
+      const sheet = view.querySelector("#detailSheet");
+      const summaryCopy = state.targetLang === "ko" ? item.standard_ko : item.localized_summary;
+      sheet.innerHTML = `
+        <div class="detail-head">
+          <h2>${item.menu_name}</h2>
+          <p class="detail-sub">${item.standard_ko} ${item.price}</p>
+        </div>
+        <p class="detail-summary ${isAr ? "ar" : ""}" dir="${c.dir}" lang="${c.langAttr}">${summaryCopy}</p>
+        <div class="trap-note">${item.mistranslation_trap}</div>
+      `;
+
+      // Red dishes immediately guide to safer alternatives
+      if (item.traffic_light === "red" && !state.merchantResultByIdx[state.selectedIndex]) {
+        const altSec = document.createElement("div");
+        altSec.className = "divider-sec";
+        altSec.innerHTML = `<h3 class="sec-title">${c.safeAlts}</h3><div class="alt-list" id="altList"></div>`;
+        sheet.appendChild(altSec);
+
+        const altList = altSec.querySelector("#altList");
+        const rank = { green: 0, yellow: 1 };
+        const alts = (state.scanResult.items || [])
+          .map((it, idx) => ({
+            index: idx,
+            menu_name: it.menu_name,
+            standard_ko: it.standard_ko,
+            traffic_light: it.traffic_light,
+          }))
+          .filter((it) => it.index !== state.selectedIndex && it.traffic_light !== "red")
+          .sort((a, b) => (rank[a.traffic_light] ?? 2) - (rank[b.traffic_light] ?? 2));
+        if (!alts.length) {
+          altList.innerHTML = `<p class="modal-note">${c.noAlts}</p>`;
+        } else {
+          alts.forEach((alt) => {
+            const ab = document.createElement("button");
+            ab.type = "button";
+            ab.className = "alt-btn";
+            ab.innerHTML = `
+              <div>
+                <strong>${alt.menu_name}</strong>
+                <small>${alt.standard_ko}</small>
+              </div>
+              <span class="badge ${alt.traffic_light}">${c.status[alt.traffic_light]}</span>
+            `;
+            ab.addEventListener("click", () => {
+              state.selectedIndex = alt.index;
+              state.activeQObj = null;
+              renderDetail();
+            });
+            altList.appendChild(ab);
+          });
+        }
+        return;
+      }
+
+      const qList = item.suggested_questions || [];
+      const fallbackQ = {
+        tourist_text: c.askPlaceholder,
+        merchant_jeju: `사장님, ${item.menu_name}에 돗고기나 술 들엄수과?`,
+        merchant_korean: `사장님, ${item.menu_name}에 돼지고기나 술이 들어가나요?`,
+      };
+      const qNow = state.activeQObj || qList[0] || fallbackQ;
+
+      if (qList.length) {
+        const qSec = document.createElement("div");
+        qSec.className = "divider-sec";
+        qSec.innerHTML = `<h3 class="sec-title">${c.askTitle}</h3><div class="q-list" id="qListWrap"></div><div class="ask-row"><button type="button" class="voice-btn" id="touristVoiceBtn" aria-label="Tourist voice input"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button><input class="text-input" id="touristAskInput" type="text" placeholder="${c.askPlaceholder}" /><button type="button" class="action-btn" id="touristAskBtn">${c.askSend}</button></div>`;
+        sheet.appendChild(qSec);
+
+        const qWrap = qSec.querySelector("#qListWrap");
+        qList.forEach((q) => {
+          const qb = document.createElement("button");
+          qb.type = "button";
+          qb.className = `q-btn ${isAr ? "ar" : ""}`;
+          qb.dir = c.dir;
+          qb.lang = c.langAttr;
+          qb.setAttribute("aria-pressed", String(qNow.merchant_korean === q.merchant_korean));
+          const displayQ = state.targetLang === "ko" ? q.merchant_korean : q.tourist_text;
+          qb.innerHTML = `<span>${displayQ}</span><svg class="chev chev-flip" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+          qb.addEventListener("click", () => {
+            state.activeQObj = q;
+            renderDetail();
+          });
+          qWrap.appendChild(qb);
+        });
+        const tIn = qSec.querySelector("#touristAskInput");
+        qSec.querySelector("#touristVoiceBtn").addEventListener("click", () => listenSpeech(speechLangCode(), askCustomQuestion));
+        qSec.querySelector("#touristAskBtn").addEventListener("click", () => askCustomQuestion(tIn.value));
+      }
+
+      // Merchant Show Card (always dir="ltr" lang="ko")
+      const mSec = document.createElement("div");
+      mSec.className = "divider-sec";
+      const primaryQ = state.tone === "jeju" ? qNow.merchant_jeju : qNow.merchant_korean;
+      const altQ = state.tone === "jeju" ? qNow.merchant_korean : qNow.merchant_jeju;
+      mSec.innerHTML = `
+        <div class="merchant-surface" dir="ltr" lang="ko">
+          <div class="merchant-head">
+            <span class="merchant-label">${c.merchantTitle}</span>
+            <div class="merchant-tools">
+              <button type="button" class="ghost-btn" id="toneToggleBtn">${state.tone === "jeju" ? c.toneToStd : c.toneToJeju}</button>
+              <button type="button" class="ghost-btn" id="speakBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                ${c.speak}
+              </button>
+            </div>
+          </div>
+          <p class="merchant-question">${primaryQ}</p>
+          <p class="merchant-alt">${altQ}</p>
+          <div class="merchant-cta-row">
+            <button type="button" class="expand-btn" id="expandMerchantBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              ${c.expand}
+            </button>
+          </div>
+        </div>
+      `;
+      sheet.appendChild(mSec);
+
+      mSec.querySelector("#toneToggleBtn").addEventListener("click", () => {
+        state.tone = state.tone === "jeju" ? "polite_ko" : "jeju";
+        renderDetail();
+      });
+      mSec.querySelector("#speakBtn").addEventListener("click", () => speakKorean(qNow.merchant_korean));
+      mSec.querySelector("#expandMerchantBtn").addEventListener("click", () =>
+        openMerchantModal(qNow, `${item.menu_name} 확인 (사장님 3초 터치)`, "dish")
+      );
+
+      // 3-Second Kitchen Touch + Collapsible Jeju Dialect SLM Decoder
+      const rSec = document.createElement("div");
+      rSec.className = "divider-sec";
+      rSec.innerHTML = `
+        <h3 class="sec-title">${c.touchTitle}</h3>
+        <div class="quick-touch-grid">
+          <button type="button" class="touch-btn safe" data-reply="아니요, 안 들어가요"><span>${c.touchNo}</span><span dir="ltr" lang="ko">아니요</span></button>
+          <button type="button" class="touch-btn risk" data-reply="네, 들어가요"><span>${c.touchYes}</span><span dir="ltr" lang="ko">네</span></button>
+          <button type="button" class="touch-btn opt" data-reply="빼고 해줄 수 있어요"><span>${c.touchOpt}</span><span dir="ltr" lang="ko">조절 가능</span></button>
+        </div>
+        <div id="resultBannerSlot"></div>
+        <details class="dialect-disclosure" id="dialectDetails" ${state.dialectOpen ? "open" : ""}>
+          <summary>
+            <span>${c.dialectToggle}</span>
+            <svg class="disclosure-caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="dialect-body">
+            <div class="sample-chips" id="merchantSampleChips"></div>
+            <div class="ask-row" dir="ltr">
+              <button type="button" class="voice-btn" id="voiceReplyBtn" aria-label="Jeju voice input">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              </button>
+              <input class="text-input" id="jejuReplyInput" type="text" lang="ko" placeholder="${c.jejuPlaceholder}" />
+              <button type="button" class="action-btn" id="decodeReplyBtn">${c.decodeBtn}</button>
+            </div>
+            <div class="engine-bar" dir="ltr" lang="ko">
+              <span class="engine-meta" id="engineStatusText"></span>
+              <button type="button" class="engine-btn" id="loadOnDeviceBtn"></button>
+            </div>
+            <div class="engine-bar" dir="ltr" lang="ko">
+              <span class="engine-meta" id="sttStatusText"></span>
+              <button type="button" class="engine-btn" id="loadSttBtn"></button>
+            </div>
+            <p class="status-feedback">${state.voiceNote}</p>
+          </div>
+        </details>
+      `;
+      sheet.appendChild(rSec);
+
+      const dEl = rSec.querySelector("#dialectDetails");
+      dEl.addEventListener("toggle", () => {
+        state.dialectOpen = dEl.open;
+      });
+
+      const engText = rSec.querySelector("#engineStatusText");
+      const engBtn = rSec.querySelector("#loadOnDeviceBtn");
+      if (state.onDeviceStatus === "ready") {
+        engText.innerHTML = `<strong>${c.engineReady}</strong> (${state.onDeviceDevice} 4-bit)`;
+        engBtn.textContent = c.engineReady;
+        engBtn.setAttribute("aria-pressed", "true");
+        engBtn.disabled = false;
+      } else if (state.onDeviceStatus === "loading") {
+        engText.textContent = `Qwen3-0.6B (${state.onDeviceProgress || "..."})`;
+        engBtn.textContent = "...";
+        engBtn.setAttribute("aria-pressed", "false");
+        engBtn.disabled = true;
+      } else if (state.onDeviceStatus === "error") {
+        engText.textContent = `${c.engineFallback} (${state.onDeviceError})`;
+        engBtn.textContent = c.engineOnDeviceBtn;
+        engBtn.setAttribute("aria-pressed", "false");
+        engBtn.disabled = false;
+      } else {
+        engText.innerHTML = `<strong>${c.engineLabel}:</strong> ${c.engineFallback}`;
+        engBtn.textContent = c.engineOnDeviceBtn;
+        engBtn.setAttribute("aria-pressed", "false");
+        engBtn.disabled = false;
+      }
+      engBtn.addEventListener("click", () => onDeviceEngine.load());
+
+      const sttText = rSec.querySelector("#sttStatusText");
+      const sttBtn = rSec.querySelector("#loadSttBtn");
+      if (state.sttStatus === "ready" || state.sttStatus === "recording" || state.sttStatus === "transcribing") {
+        sttText.innerHTML = `<strong>Whisper-base 온디바이스 STT 활성</strong> (${state.sttDevice})`;
+        sttBtn.textContent = state.sttStatus === "recording" ? "녹음 중지" : "Whisper 활성됨";
+        sttBtn.setAttribute("aria-pressed", "true");
+        sttBtn.disabled = state.sttStatus === "transcribing";
+      } else if (state.sttStatus === "loading") {
+        sttText.textContent = `Whisper-base (${state.sttProgress || "..."})`;
+        sttBtn.textContent = "...";
+        sttBtn.setAttribute("aria-pressed", "false");
+        sttBtn.disabled = true;
+      } else if (state.sttStatus === "error") {
+        sttText.textContent = `Web Speech 폴백 (${state.sttError})`;
+        sttBtn.textContent = "Whisper STT 켜기";
+        sttBtn.setAttribute("aria-pressed", "false");
+        sttBtn.disabled = false;
+      } else {
+        sttText.innerHTML = "<strong>STT:</strong> Web Speech (온디바이스 Whisper 전환 가능)";
+        sttBtn.textContent = "Whisper STT 켜기";
+        sttBtn.setAttribute("aria-pressed", "false");
+        sttBtn.disabled = false;
+      }
+      sttBtn.addEventListener("click", () => {
+        if (state.sttStatus === "recording") {
+          whisperEngine.toggleRecord(sendMerchantReply);
+        } else {
+          whisperEngine.load();
+        }
+      });
+
+      rSec.querySelectorAll("[data-reply]").forEach((btn) => {
+        btn.addEventListener("click", () => sendMerchantReply(btn.dataset.reply));
+      });
+      const sampleWrap = rSec.querySelector("#merchantSampleChips");
+      state.sampleReplies.slice(0, 4).forEach((s) => {
+        const sc = document.createElement("button");
+        sc.type = "button";
+        sc.className = "sample-chip";
+        sc.textContent = s.label;
+        sc.addEventListener("click", () => sendMerchantReply(s.jeju));
+        sampleWrap.appendChild(sc);
+      });
+      rSec.querySelector("#voiceReplyBtn").addEventListener("click", () => {
+        if (state.sttStatus === "ready" || state.sttStatus === "recording") {
+          whisperEngine.toggleRecord(sendMerchantReply);
+        } else {
+          listenSpeech("ko-KR", sendMerchantReply);
+        }
+      });
+      const jIn = rSec.querySelector("#jejuReplyInput");
+      rSec.querySelector("#decodeReplyBtn").addEventListener("click", () => sendMerchantReply(jIn.value));
+
+      const result = state.merchantResultByIdx[state.selectedIndex];
+      if (result) {
+        const slot = rSec.querySelector("#resultBannerSlot");
+        const src = result.translation_source || "";
+        const srcTag = src === "browser_qwen3_0.6b"
+          ? "Qwen3-0.6B"
+          : (src.includes("qwen3") ? "Qwen3-0.6B" : c.engineFallback);
+        slot.innerHTML = `
+          <div class="result-banner ${result.updated_traffic_light}">
+            <p class="result-banner-main ${isAr ? "ar" : ""}" dir="${lang.dir}" lang="${lang.lang_attr}">${result.tourist_reply}</p>
+            <p class="result-banner-sub"><bdi dir="${c.dir}">${c.decodedLabel}</bdi>: <bdi dir="ltr" lang="ko">${result.decoded_korean}</bdi> <bdi dir="${c.dir}">(${srcTag})</bdi></p>
+            <div class="result-actions">
+              <button type="button" class="ghost-btn" id="speakResultTouristBtn">${c.speak}</button>
+            </div>
+          </div>
+        `;
+        slot.querySelector("#speakResultTouristBtn").addEventListener("click", () =>
+          speakText(result.tourist_reply, speechLangCode())
+        );
+      }
+
+      const busyBtn = document.createElement("button");
+      busyBtn.type = "button";
+      busyBtn.className = "busy-fallback";
+      busyBtn.textContent = c.busyBtn;
+      busyBtn.addEventListener("click", () => {
+        state.filter = "candidate";
+        state.view = "board";
+        render();
+      });
+      rSec.appendChild(busyBtn);
+    }
+
+    // Global Event Bindings
+    $("boardStrip").addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        $("boardStrip").scrollLeft += e.deltaY;
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    $("surfaceCycleBtn").addEventListener("click", () => applySurface(state.surfaceIdx + 1));
+
+    document.querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        if (state.mode === "eat") state.view = "board";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    const scanModal = $("scanModal");
+    $("openScanBtn").addEventListener("click", () => {
+      $("rawMenuInput").value = state.rawMenu;
+      scanModal.showModal();
+    });
+    $("closeScanModal").addEventListener("click", () => scanModal.close());
+    $("cancelScanBtn").addEventListener("click", () => scanModal.close());
+    $("applyScanBtn").addEventListener("click", () => {
+      state.rawMenu = $("rawMenuInput").value.trim() || state.rawMenu;
+      state.filter = "all";
+      state.mode = "eat";
+      state.view = "board";
+      scanModal.close();
+      runScan();
+    });
+    $("menuFileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (state.photoUrl) URL.revokeObjectURL(state.photoUrl);
+      state.photoUrl = URL.createObjectURL(file);
+      state.photoName = file.name;
+      renderBoardView();
+    });
+
+    $("closeMerchantModal").addEventListener("click", () => $("merchantModal").close());
+    $("merchantModal").addEventListener("click", (e) => {
+      if (e.target === $("merchantModal")) $("merchantModal").close();
+    });
+    scanModal.addEventListener("click", (e) => {
+      if (e.target === scanModal) scanModal.close();
+    });
+
+    init();
+  </script>
+</body>
+</html>
