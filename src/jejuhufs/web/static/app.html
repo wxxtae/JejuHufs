@@ -1230,6 +1230,42 @@
       background: var(--accent);
       color: var(--text-on-accent);
     }
+    .explore-oneliner {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .explore-open-btn {
+      margin-top: 12px;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-subtle);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      min-block-size: 42px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
+    }
+    .explore-open-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .explore-modal-body {
+      margin-top: 8px;
+      max-height: 70dvh;
+      overflow-y: auto;
+      padding-inline-end: 2px;
+    }
 
     /* Fixed Mobile Bottom Tab Bar (Thumb-Zone First) */
     .bottom-nav {
@@ -1607,6 +1643,15 @@
     <div class="recent-list" id="recentList" role="list"></div>
   </dialog>
 
+  <!-- Native Dialog 4: Place Story & Nearby Restaurant Recommendations -->
+  <dialog id="exploreModal" closedby="any">
+    <div class="modal-head">
+      <h2 id="exploreModalTitle"></h2>
+      <button type="button" class="close-btn" id="closeExploreModal">닫기</button>
+    </div>
+    <div class="explore-modal-body" id="exploreModalBody"></div>
+  </dialog>
+
   <script>
     const SURFACES = [
       { id: "white", themeColor: "#f4f5f8" },
@@ -1747,6 +1792,7 @@
         exploreIntro: "تعرّف على ثقافة جيجو وانتقل مباشرة لفحص مكونات أكشاك السوق والمطاعم القريبة.",
         exploreVendorsHeading: "مطاعم وأكشاك مقترحة مرتبطة بالقصة",
         exploreInspectCta: "افحص مكونات القائمة",
+        exploreOpenBtn: "اقرأ القصة والمطاعم القريبة",
         quickTitle: "اسأل البائع في ٣ ثوانٍ",
         quickIntro: "اضغط على أي سؤال لعرضه فوراً بخط كبير لصاحب الكشك أو المطعم.",
         quickCustomLabel: "أو اكتب سؤالك لتحويله إلى بطاقة بلهجة جيجو",
@@ -1808,6 +1854,7 @@
         exploreIntro: "اكتشف قصص جيجو وافتح أكشاك السوق والمطاعم القريبة لفحص المكونات فوراً.",
         exploreVendorsHeading: "مطاعم وأكشاك مقترحة من القصة",
         exploreInspectCta: "افحص مكونات القائمة",
+        exploreOpenBtn: "شوف القصة والمطاعم القريبة",
         quickTitle: "اسأل البائع في ٣ ثواني",
         quickIntro: "اضغط أي سؤال لعرضه فوراً بخط كبير لصاحب الكشك أو المطعم.",
         quickCustomLabel: "أو اكتب سؤالك بلهجتك لتحويله لبطاقة جيجو",
@@ -1869,6 +1916,7 @@
         exploreIntro: "اقرأ حكاية المكان وادخل على طول تفحص مكونات محلات السوق والمطاعم القريبة.",
         exploreVendorsHeading: "محلات وأكشاك مقترحة جنب المكان",
         exploreInspectCta: "افحص مكونات المنيو",
+        exploreOpenBtn: "اقرأ الحكاية والمطاعم القريبة",
         quickTitle: "اسأل البائع في ٣ ثواني",
         quickIntro: "دوس على أي سؤال عشان يظهر بخط كبير لصاحب المحل على طول.",
         quickCustomLabel: "أو اكتب سؤالك براحتك نحوله لكارت بلهجة جيجو",
@@ -1930,6 +1978,7 @@
         exploreIntro: "تعرّف على ثقافة جيجو وانتقل فوراً لفحص مكونات أكشاك السوق والمطاعم القريبة.",
         exploreVendorsHeading: "مطاعم وأكشاك مقترحة مرتبطة بالقصة",
         exploreInspectCta: "افحص مكونات القائمة",
+        exploreOpenBtn: "اقرأ القصة والمطاعم القريبة",
         quickTitle: "اسأل البائع بـ ٣ ثواني",
         quickIntro: "اكبس على أي سؤال لينعرض بخط كبير فوراً لصاحب الكشك.",
         quickCustomLabel: "أو اكتب سؤالك بلهجتك لبطاقة جيجو",
@@ -1991,6 +2040,7 @@
         exploreIntro: "Baca kisah budaya lalu langsung periksa bahan menu vendor pasar & restoran terdekat.",
         exploreVendorsHeading: "Rekomendasi vendor & restoran terkait",
         exploreInspectCta: "Periksa bahan menu",
+        exploreOpenBtn: "Lihat kisah & tempat makan",
         quickTitle: "Tanya Kios dalam 3 Detik",
         quickIntro: "Ketuk pertanyaan untuk langsung menampilkan kartu besar ke penjual.",
         quickCustomLabel: "Atau tulis pertanyaan sendiri ke dialek Jeju",
@@ -2052,6 +2102,7 @@
         exploreIntro: "Kenali budaya Jeju dan terus semak ramuan gerai pasar serta restoran berdekatan.",
         exploreVendorsHeading: "Cadangan gerai & restoran berkaitan",
         exploreInspectCta: "Semak ramuan menu",
+        exploreOpenBtn: "Lihat kisah & kedai berdekatan",
         quickTitle: "Tanya Gerai dalam 3 Saat",
         quickIntro: "Ketik soalan untuk papar kad besar kepada peniaga serta-merta.",
         quickCustomLabel: "Atau tulis soalan sendiri ke dialek Jeju",
@@ -2113,6 +2164,7 @@
         exploreIntro: "Read cultural stories, then jump straight into menu ingredient checks for nearby stalls & restaurants.",
         exploreVendorsHeading: "Recommended stalls & restaurants nearby",
         exploreInspectCta: "Check menu ingredients",
+        exploreOpenBtn: "Read story & nearby spots",
         quickTitle: "3-Second Stall Cards",
         quickIntro: "Tap any question to show a large high-contrast Korean card immediately.",
         quickCustomLabel: "Or ask your own question in Jeju dialect",
@@ -2174,6 +2226,7 @@
         exploreIntro: "제주 문화를 이야기로 읽고, 시장 벤더와 주변 식당 메뉴 성분 검사로 바로 이어가세요.",
         exploreVendorsHeading: "스토리와 이어지는 추천 식당 · 시장 벤더",
         exploreInspectCta: "이 식당 메뉴 성분 검사",
+        exploreOpenBtn: "자세히 보기 · 주변 식당",
         quickTitle: "메뉴판 없이 3초 질문",
         quickIntro: "시장 좌판이나 노포에서 질문을 누르면 사장님용 큰 카드가 바로 열립니다.",
         quickCustomLabel: "직접 질문을 입력해 제주어 카드 만들기",
@@ -2506,10 +2559,11 @@
       $("currentShopLabel").textContent = c.currentShopLabel;
       $("recentBtnLabel").textContent = c.recentBtn;
       $("recentModalTitle").textContent = c.recentTitle;
-      $("recentModalHint").textContent = c.recentHint;
+      $("recentModalHint").textContent = "";
       $("closeRecentModal").textContent = c.close;
+      $("closeExploreModal").textContent = c.close;
       $("scanModalTitle").textContent = c.scanTitle;
-      $("scanModalHint").textContent = c.scanHint;
+      $("scanModalHint").textContent = "";
       $("closeScanModal").textContent = c.close;
       $("fileDropLabel").textContent = c.fileLabel;
       $("applyScanBtn").textContent = c.applyScan;
@@ -2801,7 +2855,7 @@
         });
       }
 
-      $("boardDisclaimer").textContent = state.scanResult ? `${state.scanResult.disclaimer} ${c.trustLine}` : c.trustLine;
+      $("boardDisclaimer").textContent = state.scanResult ? state.scanResult.disclaimer : "";
       $("boardDisclaimer").className = `board-disclaimer ${state.targetLang.startsWith("ar_") ? "ar" : ""}`;
     }
 
@@ -2887,6 +2941,107 @@
       }
     }
 
+    function extractFirstSentence(text) {
+      if (!text) return "";
+      const m = text.match(/^.+?[.!?。](?=\s|$)/);
+      return m ? m[0].trim() : text.trim();
+    }
+
+    function openExploreModal(sp) {
+      const c = ui();
+      const isAr = state.targetLang.startsWith("ar_");
+      const modal = $("exploreModal");
+      const titleEl = $("exploreModalTitle");
+      const body = $("exploreModalBody");
+      modal.dir = c.dir;
+      modal.lang = c.langAttr;
+      titleEl.className = isAr ? "ar" : "";
+      titleEl.textContent = sp.title;
+      body.innerHTML = "";
+
+      const storyEl = document.createElement("p");
+      storyEl.className = isAr ? "ext-summary ar" : "ext-summary";
+      storyEl.textContent = sp.story;
+      body.appendChild(storyEl);
+
+      const tipEl = document.createElement("p");
+      tipEl.className = isAr ? "ext-meta ar" : "ext-meta";
+      tipEl.textContent = sp.tip;
+      body.appendChild(tipEl);
+
+      const vendors = Array.isArray(sp.recommended_vendors) ? sp.recommended_vendors : [];
+      if (vendors.length) {
+        const group = document.createElement("div");
+        group.className = "vendor-group";
+
+        const heading = document.createElement("p");
+        heading.className = isAr ? "vendor-heading ar" : "vendor-heading";
+        heading.textContent = c.exploreVendorsHeading;
+        group.appendChild(heading);
+
+        vendors.forEach((v) => {
+          const vCard = document.createElement("div");
+          vCard.className = "vendor-card";
+
+          const head = document.createElement("div");
+          head.className = "vendor-head";
+          const nameEl = document.createElement("strong");
+          nameEl.className = "vendor-title";
+          nameEl.dir = "ltr";
+          nameEl.lang = "ko";
+          nameEl.textContent = v.shop_name;
+          const tagEl = document.createElement("span");
+          tagEl.className = isAr ? "vendor-tag ar" : "vendor-tag";
+          tagEl.textContent = v.tag;
+          head.appendChild(nameEl);
+          head.appendChild(tagEl);
+          vCard.appendChild(head);
+
+          if (v.area) {
+            const areaEl = document.createElement("p");
+            areaEl.className = "vendor-area";
+            areaEl.dir = "ltr";
+            areaEl.lang = "ko";
+            areaEl.textContent = v.area;
+            vCard.appendChild(areaEl);
+          }
+
+          const pitchEl = document.createElement("p");
+          pitchEl.className = isAr ? "vendor-pitch ar" : "vendor-pitch";
+          pitchEl.textContent = v.pitch;
+          vCard.appendChild(pitchEl);
+
+          const inspectBtn = document.createElement("button");
+          inspectBtn.type = "button";
+          inspectBtn.className = isAr ? "vendor-inspect-btn ar" : "vendor-inspect-btn";
+          inspectBtn.dataset.boardId = v.board_id;
+          inspectBtn.textContent = c.exploreInspectCta;
+          inspectBtn.addEventListener("click", () => {
+            modal.close();
+            let idx = state.boards.findIndex((b) => b.id === v.board_id);
+            if (idx < 0) idx = state.boards.findIndex((b) => b.shop_name === v.shop_name);
+            if (idx >= 0) {
+              state.activeBoardIdx = idx;
+              state.rawMenu = state.boards[idx].raw_menu;
+              state.filter = "all";
+              state.photoUrl = null;
+              runScan();
+            }
+            state.mode = "eat";
+            state.view = "board";
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+          vCard.appendChild(inspectBtn);
+          group.appendChild(vCard);
+        });
+
+        body.appendChild(group);
+      }
+
+      modal.showModal();
+    }
+
     function renderExploreView() {
       const view = $("exploreView");
       const c = ui();
@@ -2895,7 +3050,6 @@
       view.innerHTML = `
         <section class="section-head">
           <h1 class="${isAr ? "ar" : ""}">${c.exploreTitle}</h1>
-          <p class="${isAr ? "ar" : ""}">${c.exploreIntro}</p>
         </section>
         <div class="ext-stack" id="exploreStack"></div>
       `;
@@ -2909,84 +3063,18 @@
         titleEl.textContent = sp.title;
         card.appendChild(titleEl);
 
-        const storyEl = document.createElement("p");
-        storyEl.className = isAr ? "ext-summary ar" : "ext-summary";
-        storyEl.textContent = sp.story;
-        card.appendChild(storyEl);
+        const oneLiner = document.createElement("p");
+        oneLiner.className = isAr ? "explore-oneliner ar" : "explore-oneliner";
+        oneLiner.textContent = extractFirstSentence(sp.story);
+        card.appendChild(oneLiner);
 
-        const tipEl = document.createElement("p");
-        tipEl.className = isAr ? "ext-meta ar" : "ext-meta";
-        tipEl.textContent = sp.tip;
-        card.appendChild(tipEl);
-
-        const vendors = Array.isArray(sp.recommended_vendors) ? sp.recommended_vendors : [];
-        if (vendors.length) {
-          const group = document.createElement("div");
-          group.className = "vendor-group";
-
-          const heading = document.createElement("p");
-          heading.className = isAr ? "vendor-heading ar" : "vendor-heading";
-          heading.textContent = c.exploreVendorsHeading;
-          group.appendChild(heading);
-
-          vendors.forEach((v) => {
-            const vCard = document.createElement("div");
-            vCard.className = "vendor-card";
-
-            const head = document.createElement("div");
-            head.className = "vendor-head";
-            const nameEl = document.createElement("strong");
-            nameEl.className = "vendor-title";
-            nameEl.dir = "ltr";
-            nameEl.lang = "ko";
-            nameEl.textContent = v.shop_name;
-            const tagEl = document.createElement("span");
-            tagEl.className = isAr ? "vendor-tag ar" : "vendor-tag";
-            tagEl.textContent = v.tag;
-            head.appendChild(nameEl);
-            head.appendChild(tagEl);
-            vCard.appendChild(head);
-
-            if (v.area) {
-              const areaEl = document.createElement("p");
-              areaEl.className = "vendor-area";
-              areaEl.dir = "ltr";
-              areaEl.lang = "ko";
-              areaEl.textContent = v.area;
-              vCard.appendChild(areaEl);
-            }
-
-            const pitchEl = document.createElement("p");
-            pitchEl.className = isAr ? "vendor-pitch ar" : "vendor-pitch";
-            pitchEl.textContent = v.pitch;
-            vCard.appendChild(pitchEl);
-
-            const inspectBtn = document.createElement("button");
-            inspectBtn.type = "button";
-            inspectBtn.className = isAr ? "vendor-inspect-btn ar" : "vendor-inspect-btn";
-            inspectBtn.dataset.boardId = v.board_id;
-            inspectBtn.textContent = c.exploreInspectCta;
-            inspectBtn.addEventListener("click", () => {
-              let idx = state.boards.findIndex((b) => b.id === v.board_id);
-              if (idx < 0) idx = state.boards.findIndex((b) => b.shop_name === v.shop_name);
-              if (idx >= 0) {
-                state.activeBoardIdx = idx;
-                state.rawMenu = state.boards[idx].raw_menu;
-                state.filter = "all";
-                state.photoUrl = null;
-                runScan();
-              }
-              state.mode = "eat";
-              state.view = "board";
-              render();
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            });
-            vCard.appendChild(inspectBtn);
-            group.appendChild(vCard);
-          });
-
-          card.appendChild(group);
-        }
+        const openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = isAr ? "explore-open-btn ar" : "explore-open-btn";
+        openBtn.dataset.spotId = sp.id;
+        openBtn.textContent = c.exploreOpenBtn;
+        openBtn.addEventListener("click", () => openExploreModal(sp));
+        card.appendChild(openBtn);
 
         stack.appendChild(card);
       });
@@ -3406,6 +3494,12 @@
     $("closeRecentModal").addEventListener("click", () => recentModal.close());
     recentModal.addEventListener("click", (e) => {
       if (e.target === recentModal) recentModal.close();
+    });
+
+    const exploreModal = $("exploreModal");
+    $("closeExploreModal").addEventListener("click", () => exploreModal.close());
+    exploreModal.addEventListener("click", (e) => {
+      if (e.target === exploreModal) exploreModal.close();
     });
 
     document.querySelectorAll("[data-mode]").forEach((btn) => {
