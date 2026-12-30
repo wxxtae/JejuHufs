@@ -1,6 +1,6 @@
 {
-  "name": "Rafiq (라피끄) — Jeju Companion",
-  "short_name": "Rafiq",
+  "name": "RAFIQ — Jeju Companion",
+  "short_name": "RAFIQ",
   "description": "Calm 3-step Jeju local menu scanner, 3-second kitchen card, and Arabic Ammiya <-> Jeju dialect companion.",
   "start_url": "/",
   "scope": "/",
@@ -10,9 +10,9 @@
   "theme_color": "#f4f5f8",
   "icons": [
     {
-      "src": "/assets/hareubang.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/assets/rafiq-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]

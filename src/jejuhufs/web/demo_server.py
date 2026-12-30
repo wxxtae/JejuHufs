@@ -407,6 +407,12 @@ def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
             if parsed.path == "/assets/hareubang.svg":
                 self._send_file(STATIC_DIR / "assets" / "hareubang.svg", "image/svg+xml; charset=utf-8")
                 return
+            if parsed.path == "/assets/rafiq-icon.webp":
+                self._send_file(STATIC_DIR / "assets" / "rafiq-icon.webp", "image/webp")
+                return
+            if parsed.path == "/assets/rafiq-icon.png":
+                self._send_file(STATIC_DIR / "assets" / "rafiq-icon.png", "image/png")
+                return
             if parsed.path.startswith("/assets/foods/"):
                 fname = parsed.path.removeprefix("/assets/foods/")
                 if re.fullmatch(r"[a-z0-9_-]+\.(webp|png|jpg|jpeg)", fname):
