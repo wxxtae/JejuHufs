@@ -34,7 +34,7 @@ from jejuhufs.domain.halal_kb import (
     evaluate_menu_input,
     get_preset_scenarios,
 )
-from jejuhufs.domain.rafiq_guide import get_rafiq_extensions
+from jejuhufs.domain.rafiq_guide import get_rafiq_extensions, get_vendor_menu_guide
 from jejuhufs.domain.translator_router import JejuTranslatorRouter
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -407,6 +407,20 @@ def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
             if parsed.path == "/assets/hareubang.svg":
                 self._send_file(STATIC_DIR / "assets" / "hareubang.svg", "image/svg+xml; charset=utf-8")
                 return
+            if parsed.path.startswith("/assets/foods/"):
+                fname = parsed.path.removeprefix("/assets/foods/")
+                if re.fullmatch(r"[a-z0-9_-]+\.(webp|png|jpg|jpeg)", fname):
+                    ext = fname.rsplit(".", 1)[1].lower()
+                    ctype = {
+                        "webp": "image/webp",
+                        "png": "image/png",
+                        "jpg": "image/jpeg",
+                        "jpeg": "image/jpeg",
+                    }[ext]
+                    self._send_file(STATIC_DIR / "assets" / "foods" / fname, ctype)
+                    return
+                self.send_error(HTTPStatus.NOT_FOUND)
+                return
             if parsed.path == "/api/meta":
                 self._send_json(
                     {
@@ -440,6 +454,17 @@ def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
                 qs = parse_qs(parsed.query)
                 lang = qs.get("lang", ["ar_gulf"])[0]
                 self._send_json(get_rafiq_extensions(lang))
+                return
+            if parsed.path == "/api/vendor-guide":
+                qs = parse_qs(parsed.query)
+                board_id = qs.get("board_id", [""])[0].strip()
+                lang = qs.get("lang", ["ar_gulf"])[0]
+                strictness = qs.get("strictness", ["standard"])[0]
+                guide = get_vendor_menu_guide(board_id, target_lang=lang, strictness=strictness)
+                if guide is None:
+                    self._send_json({"error": "Unknown board_id"}, status=HTTPStatus.NOT_FOUND)
+                    return
+                self._send_json(guide)
                 return
             if parsed.path == "/health":
                 self._send_json({"ok": True})

@@ -1266,6 +1266,205 @@
       overflow-y: auto;
       padding-inline-end: 2px;
     }
+    .vendor-ref {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Explore Dedicated Restaurant & Food Showcase Page (Naver-Place List Aesthetic) */
+    .vendor-page-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vendor-hero-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .vendor-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .vendor-hero-card h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+    }
+    .vendor-hero-area {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .vendor-hero-pitch {
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.52;
+    }
+    .vendor-hero-meta {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .vendor-hero-meta a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .vendor-hero-meta a:hover {
+      text-decoration: underline;
+    }
+    .vendor-section-label {
+      margin: 0 2px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .place-menu-list {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .place-dish-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .place-dish-item:last-child {
+      border-bottom: none;
+    }
+    .place-dish-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .place-dish-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .place-dish-name {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.32;
+    }
+    .place-dish-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .place-dish-intro {
+      margin: 2px 0 0;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .place-dish-note {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .place-dish-footer {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .place-dish-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .place-ask-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-subtle);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      min-block-size: 34px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color var(--motion-fast), color var(--motion-fast), background var(--motion-fast);
+    }
+    .place-ask-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .place-dish-thumb {
+      flex-shrink: 0;
+      width: 96px;
+      height: 96px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background: var(--surface-subtle);
+    }
+    .place-dish-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .place-dish-result {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      line-height: 1.45;
+      border: 1px solid var(--hairline);
+      background: var(--surface-subtle);
+    }
+    .place-dish-result.green {
+      border-color: var(--safe-fg);
+      color: var(--safe-fg);
+      background: var(--safe-bg);
+    }
+    .place-dish-result.red {
+      border-color: var(--danger-fg);
+      color: var(--danger-fg);
+      background: var(--danger-bg);
+    }
+    .place-dish-result.yellow {
+      border-color: var(--warn-fg);
+      color: var(--warn-fg);
+      background: var(--warn-bg);
+    }
 
     /* Fixed Mobile Bottom Tab Bar (Thumb-Zone First) */
     .bottom-nav {
@@ -1556,8 +1755,11 @@
       <!-- VIEW 2: Quick 3-Second Stall Cards (No Menu Board Needed) -->
       <section id="quickView" class="view" hidden aria-live="polite"></section>
 
-      <!-- VIEW 3: Explore (Cultural Stories + Market/Nearby Vendor Recommendations -> Eat Scanner) -->
+      <!-- VIEW 3: Explore (Cultural Stories + Curated Nearby Restaurant Recommendations) -->
       <section id="exploreView" class="view" hidden aria-live="polite"></section>
+
+      <!-- VIEW 3B: Explore Dedicated Restaurant & Food Showcase Page -->
+      <section id="exploreVendorView" class="view" hidden aria-live="polite"></section>
     </main>
   </div>
 
@@ -1789,8 +1991,12 @@
         busyBtn: "바쁘시면 다른 메뉴 보기",
         exploreTitle: "제주 둘러보기",
         exploreVendorsHeading: "근처 추천 식당",
-        exploreInspectCta: "메뉴 확인하기",
+        exploreInspectCta: "메뉴 · 음식 소개 보기",
         exploreOpenBtn: "이야기 · 근처 식당",
+        exploreBack: "둘러보기",
+        exploreMenuSection: "메뉴 · 음식 소개",
+        exploreAskBtn: "사장님 3초 확인",
+        exploreLoading: "식당 메뉴를 불러오는 중...",
         quickTitle: "바로 묻기",
         quickIntro: "질문을 누르면 사장님께 보여줄 큰 카드가 열립니다.",
         quickCustomLabel: "직접 질문 입력",
@@ -1847,8 +2053,12 @@
         busyBtn: "Kitchen busy? See other options",
         exploreTitle: "Explore Jeju",
         exploreVendorsHeading: "Nearby places to eat",
-        exploreInspectCta: "Check this menu",
+        exploreInspectCta: "View menu & dishes",
         exploreOpenBtn: "Story & nearby food",
+        exploreBack: "Explore",
+        exploreMenuSection: "Menu & Dish Guide",
+        exploreAskBtn: "3-sec kitchen card",
+        exploreLoading: "Loading restaurant menu...",
         quickTitle: "Quick Ask",
         quickIntro: "Tap a question to show a large Korean card to the staff.",
         quickCustomLabel: "Ask something else",
@@ -1905,8 +2115,12 @@
         busyBtn: "المطعم مزدحم؟ تصفّح خيارات أخرى",
         exploreTitle: "استكشف جيجو",
         exploreVendorsHeading: "مطاعم قريبة مقترحة",
-        exploreInspectCta: "فحص القائمة",
+        exploreInspectCta: "عرض القائمة والأطباق",
         exploreOpenBtn: "القصة والمطاعم القريبة",
+        exploreBack: "استكشف",
+        exploreMenuSection: "القائمة وتعريف الأطباق",
+        exploreAskBtn: "بطاقة المطبخ (٣ ثوانٍ)",
+        exploreLoading: "جارٍ تحميل القائمة...",
         quickTitle: "سؤال سريع",
         quickIntro: "اضغط على أي سؤال لعرضه بخط كبير لصاحب المطعم.",
         quickCustomLabel: "اكتب سؤالاً آخر",
@@ -1963,8 +2177,12 @@
         busyBtn: "البائع مشغول؟ شوف خيارات ثانية",
         exploreTitle: "استكشف جيجو",
         exploreVendorsHeading: "مطاعم قريبة منك",
-        exploreInspectCta: "افحص القائمة",
+        exploreInspectCta: "شوف القائمة والأطباق",
         exploreOpenBtn: "القصة والمطاعم القريبة",
+        exploreBack: "استكشف",
+        exploreMenuSection: "القائمة وتعريف الأطباق",
+        exploreAskBtn: "بطاقة المطبخ (٣ ثواني)",
+        exploreLoading: "جاري تحميل القائمة...",
         quickTitle: "سؤال سريع",
         quickIntro: "اضغط أي سؤال عشان ينعرض بخط كبير لصاحب المحل.",
         quickCustomLabel: "اكتب سؤالك",
@@ -2021,8 +2239,12 @@
         busyBtn: "المكان زحمة؟ شوف اختيارات تانية",
         exploreTitle: "استكشف جيجو",
         exploreVendorsHeading: "مطاعم قريبة",
-        exploreInspectCta: "افحص المنيو",
+        exploreInspectCta: "شوف المنيو والأكلات",
         exploreOpenBtn: "الحكاية والمطاعم القريبة",
+        exploreBack: "استكشف",
+        exploreMenuSection: "المنيو وتعريف الأكلات",
+        exploreAskBtn: "كارت المطبخ (٣ ثواني)",
+        exploreLoading: "بنحمّل المنيو...",
         quickTitle: "سؤال سريع",
         quickIntro: "دوس على أي سؤال عشان يظهر بخط كبير لصاحب المحل.",
         quickCustomLabel: "اكتب سؤالك",
@@ -2079,8 +2301,12 @@
         busyBtn: "البائع مشغول؟ شوف خيارات تانية",
         exploreTitle: "استكشف جيجو",
         exploreVendorsHeading: "مطاعم قريبة",
-        exploreInspectCta: "افحص القائمة",
+        exploreInspectCta: "عرض القائمة والأطباق",
         exploreOpenBtn: "القصة والمطاعم القريبة",
+        exploreBack: "استكشف",
+        exploreMenuSection: "القائمة وتعريف الأطباق",
+        exploreAskBtn: "بطاقة المطبخ (٣ ثواني)",
+        exploreLoading: "عم نحمّل القائمة...",
         quickTitle: "سؤال سريع",
         quickIntro: "اكبس على أي سؤال لينعرض بخط كبير لصاحب المحل.",
         quickCustomLabel: "اكتب سؤالك",
@@ -2137,8 +2363,12 @@
         busyBtn: "Penjual sibuk? Lihat menu lain",
         exploreTitle: "Jelajah Jeju",
         exploreVendorsHeading: "Tempat makan terdekat",
-        exploreInspectCta: "Cek menu ini",
+        exploreInspectCta: "Lihat menu & hidangan",
         exploreOpenBtn: "Kisah & tempat makan",
+        exploreBack: "Jelajah",
+        exploreMenuSection: "Menu & Pengenalan Hidangan",
+        exploreAskBtn: "Kartu dapur 3 detik",
+        exploreLoading: "Memuat menu restoran...",
         quickTitle: "Tanya Cepat",
         quickIntro: "Ketuk pertanyaan untuk menampilkan kartu besar ke penjual.",
         quickCustomLabel: "Tulis pertanyaan lain",
@@ -2195,8 +2425,12 @@
         busyBtn: "Peniaga sibuk? Lihat menu lain",
         exploreTitle: "Teroka Jeju",
         exploreVendorsHeading: "Kedai makan berdekatan",
-        exploreInspectCta: "Semak menu ini",
+        exploreInspectCta: "Lihat menu & hidangan",
         exploreOpenBtn: "Kisah & kedai makan",
+        exploreBack: "Teroka",
+        exploreMenuSection: "Menu & Pengenalan Hidangan",
+        exploreAskBtn: "Kad dapur 3 saat",
+        exploreLoading: "Memuatkan menu restoran...",
         quickTitle: "Tanya Pantas",
         quickIntro: "Ketik soalan untuk tunjuk kad besar kepada peniaga.",
         quickCustomLabel: "Tulis soalan lain",
@@ -2253,6 +2487,13 @@
       filter: "all",
       mode: "eat",
       view: "board",
+      exploreSubView: "spots",
+      exploreVendorId: null,
+      exploreVendorGuide: null,
+      exploreVendorSpot: null,
+      exploreVendorDishIdx: 0,
+      exploreVendorResultByIdx: {},
+      exploreVendorLoading: false,
       scanResult: null,
       extResult: null,
       selectedIndex: 2,
@@ -2499,7 +2740,11 @@
           state.targetLang = opt.code;
           const pop = $("langPopover");
           if (pop && typeof pop.hidePopover === "function") pop.hidePopover();
-          Promise.all([runScan(true), loadExtensions()]);
+          const tasks = [runScan(true), loadExtensions()];
+          if (state.exploreSubView === "vendor" && state.exploreVendorId) {
+            tasks.push(loadExploreVendorGuide(state.exploreVendorId));
+          }
+          Promise.all(tasks);
         });
         list.appendChild(btn);
       });
@@ -2679,11 +2924,13 @@
       $("boardView").hidden = !(state.mode === "eat" && state.view === "board");
       $("detailView").hidden = !(state.mode === "eat" && state.view === "detail");
       $("quickView").hidden = state.mode !== "quick";
-      $("exploreView").hidden = state.mode !== "explore";
+      $("exploreView").hidden = !(state.mode === "explore" && state.exploreSubView === "spots");
+      $("exploreVendorView").hidden = !(state.mode === "explore" && state.exploreSubView === "vendor");
       renderBoardView();
       if (state.mode === "eat" && state.view === "detail") renderDetail();
       if (state.mode === "quick") renderQuickView();
-      if (state.mode === "explore") renderExploreView();
+      if (state.mode === "explore" && state.exploreSubView === "spots") renderExploreView();
+      if (state.mode === "explore" && state.exploreSubView === "vendor") renderExploreVendorView();
     }
 
     function renderRecentList() {
@@ -2937,7 +3184,12 @@
       tipEl.textContent = sp.tip;
       body.appendChild(tipEl);
 
-      const vendors = Array.isArray(sp.recommended_vendors) ? sp.recommended_vendors : [];
+      const vendors =
+        Array.isArray(sp.curated_vendors) && sp.curated_vendors.length
+          ? sp.curated_vendors
+          : Array.isArray(sp.recommended_vendors)
+            ? sp.recommended_vendors
+            : [];
       if (vendors.length) {
         const group = document.createElement("div");
         group.className = "vendor-group";
@@ -2974,6 +3226,13 @@
             vCard.appendChild(areaEl);
           }
 
+          if (v.reference_label) {
+            const refEl = document.createElement("p");
+            refEl.className = isAr ? "vendor-ref ar" : "vendor-ref";
+            refEl.textContent = v.reference_label;
+            vCard.appendChild(refEl);
+          }
+
           const pitchEl = document.createElement("p");
           pitchEl.className = isAr ? "vendor-pitch ar" : "vendor-pitch";
           pitchEl.textContent = v.pitch;
@@ -2982,23 +3241,12 @@
           const inspectBtn = document.createElement("button");
           inspectBtn.type = "button";
           inspectBtn.className = isAr ? "vendor-inspect-btn ar" : "vendor-inspect-btn";
-          inspectBtn.dataset.boardId = v.board_id;
+          const targetVendorId = v.vendor_id || v.board_id;
+          inspectBtn.dataset.boardId = targetVendorId;
           inspectBtn.textContent = c.exploreInspectCta;
           inspectBtn.addEventListener("click", () => {
             modal.close();
-            let idx = state.boards.findIndex((b) => b.id === v.board_id);
-            if (idx < 0) idx = state.boards.findIndex((b) => b.shop_name === v.shop_name);
-            if (idx >= 0) {
-              state.activeBoardIdx = idx;
-              state.rawMenu = state.boards[idx].raw_menu;
-              state.filter = "all";
-              state.photoUrl = null;
-              runScan();
-            }
-            state.mode = "eat";
-            state.view = "board";
-            render();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            openExploreVendorPage(targetVendorId, sp);
           });
           vCard.appendChild(inspectBtn);
           group.appendChild(vCard);
@@ -3008,6 +3256,252 @@
       }
 
       modal.showModal();
+    }
+
+    async function loadExploreVendorGuide(vendorId) {
+      state.exploreVendorLoading = true;
+      render();
+      try {
+        const res = await fetch(
+          `/api/vendor-guide?board_id=${encodeURIComponent(vendorId)}&lang=${encodeURIComponent(apiLang())}`
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        state.exploreVendorGuide = await res.json();
+      } catch (_err) {
+        state.exploreVendorGuide = null;
+      } finally {
+        state.exploreVendorLoading = false;
+        render();
+      }
+    }
+
+    function openExploreVendorPage(vendorId, sp) {
+      state.mode = "explore";
+      state.exploreSubView = "vendor";
+      state.exploreVendorId = vendorId;
+      state.exploreVendorSpot = sp || null;
+      state.exploreVendorGuide = null;
+      state.exploreVendorResultByIdx = {};
+      loadExploreVendorGuide(vendorId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderExploreVendorView() {
+      const view = $("exploreVendorView");
+      const c = ui();
+      const isAr = state.targetLang.startsWith("ar_");
+      view.innerHTML = "";
+
+      const navBar = document.createElement("div");
+      navBar.className = "vendor-page-nav";
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.className = "back-btn";
+      backBtn.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        <span class="${isAr ? "ar" : ""}">${c.exploreBack}</span>
+      `;
+      backBtn.addEventListener("click", () => {
+        state.exploreSubView = "spots";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      navBar.appendChild(backBtn);
+      view.appendChild(navBar);
+
+      if (state.exploreVendorLoading) {
+        const loading = document.createElement("div");
+        loading.className = isAr ? "empty-state ar" : "empty-state";
+        loading.textContent = c.exploreLoading;
+        view.appendChild(loading);
+        return;
+      }
+
+      const guide = state.exploreVendorGuide;
+      if (!guide) {
+        const err = document.createElement("div");
+        err.className = "empty-state";
+        err.textContent = "식당 정보를 불러오지 못했습니다. 다시 시도해 주세요.";
+        view.appendChild(err);
+        return;
+      }
+
+      const vendor = guide.vendor || {};
+      const hero = document.createElement("section");
+      hero.className = "vendor-hero-card";
+
+      const heroTop = document.createElement("div");
+      heroTop.className = "vendor-hero-top";
+      const titleEl = document.createElement("h1");
+      titleEl.dir = "ltr";
+      titleEl.lang = "ko";
+      titleEl.textContent = vendor.shop_name || "";
+      heroTop.appendChild(titleEl);
+      if (vendor.tag) {
+        const tagEl = document.createElement("span");
+        tagEl.className = isAr ? "vendor-tag ar" : "vendor-tag";
+        tagEl.textContent = vendor.tag;
+        heroTop.appendChild(tagEl);
+      }
+      hero.appendChild(heroTop);
+
+      if (vendor.area) {
+        const areaEl = document.createElement("p");
+        areaEl.className = "vendor-hero-area";
+        areaEl.dir = "ltr";
+        areaEl.lang = "ko";
+        areaEl.textContent = vendor.area;
+        hero.appendChild(areaEl);
+      }
+
+      if (vendor.pitch) {
+        const pitchEl = document.createElement("p");
+        pitchEl.className = isAr ? "vendor-hero-pitch ar" : "vendor-hero-pitch";
+        pitchEl.textContent = vendor.pitch;
+        hero.appendChild(pitchEl);
+      }
+
+      if (vendor.reference_label || (guide.spot && guide.spot.title)) {
+        const meta = document.createElement("div");
+        meta.className = "vendor-hero-meta";
+        if (vendor.reference_label) {
+          const refLine = document.createElement("div");
+          if (isAr) refLine.className = "ar";
+          if (vendor.reference_url) {
+            const link = document.createElement("a");
+            link.href = vendor.reference_url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = vendor.reference_label;
+            refLine.appendChild(link);
+          } else {
+            refLine.textContent = vendor.reference_label;
+          }
+          meta.appendChild(refLine);
+        }
+        if (guide.spot && guide.spot.title) {
+          const spotLine = document.createElement("div");
+          if (isAr) spotLine.className = "ar";
+          spotLine.textContent = guide.spot.title;
+          meta.appendChild(spotLine);
+        }
+        hero.appendChild(meta);
+      }
+      view.appendChild(hero);
+
+      const secLabel = document.createElement("p");
+      secLabel.className = isAr ? "vendor-section-label ar" : "vendor-section-label";
+      secLabel.textContent = c.exploreMenuSection;
+      view.appendChild(secLabel);
+
+      const list = document.createElement("section");
+      list.className = "place-menu-list";
+
+      (guide.dishes || []).forEach((dish, idx) => {
+        const row = document.createElement("article");
+        row.className = "place-dish-item";
+
+        const info = document.createElement("div");
+        info.className = "place-dish-info";
+
+        const head = document.createElement("div");
+        head.className = "place-dish-head";
+        const nameEl = document.createElement("h3");
+        nameEl.className = "place-dish-name";
+        nameEl.dir = "ltr";
+        nameEl.lang = "ko";
+        nameEl.textContent = dish.menu_name;
+        const pill = document.createElement("span");
+        pill.className = `badge ${dish.traffic_light}`;
+        pill.textContent = c.status[dish.traffic_light] || dish.traffic_light;
+        head.appendChild(nameEl);
+        head.appendChild(pill);
+        info.appendChild(head);
+
+        if (dish.standard_ko && dish.standard_ko !== dish.menu_name) {
+          const subEl = document.createElement("p");
+          subEl.className = "place-dish-sub";
+          subEl.dir = "ltr";
+          subEl.lang = "ko";
+          subEl.textContent = dish.standard_ko;
+          info.appendChild(subEl);
+        }
+
+        if (dish.food_intro) {
+          const introEl = document.createElement("p");
+          introEl.className = isAr ? "place-dish-intro ar" : "place-dish-intro";
+          introEl.textContent = dish.food_intro;
+          info.appendChild(introEl);
+        }
+
+        if (dish.localized_summary) {
+          const noteEl = document.createElement("p");
+          noteEl.className = isAr ? "place-dish-note ar" : "place-dish-note";
+          noteEl.textContent = dish.localized_summary;
+          info.appendChild(noteEl);
+        }
+
+        const footer = document.createElement("div");
+        footer.className = "place-dish-footer";
+        if (dish.price) {
+          const priceEl = document.createElement("span");
+          priceEl.className = "place-dish-price";
+          priceEl.dir = "ltr";
+          priceEl.textContent = dish.price;
+          footer.appendChild(priceEl);
+        }
+        if (Array.isArray(dish.questions) && dish.questions.length) {
+          const askBtn = document.createElement("button");
+          askBtn.type = "button";
+          askBtn.className = isAr ? "place-ask-btn ar" : "place-ask-btn";
+          askBtn.textContent = c.exploreAskBtn;
+          askBtn.addEventListener("click", () => {
+            state.exploreVendorDishIdx = idx;
+            openMerchantModal(
+              dish.questions[0],
+              `${dish.menu_name} 확인 (사장님 3초 터치)`,
+              "explore_vendor"
+            );
+          });
+          footer.appendChild(askBtn);
+        }
+        info.appendChild(footer);
+
+        const verified = state.exploreVendorResultByIdx[idx];
+        if (verified) {
+          const resBox = document.createElement("div");
+          resBox.className = `place-dish-result ${verified.updated_traffic_light}${isAr ? " ar" : ""}`;
+          resBox.textContent = verified.tourist_reply;
+          info.appendChild(resBox);
+        }
+
+        row.appendChild(info);
+
+        if (dish.image_url) {
+          const thumb = document.createElement("div");
+          thumb.className = "place-dish-thumb";
+          const img = document.createElement("img");
+          img.src = dish.image_url;
+          img.alt = dish.menu_name;
+          img.loading = "lazy";
+          img.decoding = "async";
+          thumb.appendChild(img);
+          row.appendChild(thumb);
+        }
+
+        list.appendChild(row);
+      });
+
+      view.appendChild(list);
+
+      if (guide.disclaimer) {
+        const disc = document.createElement("p");
+        disc.className = isAr ? "board-disclaimer ar" : "board-disclaimer";
+        disc.textContent = guide.disclaimer;
+        view.appendChild(disc);
+      }
     }
 
     function renderExploreView() {
@@ -3101,7 +3595,13 @@
         }),
       });
       const data = await res.json();
-      if (state.modalContext === "quick" && state.mode !== "eat") {
+      if (state.modalContext === "explore_vendor" && state.exploreVendorGuide) {
+        const idx = state.exploreVendorDishIdx;
+        state.exploreVendorResultByIdx[idx] = data;
+        if (state.exploreVendorGuide.dishes && state.exploreVendorGuide.dishes[idx]) {
+          state.exploreVendorGuide.dishes[idx].traffic_light = data.updated_traffic_light;
+        }
+      } else if (state.modalContext === "quick" && state.mode !== "eat") {
         state.quickResult = data;
       } else if (state.scanResult && state.scanResult.items[state.selectedIndex]) {
         state.merchantResultByIdx[state.selectedIndex] = data;
@@ -3474,6 +3974,7 @@
       btn.addEventListener("click", () => {
         state.mode = btn.dataset.mode;
         if (state.mode === "eat") state.view = "board";
+        if (state.mode === "explore") state.exploreSubView = "spots";
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });

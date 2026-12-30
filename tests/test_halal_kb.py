@@ -362,6 +362,46 @@ class TestHalalGuardrail(unittest.TestCase):
         self.assertEqual(body["raw_menu"], "몸국 11,000\n빙떡 1,500")
         self.assertEqual(body["lines"], ["몸국 11,000", "빙떡 1,500"])
 
+    def test_explore_curated_vendors_and_menu_guide_all_8_langs(self) -> None:
+        from pathlib import Path
+
+        from jejuhufs.domain.rafiq_guide import (
+            CURATED_EXPLORE_VENDORS,
+            get_rafiq_extensions,
+            get_vendor_menu_guide,
+        )
+
+        static_dir = Path(__file__).resolve().parents[1] / "src" / "jejuhufs" / "web" / "static"
+        expected_ids = {"asalam", "dongmun_snack", "sunok", "olle_galchi", "wardah", "bagdad", "uribong"}
+        self.assertEqual(set(CURATED_EXPLORE_VENDORS.keys()), expected_ids)
+
+        for lang in ("ar_msa", "ar_gulf", "ar_egypt", "ar_levant", "id", "ms", "en", "ko"):
+            explore = get_rafiq_extensions(lang)["explore"]
+            seen_ids: set[str] = set()
+            for sp in explore:
+                curated = sp.get("curated_vendors", [])
+                self.assertTrue(curated, f"Missing curated_vendors for {sp['id']} ({lang})")
+                for v in curated:
+                    seen_ids.add(v["vendor_id"])
+                    self.assertNotIn("حلال", v["tag"])
+                    self.assertNotIn("حلال", v["pitch"])
+                    self.assertNotIn("حلال", v["reference_label"])
+            self.assertEqual(seen_ids, expected_ids)
+
+        for vid in expected_ids:
+            guide = get_vendor_menu_guide(vid, target_lang="ar_gulf")
+            self.assertIsNotNone(guide)
+            assert guide is not None
+            self.assertTrue(guide["halal_claim_blocked"])
+            self.assertTrue(guide["dishes"])
+            self.assertTrue(guide["hero_image_url"], f"Missing food image for {vid}")
+            img_path = static_dir / guide["hero_image_url"].lstrip("/")
+            self.assertTrue(img_path.exists(), f"Missing image file on disk: {img_path}")
+            for dish in guide["dishes"]:
+                self.assertTrue(dish["food_intro"])
+                self.assertNotIn("حلال", dish["food_intro"])
+                self.assertNotIn("حلال", dish["localized_summary"])
+
 
 if __name__ == "__main__":
     unittest.main()
