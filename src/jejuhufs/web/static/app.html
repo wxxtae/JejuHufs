@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ko" data-surface="stone">
+<html lang="ko" data-surface="white">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#eff2f5" id="themeColorMeta" />
+  <meta name="theme-color" content="#f4f5f8" id="themeColorMeta" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Rafiq" />
@@ -218,27 +218,52 @@
       transform: scale(0.98);
     }
 
-    /* Horizontal Snap Strip for Restaurants (1 crisp row, never wraps 3 lines) */
-    .board-strip {
+    /* Current Restaurant & Recent Search Trigger Bar */
+    .recent-bar {
       display: flex;
-      flex-wrap: nowrap;
-      gap: 6px;
-      overflow-x: auto;
-      scroll-snap-type: x proximity;
-      padding: 2px 0 10px;
-      scrollbar-width: thin;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-x;
-    }
-    .board-pill {
-      flex: 0 0 auto;
-      scroll-snap-align: start;
-      border: 1px solid var(--hairline);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
       background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .current-shop-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      flex: 1;
+    }
+    .current-shop-label {
+      font-size: 11px;
+      font-weight: 600;
       color: var(--text-secondary);
+      line-height: 1.25;
+    }
+    .current-shop-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .recent-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+      border: 1px solid var(--hairline);
+      background: var(--surface-subtle);
+      color: var(--text);
       border-radius: var(--radius-pill);
       min-block-size: 38px;
-      padding: 0 13px;
+      padding: 0 12px;
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 600;
@@ -246,10 +271,70 @@
       white-space: nowrap;
       transition: background var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
     }
-    .board-pill[aria-pressed="true"] {
-      background: var(--accent-soft);
+    .recent-btn:hover {
+      background: var(--surface-hover);
       border-color: var(--accent);
       color: var(--accent);
+    }
+    .recent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0 4px;
+      max-height: 55dvh;
+      overflow-y: auto;
+    }
+    .recent-item-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      text-align: start;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      min-block-size: 52px;
+      padding: 10px 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background var(--motion-fast), border-color var(--motion-fast);
+    }
+    .recent-item-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+    .recent-item-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .recent-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+    .recent-item-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      overflow-wrap: break-word;
+    }
+    .recent-item-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .recent-item-badge {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
     }
 
     /* Status Filter Chips */
@@ -1067,6 +1152,85 @@
       color: var(--text-on-accent);
     }
 
+    .vendor-group {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .vendor-heading {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .vendor-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .vendor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .vendor-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .vendor-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+    .vendor-area {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+    .vendor-pitch {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.48;
+    }
+    .vendor-inspect-btn {
+      margin-top: 4px;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: var(--radius-md);
+      min-block-size: 42px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--motion-fast), color var(--motion-fast);
+    }
+    .vendor-inspect-btn:hover {
+      background: var(--accent);
+      color: var(--text-on-accent);
+    }
+
     /* Fixed Mobile Bottom Tab Bar (Thumb-Zone First) */
     .bottom-nav {
       position: fixed;
@@ -1082,7 +1246,7 @@
       border-top: 1px solid var(--hairline);
       padding: 6px max(10px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 4px;
     }
     @media (min-width: 600px) {
@@ -1301,7 +1465,7 @@
             <path d="m6.34 17.66-1.41 1.41"/>
             <path d="m19.07 4.93-1.41 1.41"/>
           </svg>
-          <span id="surfaceLabel">حجر</span>
+          <span id="surfaceLabel">أبيض</span>
         </button>
       </div>
     </header>
@@ -1323,7 +1487,19 @@
           </button>
         </div>
 
-        <div class="board-strip" id="boardStrip" role="region" aria-label="Sample Jeju restaurants" tabindex="0"></div>
+        <div class="recent-bar">
+          <div class="current-shop-meta">
+            <span class="current-shop-label" id="currentShopLabel"></span>
+            <span class="current-shop-name"><bdi id="currentShopName" dir="ltr" lang="ko"></bdi></span>
+          </div>
+          <button type="button" class="recent-btn" id="openRecentBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="12 7 12 12 15 15"/>
+            </svg>
+            <span id="recentBtnLabel">최근 검색한 식당</span>
+          </button>
+        </div>
         <div class="filter-row" id="filterRow" role="group" aria-label="Dish filters"></div>
 
         <div class="photo-preview" id="photoPreview" hidden>
@@ -1344,15 +1520,12 @@
       <!-- VIEW 2: Quick 3-Second Stall Cards (No Menu Board Needed) -->
       <section id="quickView" class="view" hidden aria-live="polite"></section>
 
-      <!-- VIEW 3: Shop (JCC vs Official Religious Cert) -->
-      <section id="shopView" class="view" hidden aria-live="polite"></section>
-
-      <!-- VIEW 4: Explore (Jeju x Middle East Cultural Stories) -->
+      <!-- VIEW 3: Explore (Cultural Stories + Market/Nearby Vendor Recommendations -> Eat Scanner) -->
       <section id="exploreView" class="view" hidden aria-live="polite"></section>
     </main>
   </div>
 
-  <!-- Fixed Bottom Thumb-Zone Navigation -->
+  <!-- Fixed Bottom Thumb-Zone Navigation (3 Tabs) -->
   <nav class="bottom-nav" aria-label="Primary navigation">
     <button type="button" class="tab-btn" data-mode="eat" aria-current="page" id="modeEatBtn">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1369,14 +1542,6 @@
         <path d="M8 14h5"/>
       </svg>
       <span id="modeQuickLabel">3초 카드</span>
-    </button>
-    <button type="button" class="tab-btn" data-mode="shop" id="modeShopBtn">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
-        <path d="M3 6h18"/>
-        <path d="M16 10a4 4 0 0 1-8 0"/>
-      </svg>
-      <span id="modeShopLabel">사기 JCC</span>
     </button>
     <button type="button" class="tab-btn" data-mode="explore" id="modeExploreBtn">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1432,14 +1597,24 @@
     </div>
   </dialog>
 
+  <!-- Native Dialog 3: Recently Searched Restaurants -->
+  <dialog id="recentModal" closedby="any">
+    <div class="modal-head">
+      <h2 id="recentModalTitle">최근 검색한 식당</h2>
+      <button type="button" class="close-btn" id="closeRecentModal">닫기</button>
+    </div>
+    <p class="modal-note" id="recentModalHint"></p>
+    <div class="recent-list" id="recentList" role="list"></div>
+  </dialog>
+
   <script>
     const SURFACES = [
-      { id: "stone", themeColor: "#eff2f5" },
-      { id: "night", themeColor: "#0d0f13" },
       { id: "white", themeColor: "#f4f5f8" },
+      { id: "night", themeColor: "#0d0f13" },
     ];
 
     const LANG_OPTIONS = [
+      { code: "ar_msa", label: "العربية (الفصحى)", short: "فصحى" },
       { code: "ar_gulf", label: "العربية (الخليج)", short: "الخليج" },
       { code: "ar_egypt", label: "العربية (مصر)", short: "مصر" },
       { code: "ar_levant", label: "العربية (الشام)", short: "الشام" },
@@ -1456,6 +1631,7 @@
         ko: "사장님, 이 음식에 돼지고기나 돼지 육수가 들어가나요?",
         riskReply: "네, 돼지 육수가 들어가요",
         label: {
+          ar_msa: "هل يحتوي على لحم خنزير أو مرق خنزير؟",
           ar_gulf: "لحم خنزير أو مرقة خنزير؟",
           ar_egypt: "فيه لحم أو مرقة خنزير؟",
           ar_levant: "فيه لحم أو مرقة خنزير؟",
@@ -1465,6 +1641,7 @@
           ko: "돼지고기나 돼지 육수 여부",
         },
         sub: {
+          ar_msa: "ضروري للتحقق من الحساء والنودلز في جيجو",
           ar_gulf: "الأهم للشوربات والنودلز في جيجو",
           ar_egypt: "مهم جداً للشوربة والنودلز في جيجو",
           ar_levant: "مهم للشوربات والنودلز في جيجو",
@@ -1480,6 +1657,7 @@
         ko: "사장님, 부치거나 볶을 때 돼지기름(라드)을 쓰시나요?",
         riskReply: "네, 돼지기름(라드)을 써요",
         label: {
+          ar_msa: "هل يُستخدم شحم الخنزير في الطهي؟",
           ar_gulf: "يستخدمون شحم خنزير للطبخ؟",
           ar_egypt: "بتستخدموا دهن خنزير في القلي؟",
           ar_levant: "بتستخدموا دهن خنزير بالطبخ؟",
@@ -1489,6 +1667,7 @@
           ko: "돼지기름(라드) 사용 여부",
         },
         sub: {
+          ar_msa: "مهم لفطائر السوق وأكشاك الطعام الشعبية",
           ar_gulf: "مهم لفطائر السوق وأكشاك الشارع",
           ar_egypt: "مهم للفطاير وأكشاك السوق",
           ar_levant: "مهم للفطاير وأكشاك السوق",
@@ -1504,6 +1683,7 @@
         ko: "사장님, 요리할 때 술이나 맛술(미림)이 들어가나요?",
         riskReply: "네, 맛술이 들어가요",
         label: {
+          ar_msa: "هل يحتوي على كحول الطبخ (الميرين أو السوجو)؟",
           ar_gulf: "فيه كحول طبخ (ميرين أو سوجو)؟",
           ar_egypt: "فيه كحول طبخ أو ميرين في الأكل؟",
           ar_levant: "فيه كحول طبخ أو ميرين؟",
@@ -1513,6 +1693,7 @@
           ko: "조리용 술, 맛술 포함 여부",
         },
         sub: {
+          ar_msa: "يُضاف أحياناً إلى صلصات السمك المطهو أو المشوي",
           ar_gulf: "يُضاف أحياناً لصلصة السمك المشوي أو المطبوخ",
           ar_egypt: "أحياناً بيتحط على صلصة السمك",
           ar_levant: "أحياناً بينضاف لصلصة السمك",
@@ -1528,6 +1709,7 @@
         ko: "사장님, 돼지고기를 굽던 불판이나 기름을 같이 쓰시나요?",
         riskReply: "네, 돼지고기 불판과 기름을 같이 써요",
         label: {
+          ar_msa: "هل تُستخدم الشواية أو الزيت نفسه لطهي لحم الخنزير؟",
           ar_gulf: "تستخدمون نفس الشواية أو الزيت للخنزير؟",
           ar_egypt: "بتستخدموا نفس الشواية أو الزيت للخنزير؟",
           ar_levant: "بتستخدموا نفس الشواية أو الزيت للخنزير؟",
@@ -1537,6 +1719,7 @@
           ko: "불판, 튀김 기름 교차 사용 여부",
         },
         sub: {
+          ar_msa: "للتحقق في مطاعم الشواء والمقليات",
           ar_gulf: "للتحقق في مطاعم الشواء والمقليات",
           ar_egypt: "مهم في مطاعم الشواء والمقليات",
           ar_levant: "مهم بمطاعم الشوي والمقالي",
@@ -1549,32 +1732,93 @@
     ];
 
     const UI_COPY = {
-      ar_gulf: {
+      ar_msa: {
         brand: "رفيق",
         close: "إغلاق",
-        surfaces: { stone: "حجر", night: "ليلي", white: "أبيض" },
+        surfaces: { night: "داكن", white: "أبيض" },
         engineLabel: "محرك اللهجة",
         engineFallback: "قواعد سريعة",
         engineOnDeviceBtn: "تشغيل Qwen3-0.6B محلياً",
         engineReady: "Qwen3-0.6B محلي نشط",
-        modes: { eat: "الأكل", quick: "بطاقة ٣ث", shop: "التسوق", explore: "الاستكشاف" },
+        modes: { eat: "الأكل", quick: "بطاقة ٣ث", explore: "الاستكشاف" },
+        busyBtn: "البائع مشغول؟ استعرض خيارات أخرى بالمطعم",
+        trustLine: "نعرض الحقائق المؤكدة فقط والقرار لك، والمعايير الدينية اختيارية بالكامل.",
+        exploreTitle: "قصص جيجو وترشيحات المطاعم",
+        exploreIntro: "تعرّف على ثقافة جيجو وانتقل مباشرة لفحص مكونات أكشاك السوق والمطاعم القريبة.",
+        exploreVendorsHeading: "مطاعم وأكشاك مقترحة مرتبطة بالقصة",
+        exploreInspectCta: "افحص مكونات القائمة",
+        quickTitle: "اسأل البائع في ٣ ثوانٍ",
+        quickIntro: "اضغط على أي سؤال لعرضه فوراً بخط كبير لصاحب الكشك أو المطعم.",
+        quickCustomLabel: "أو اكتب سؤالك لتحويله إلى بطاقة بلهجة جيجو",
+        dialectToggle: "هل أجاب البائع بلهجة جيجو؟ (ترجمة فورية / نموذج محلي)",
+        dir: "rtl",
+        langAttr: "ar",
+        scanBtn: "مسح",
+        heroTitle: "قائمة جيجو في ٣ ثوانٍ",
+        heroSub: "اختر الطبق أو التقط صورة للقائمة للسؤال فوراً.",
+        currentShopLabel: "المطعم الحالي",
+        recentBtn: "المطاعم الأخيرة",
+        recentTitle: "المطاعم التي بحثت عنها مؤخراً",
+        recentHint: "اختر مطعماً لإعادة فتح قائمته فوراً.",
+        recentActive: "الحالي",
+        filters: { all: "الكل", candidate: "خيارات محتملة", checked: "تم التأكيد" },
+        status: { red: "تجنّبه", yellow: "تأكد", green: "مناسب لك" },
+        back: "القائمة",
+        safeAlts: "بدائل أنسب في المطعم نفسه",
+        noAlts: "لا توجد بدائل أخرى مسجّلة هنا، جرّب مطعماً بحرياً.",
+        askTitle: "اسأل عن المكوّن المشبوه",
+        askPlaceholder: "اكتب سؤالك هنا...",
+        askSend: "ترجم",
+        merchantTitle: "بطاقة لصاحب المطعم",
+        toneToStd: "كوري فصيح",
+        toneToJeju: "لهجة جيجو",
+        speak: "اقرأ صوتياً",
+        expand: "اعرضها بخط كبير (٣ ثوانٍ)",
+        touchTitle: "ردّ المطبخ السريع",
+        touchNo: "لا، غير موجود",
+        touchYes: "نعم، موجود",
+        touchOpt: "يمكن إزالته عند الطلب",
+        jejuPlaceholder: "مثال: 멸치만 놩 끓여신디 돗 육수 안 들엄수다",
+        decodeBtn: "ترجم",
+        decodedLabel: "الترجمة الكورية",
+        emptyFilter: "لا توجد أطباق ضمن هذا المرشح.",
+        scanTitle: "مسح قائمة الطعام",
+        scanHint: "اختر صورة القائمة أو عدّل أسماء الأطباق أدناه.",
+        fileLabel: "التقاط صورة أو اختيار صورة القائمة",
+        photoHint: "تم إرفاق الصورة محلياً (تجريبي مجاني)",
+        applyScan: "تطبيق المسح",
+        cancel: "إلغاء",
+        voiceUnsupported: "الإدخال الصوتي غير مدعوم هنا، استخدم الأزرار أو الكتابة.",
+      },
+      ar_gulf: {
+        brand: "رفيق",
+        close: "إغلاق",
+        surfaces: { night: "داكن", white: "أبيض" },
+        engineLabel: "محرك اللهجة",
+        engineFallback: "قواعد سريعة",
+        engineOnDeviceBtn: "تشغيل Qwen3-0.6B محلياً",
+        engineReady: "Qwen3-0.6B محلي نشط",
+        modes: { eat: "الأكل", quick: "بطاقة ٣ث", explore: "الاستكشاف" },
         busyBtn: "البائع مشغول؟ شوف خيارات ثانية بالمطعم",
         trustLine: "نعرض الحقائق المؤكدة فقط والقرار لك، والمعايير الدينية اختيارية بالكامل.",
-        shopTitle: "التسوق وشهادة جيجو JCC",
-        shopIntro: "شهادة JCC تعني أصل جيجو فقط وليست شهادة دينية. افتح البطاقة للموظف.",
-        exploreTitle: "قصص جيجو في دقيقة",
-        exploreIntro: "نربط معالم جيجو بقصص قريبة من ثقافتنا خلال دقيقة واحدة.",
-        exploreGoMarket: "افتح قائمة سوق دونغمون الآن",
+        exploreTitle: "ثقافة جيجو وترشيحات المطاعم",
+        exploreIntro: "اكتشف قصص جيجو وافتح أكشاك السوق والمطاعم القريبة لفحص المكونات فوراً.",
+        exploreVendorsHeading: "مطاعم وأكشاك مقترحة من القصة",
+        exploreInspectCta: "افحص مكونات القائمة",
         quickTitle: "اسأل البائع في ٣ ثواني",
         quickIntro: "اضغط أي سؤال لعرضه فوراً بخط كبير لصاحب الكشك أو المطعم.",
         quickCustomLabel: "أو اكتب سؤالك بلهجتك لتحويله لبطاقة جيجو",
         dialectToggle: "هل ردّ البائع بلهجة جيجو؟ (ترجمة فورية / نموذج محلي)",
-        showStaffBig: "اعرض للموظف بخط كبير",
         dir: "rtl",
         langAttr: "ar-SA",
         scanBtn: "مسح",
         heroTitle: "قائمة جيجو في ٣ ثواني",
         heroSub: "اختر الطبق أو صوّر القائمة للسؤال فوراً.",
+        currentShopLabel: "المطعم الحالي",
+        recentBtn: "المطاعم الأخيرة",
+        recentTitle: "المطاعم التي بحثت عنها مؤخراً",
+        recentHint: "اختر مطعم لإعادة فتح قائمته فوراً.",
+        recentActive: "الحالي",
         filters: { all: "الكل", candidate: "خيارات محتملة", checked: "تم التأكيد" },
         status: { red: "تجنّبه", yellow: "تأكد", green: "مناسب لك" },
         back: "القائمة",
@@ -1607,29 +1851,32 @@
       ar_egypt: {
         brand: "رفيق",
         close: "قفل",
-        surfaces: { stone: "حجر", night: "ليلي", white: "أبيض" },
+        surfaces: { night: "داكن", white: "أبيض" },
         engineLabel: "محرك اللهجة",
         engineFallback: "قواعد سريعة",
         engineOnDeviceBtn: "شغّل Qwen3-0.6B محلياً",
         engineReady: "Qwen3-0.6B شغال محلياً",
-        modes: { eat: "الأكل", quick: "كارت ٣ث", shop: "التسوق", explore: "الاستكشاف" },
+        modes: { eat: "الأكل", quick: "كارت ٣ث", explore: "الاستكشاف" },
         busyBtn: "البائع مشغول؟ شوف اختيارات تانية هنا",
         trustLine: "بنعرضلك الحقيقة المؤكدة بس والقرار قرارك، والمعايير الدينية اختيارية.",
-        shopTitle: "التسوق وعلامة جيجو JCC",
-        shopIntro: "علامة JCC معناها أصل جيجو بس ومش شهادة دينية. ورّي الكارت للموظف.",
-        exploreTitle: "حكايات جيجو في دقيقة",
-        exploreIntro: "بنربطلك معالم جيجو بقصص قريبة من ثقافتنا في دقيقة واحدة.",
-        exploreGoMarket: "افتح منيو سوق دونجمون دلوقتي",
+        exploreTitle: "حكايات جيجو وترشيحات الأكل",
+        exploreIntro: "اقرأ حكاية المكان وادخل على طول تفحص مكونات محلات السوق والمطاعم القريبة.",
+        exploreVendorsHeading: "محلات وأكشاك مقترحة جنب المكان",
+        exploreInspectCta: "افحص مكونات المنيو",
         quickTitle: "اسأل البائع في ٣ ثواني",
         quickIntro: "دوس على أي سؤال عشان يظهر بخط كبير لصاحب المحل على طول.",
         quickCustomLabel: "أو اكتب سؤالك براحتك نحوله لكارت بلهجة جيجو",
         dialectToggle: "البائع ردّ بلهجة جيجو؟ (ترجمة فورية / نموذج محلي)",
-        showStaffBig: "ورّيه للموظف بخط كبير",
         dir: "rtl",
         langAttr: "ar-EG",
         scanBtn: "صوّر",
         heroTitle: "منيو جيجو في ٣ ثواني",
         heroSub: "اختار الأكلة أو صوّر المنيو واسأل المطبخ.",
+        currentShopLabel: "المطعم الحالي",
+        recentBtn: "مطاعم بحثت عنها",
+        recentTitle: "المطاعم اللي بحثت عنها مؤخراً",
+        recentHint: "اختار مطعم عشان تفتح المنيو بتاعه على طول.",
+        recentActive: "الحالي",
         filters: { all: "الكل", candidate: "اختيارات ممكنة", checked: "اتأكدنا منها" },
         status: { red: "بلاش منه", yellow: "اسأل", green: "مناسب ليك" },
         back: "المنيو",
@@ -1662,29 +1909,32 @@
       ar_levant: {
         brand: "رفيق",
         close: "إغلاق",
-        surfaces: { stone: "حجر", night: "ليلي", white: "أبيض" },
+        surfaces: { night: "داكن", white: "أبيض" },
         engineLabel: "محرك اللهجة",
         engineFallback: "قواعد سريعة",
         engineOnDeviceBtn: "تشغيل Qwen3-0.6B محلياً",
         engineReady: "Qwen3-0.6B محلي نشط",
-        modes: { eat: "الأكل", quick: "بطاقة ٣ث", shop: "التسوق", explore: "الاستكشاف" },
+        modes: { eat: "الأكل", quick: "بطاقة ٣ث", explore: "الاستكشاف" },
         busyBtn: "البائع مشغول؟ شوف خيارات تانية بالمطعم",
         trustLine: "منعرض الحقائق المؤكدة فقط والقرار إلك، والمعايير الدينية اختيارية.",
-        shopTitle: "التسوق وشهادة جيجو JCC",
-        shopIntro: "شهادة JCC بتأكد أصل جيجو فقط ومو شهادة دينية. فرجي البطاقة للموظف.",
-        exploreTitle: "قصص جيجو بدقيقة",
-        exploreIntro: "منربط معالم جيجو بقصص قريبة من ثقافتنا خلال دقيقة.",
-        exploreGoMarket: "افتح منيو سوق دونغمون هلق",
+        exploreTitle: "قصص جيجو وترشيحات المطاعم",
+        exploreIntro: "تعرّف على ثقافة جيجو وانتقل فوراً لفحص مكونات أكشاك السوق والمطاعم القريبة.",
+        exploreVendorsHeading: "مطاعم وأكشاك مقترحة مرتبطة بالقصة",
+        exploreInspectCta: "افحص مكونات القائمة",
         quickTitle: "اسأل البائع بـ ٣ ثواني",
         quickIntro: "اكبس على أي سؤال لينعرض بخط كبير فوراً لصاحب الكشك.",
         quickCustomLabel: "أو اكتب سؤالك بلهجتك لبطاقة جيجو",
         dialectToggle: "ردّ البائع بلهجة جيجو؟ (ترجمة / نموذج محلي)",
-        showStaffBig: "فرجيها للموظف بخط كبير",
         dir: "rtl",
         langAttr: "ar-JO",
         scanBtn: "مسح",
         heroTitle: "منيو جيجو بـ ٣ ثواني",
         heroSub: "اكبس عالطبق أو صوّر المنيو واسأل فوراً.",
+        currentShopLabel: "المطعم الحالي",
+        recentBtn: "المطاعم الأخيرة",
+        recentTitle: "المطاعم اللي بحثت عنها مؤخراً",
+        recentHint: "اكبس على أي مطعم لتفتح قائمته فوراً.",
+        recentActive: "الحالي",
         filters: { all: "الكل", candidate: "خيارات محتملة", checked: "تأكدنا منها" },
         status: { red: "تجنّبه", yellow: "تأكد", green: "مناسب إلك" },
         back: "المنيو",
@@ -1717,29 +1967,32 @@
       id: {
         brand: "Rafiq",
         close: "Tutup",
-        surfaces: { stone: "Batu", night: "Malam", white: "Putih" },
+        surfaces: { night: "Gelap", white: "Putih" },
         engineLabel: "Mesin dialek",
         engineFallback: "Aturan cepat",
         engineOnDeviceBtn: "Aktifkan Qwen3-0.6B lokal",
         engineReady: "Qwen3-0.6B lokal aktif",
-        modes: { eat: "Makan", quick: "Kartu 3d", shop: "JCC", explore: "Jelajah" },
+        modes: { eat: "Makan", quick: "Kartu 3d", explore: "Jelajah" },
         busyBtn: "Penjual sibuk? Lihat pilihan lain",
         trustLine: "Kami hanya menampilkan fakta terkonfirmasi; keputusan di tangan Anda.",
-        shopTitle: "Belanja & Label JCC Jeju",
-        shopIntro: "JCC hanya menandakan bahan asli Jeju, bukan sertifikat keagamaan.",
-        exploreTitle: "Kisah 1 Menit Jeju",
-        exploreIntro: "Menghubungkan warisan Jeju dengan budaya yang akrab.",
-        exploreGoMarket: "Buka menu Pasar Dongmun",
+        exploreTitle: "Kisah Jeju & Rekomendasi",
+        exploreIntro: "Baca kisah budaya lalu langsung periksa bahan menu vendor pasar & restoran terdekat.",
+        exploreVendorsHeading: "Rekomendasi vendor & restoran terkait",
+        exploreInspectCta: "Periksa bahan menu",
         quickTitle: "Tanya Kios dalam 3 Detik",
         quickIntro: "Ketuk pertanyaan untuk langsung menampilkan kartu besar ke penjual.",
         quickCustomLabel: "Atau tulis pertanyaan sendiri ke dialek Jeju",
         dialectToggle: "Penjual menjawab dialek Jeju? (Penerjemah & SLM)",
-        showStaffBig: "Tampilkan kartu besar ke staf",
         dir: "ltr",
         langAttr: "id",
         scanBtn: "Pindai",
         heroTitle: "Menu Jeju, cek 3 detik",
         heroSub: "Ketuk hidangan atau foto papan menu.",
+        currentShopLabel: "Restoran saat ini",
+        recentBtn: "Riwayat restoran",
+        recentTitle: "Restoran yang baru dicari",
+        recentHint: "Pilih restoran untuk membuka kembali daftar menunya.",
+        recentActive: "Aktif",
         filters: { all: "Semua", candidate: "Kandidat aman", checked: "Sudah dicek" },
         status: { red: "Hindari", yellow: "Tanya", green: "Sesuai" },
         back: "Menu",
@@ -1772,29 +2025,32 @@
       ms: {
         brand: "Rafiq",
         close: "Tutup",
-        surfaces: { stone: "Batu", night: "Malam", white: "Putih" },
+        surfaces: { night: "Gelap", white: "Putih" },
         engineLabel: "Enjin dialek",
         engineFallback: "Peraturan pantas",
         engineOnDeviceBtn: "Aktifkan Qwen3-0.6B lokal",
         engineReady: "Qwen3-0.6B lokal aktif",
-        modes: { eat: "Makan", quick: "Kad 3s", shop: "JCC", explore: "Teroka" },
+        modes: { eat: "Makan", quick: "Kad 3s", explore: "Teroka" },
         busyBtn: "Peniaga sibuk? Lihat pilihan lain",
         trustLine: "Kami memaparkan fakta yang disahkan sahaja; keputusan di tangan anda.",
-        shopTitle: "Beli-Belah & Sijil JCC",
-        shopIntro: "JCC mengesahkan asal Jeju sahaja, bukan pensijilan agama.",
-        exploreTitle: "Kisah 1 Minit Jeju",
-        exploreIntro: "Menghubungkan warisan Jeju dengan budaya yang dekat.",
-        exploreGoMarket: "Buka menu Pasar Dongmun",
+        exploreTitle: "Kisah Jeju & Cadangan",
+        exploreIntro: "Kenali budaya Jeju dan terus semak ramuan gerai pasar serta restoran berdekatan.",
+        exploreVendorsHeading: "Cadangan gerai & restoran berkaitan",
+        exploreInspectCta: "Semak ramuan menu",
         quickTitle: "Tanya Gerai dalam 3 Saat",
         quickIntro: "Ketik soalan untuk papar kad besar kepada peniaga serta-merta.",
         quickCustomLabel: "Atau tulis soalan sendiri ke dialek Jeju",
         dialectToggle: "Peniaga balas dialek Jeju? (Penterjemah & SLM)",
-        showStaffBig: "Papar kad besar kepada staf",
         dir: "ltr",
         langAttr: "ms",
         scanBtn: "Imbas",
         heroTitle: "Menu Jeju, semak 3 saat",
         heroSub: "Ketik hidangan atau gambar menu.",
+        currentShopLabel: "Restoran semasa",
+        recentBtn: "Restoran terkini",
+        recentTitle: "Restoran baru dicari",
+        recentHint: "Pilih restoran untuk membuka semula papan menunya.",
+        recentActive: "Semasa",
         filters: { all: "Semua", candidate: "Pilihan selamat", checked: "Disahkan" },
         status: { red: "Elakkan", yellow: "Sahkan", green: "Sesuai" },
         back: "Menu",
@@ -1827,29 +2083,32 @@
       en: {
         brand: "Rafiq",
         close: "Close",
-        surfaces: { stone: "Stone", night: "Night", white: "White" },
+        surfaces: { night: "Dark", white: "White" },
         engineLabel: "Dialect engine",
         engineFallback: "Fast rules",
         engineOnDeviceBtn: "Enable local Qwen3-0.6B",
         engineReady: "Qwen3-0.6B on-device active",
-        modes: { eat: "Eat", quick: "3s Card", shop: "Shop JCC", explore: "Explore" },
+        modes: { eat: "Eat", quick: "3s Card", explore: "Explore" },
         busyBtn: "Merchant busy? View safer menu options",
         trustLine: "Verified facts only; final choice is always yours.",
-        shopTitle: "Jeju Shopping & JCC",
-        shopIntro: "JCC verifies Jeju origin only, not religious certification. Tap to ask staff.",
-        exploreTitle: "1-Minute Jeju Stories",
-        exploreIntro: "Connecting Jeju landmarks with familiar Gulf culture.",
-        exploreGoMarket: "Open Dongmun Market menu",
+        exploreTitle: "Jeju Stories & Local Picks",
+        exploreIntro: "Read cultural stories, then jump straight into menu ingredient checks for nearby stalls & restaurants.",
+        exploreVendorsHeading: "Recommended stalls & restaurants nearby",
+        exploreInspectCta: "Check menu ingredients",
         quickTitle: "3-Second Stall Cards",
         quickIntro: "Tap any question to show a large high-contrast Korean card immediately.",
         quickCustomLabel: "Or ask your own question in Jeju dialect",
         dialectToggle: "Did the merchant reply in Jeju dialect? (SLM decoder)",
-        showStaffBig: "Show large card to staff",
         dir: "ltr",
         langAttr: "en",
         scanBtn: "Scan",
         heroTitle: "Jeju menu, 3-second check",
         heroSub: "Tap a dish or snap the board to ask the kitchen.",
+        currentShopLabel: "Current restaurant",
+        recentBtn: "Recent restaurants",
+        recentTitle: "Recently searched restaurants",
+        recentHint: "Tap a restaurant to reopen its menu board.",
+        recentActive: "Active",
         filters: { all: "All", candidate: "Safe candidates", checked: "Checked" },
         status: { red: "Avoid", yellow: "Ask", green: "Safe" },
         back: "Menu",
@@ -1882,29 +2141,32 @@
       ko: {
         brand: "라피끄",
         close: "닫기",
-        surfaces: { stone: "제주석", night: "야시장", white: "화이트" },
+        surfaces: { night: "다크", white: "화이트" },
         engineLabel: "엔진",
         engineFallback: "규칙 폴백",
         engineOnDeviceBtn: "Qwen3-0.6B 온디바이스 켜기",
         engineReady: "Qwen3-0.6B 온디바이스 활성",
-        modes: { eat: "먹기", quick: "3초 카드", shop: "사기 JCC", explore: "둘러보기" },
+        modes: { eat: "먹기", quick: "3초 카드", explore: "둘러보기" },
         busyBtn: "상인이 바쁘면 다른 메뉴 후보 보기",
         trustLine: "확인한 사실만 보여드리며 최종 결정은 여행자가 합니다. 종교 기준은 선택 사항입니다.",
-        shopTitle: "사기 (제주화장품인증 JCC)",
-        shopIntro: "JCC는 제주산 원료 인증이며 할랄 인증과 다릅니다. 카드로 직원에게 바로 확인하세요.",
-        exploreTitle: "1분 제주 문화 이야기",
-        exploreIntro: "만장굴, 해녀, 동문시장을 아랍권 친숙한 문화와 이어 풀어드립니다.",
-        exploreGoMarket: "동문시장 메뉴판 바로 확인하기",
+        exploreTitle: "문화 이야기와 추천 식당",
+        exploreIntro: "제주 문화를 이야기로 읽고, 시장 벤더와 주변 식당 메뉴 성분 검사로 바로 이어가세요.",
+        exploreVendorsHeading: "스토리와 이어지는 추천 식당 · 시장 벤더",
+        exploreInspectCta: "이 식당 메뉴 성분 검사",
         quickTitle: "메뉴판 없이 3초 질문",
         quickIntro: "시장 좌판이나 노포에서 질문을 누르면 사장님용 큰 카드가 바로 열립니다.",
         quickCustomLabel: "직접 질문을 입력해 제주어 카드 만들기",
         dialectToggle: "사장님이 제주 사투리로 답하셨나요? (제주어 해독)",
-        showStaffBig: "직원에게 크게 보여주기",
         dir: "ltr",
         langAttr: "ko",
         scanBtn: "스캔",
         heroTitle: "제주 메뉴판, 3초 확인",
         heroSub: "메뉴를 누르거나 찍어서 바로 물어보세요.",
+        currentShopLabel: "현재 보고 있는 식당",
+        recentBtn: "최근 검색한 식당 보기",
+        recentTitle: "최근 검색한 식당",
+        recentHint: "최근 확인한 식당을 누르면 메뉴판을 바로 다시 볼 수 있어요.",
+        recentActive: "현재",
         filters: { all: "전체", candidate: "먹을 후보", checked: "확인 완료" },
         status: { red: "피해야 함", yellow: "확인 필요", green: "안심" },
         back: "메뉴판",
@@ -1953,7 +2215,6 @@
       activeQObj: null,
       merchantResultByIdx: {},
       quickResult: null,
-      shopResult: null,
       modalContext: "dish",
       dialectOpen: false,
       photoUrl: null,
@@ -2214,11 +2475,15 @@
       renderLangOptions();
       $("modeEatLabel").textContent = c.modes.eat;
       $("modeQuickLabel").textContent = c.modes.quick;
-      $("modeShopLabel").textContent = c.modes.shop;
       $("modeExploreLabel").textContent = c.modes.explore;
       $("scanBtnLabel").textContent = c.scanBtn;
       $("heroTitle").textContent = c.heroTitle;
       $("heroSub").textContent = c.heroSub;
+      $("currentShopLabel").textContent = c.currentShopLabel;
+      $("recentBtnLabel").textContent = c.recentBtn;
+      $("recentModalTitle").textContent = c.recentTitle;
+      $("recentModalHint").textContent = c.recentHint;
+      $("closeRecentModal").textContent = c.close;
       $("scanModalTitle").textContent = c.scanTitle;
       $("scanModalHint").textContent = c.scanHint;
       $("closeScanModal").textContent = c.close;
@@ -2230,6 +2495,7 @@
 
     function speechLangCode() {
       const map = {
+        ar_msa: "ar-SA",
         ar_gulf: "ar-SA",
         ar_egypt: "ar-EG",
         ar_levant: "ar-JO",
@@ -2367,38 +2633,64 @@
       $("boardView").hidden = !(state.mode === "eat" && state.view === "board");
       $("detailView").hidden = !(state.mode === "eat" && state.view === "detail");
       $("quickView").hidden = state.mode !== "quick";
-      $("shopView").hidden = state.mode !== "shop";
       $("exploreView").hidden = state.mode !== "explore";
       renderBoardView();
       if (state.mode === "eat" && state.view === "detail") renderDetail();
       if (state.mode === "quick") renderQuickView();
-      if (state.mode === "shop") renderShopView();
       if (state.mode === "explore") renderExploreView();
     }
 
-    function renderBoardView() {
+    function renderRecentList() {
       const c = ui();
-      const bStrip = $("boardStrip");
-      bStrip.dir = "ltr";
-      bStrip.innerHTML = "";
+      const list = $("recentList");
+      list.innerHTML = "";
       state.boards.forEach((b, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "board-pill";
+        btn.className = "recent-item-btn";
+        btn.setAttribute("role", "listitem");
         btn.setAttribute("aria-pressed", String(idx === state.activeBoardIdx));
-        btn.textContent = b.shop_name;
+        const dishCount = b.raw_menu ? b.raw_menu.split("\n").filter((l) => l.trim()).length : 0;
+        const info = document.createElement("span");
+        info.className = "recent-item-info";
+        const nameEl = document.createElement("span");
+        nameEl.className = "recent-item-name";
+        nameEl.dir = "ltr";
+        nameEl.lang = "ko";
+        nameEl.textContent = b.shop_name;
+        const subEl = document.createElement("span");
+        subEl.className = "recent-item-sub";
+        subEl.dir = "ltr";
+        subEl.lang = "ko";
+        subEl.textContent = b.area ? `${b.area} (${dishCount})` : `${dishCount}`;
+        info.appendChild(nameEl);
+        info.appendChild(subEl);
+        btn.appendChild(info);
+        if (idx === state.activeBoardIdx) {
+          const badge = document.createElement("span");
+          badge.className = "recent-item-badge";
+          badge.textContent = c.recentActive;
+          btn.appendChild(badge);
+        }
         btn.addEventListener("click", () => {
           state.activeBoardIdx = idx;
           state.rawMenu = b.raw_menu;
           state.filter = "all";
           state.photoUrl = null;
           state.view = "board";
+          $("recentModal").close();
           renderBoardView();
-          btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
           runScan();
         });
-        bStrip.appendChild(btn);
+        list.appendChild(btn);
       });
+    }
+
+    function renderBoardView() {
+      const c = ui();
+      const activeBoard = state.boards[state.activeBoardIdx];
+      $("currentShopName").textContent = activeBoard ? activeBoard.shop_name : "";
+      renderRecentList();
 
       const pWrap = $("photoPreview");
       const thumbSlot = $("photoThumbSlot");
@@ -2571,62 +2863,6 @@
       }
     }
 
-    function renderShopView() {
-      const view = $("shopView");
-      const c = ui();
-      const isAr = state.targetLang.startsWith("ar_");
-      const items = state.extResult ? state.extResult.shopping : [];
-      view.innerHTML = `
-        <section class="section-head">
-          <h1 class="${isAr ? "ar" : ""}">${c.shopTitle}</h1>
-          <p class="${isAr ? "ar" : ""}">${c.shopIntro}</p>
-          <div id="shopResultSlot"></div>
-        </section>
-        <div class="ext-stack" id="shopStack"></div>
-      `;
-      if (state.shopResult) {
-        const res = state.shopResult;
-        view.querySelector("#shopResultSlot").innerHTML = `
-          <div class="result-banner ${res.updated_traffic_light}">
-            <p class="result-banner-main ${isAr ? "ar" : ""}" dir="${c.dir}" lang="${c.langAttr}">${res.tourist_reply}</p>
-            <p class="result-banner-sub"><bdi dir="${c.dir}">${c.decodedLabel}</bdi>: <bdi dir="ltr" lang="ko">${res.decoded_korean}</bdi></p>
-          </div>
-        `;
-      }
-      const stack = view.querySelector("#shopStack");
-      items.forEach((it) => {
-        const card = document.createElement("article");
-        card.className = "ext-sheet";
-        const jccCls = it.jcc_verified ? "green" : "yellow";
-        const certCls = it.halal_cert_status === "caution" ? "red" : "yellow";
-        card.innerHTML = `
-          <h2 class="${isAr ? "ar" : ""}">${it.title}</h2>
-          <div class="ext-badges">
-            <span class="badge ${jccCls}">${it.jcc_badge}</span>
-            <span class="badge ${certCls}">${it.cert_badge}</span>
-          </div>
-          <p class="ext-summary ${isAr ? "ar" : ""}">${it.summary}</p>
-          <p class="ext-meta ${isAr ? "ar" : ""}">${it.check_items}</p>
-          <div class="staff-strip" dir="ltr" lang="ko">
-            <p>${it.staff_card_ko}</p>
-            <div class="staff-actions">
-              <button type="button" class="staff-show-btn" data-show-staff="1">${c.showStaffBig}</button>
-              <button type="button" class="surface-outline-btn" data-speak="1">${c.speak}</button>
-            </div>
-          </div>
-        `;
-        card.querySelector("[data-show-staff]").addEventListener("click", () => {
-          openMerchantModal(
-            { merchant_jeju: it.staff_card_ko, merchant_korean: it.name_ko },
-            `${it.name_ko} 확인`,
-            "shop"
-          );
-        });
-        card.querySelector("[data-speak]").addEventListener("click", () => speakKorean(it.staff_card_ko));
-        stack.appendChild(card);
-      });
-    }
-
     function renderExploreView() {
       const view = $("exploreView");
       const c = ui();
@@ -2643,28 +2879,91 @@
       spots.forEach((sp) => {
         const card = document.createElement("article");
         card.className = "ext-sheet";
-        const isDongmun = sp.id === "dongmun_market";
-        card.innerHTML = `
-          <h2 class="${isAr ? "ar" : ""}">${sp.title}</h2>
-          <p class="ext-summary ${isAr ? "ar" : ""}">${sp.story}</p>
-          <p class="ext-meta ${isAr ? "ar" : ""}">${sp.tip}</p>
-          ${isDongmun ? `<button type="button" class="bridge-cta" id="goDongmunBtn">${c.exploreGoMarket}</button>` : ""}
-        `;
-        if (isDongmun) {
-          card.querySelector("#goDongmunBtn").addEventListener("click", () => {
-            let dmIdx = state.boards.findIndex((b) => b.shop_name.includes("동문시장"));
-            if (dmIdx < 0) dmIdx = state.boards.findIndex((b) => b.shop_name.includes("동문"));
-            if (dmIdx >= 0) {
-              state.activeBoardIdx = dmIdx;
-              state.rawMenu = state.boards[dmIdx].raw_menu;
-              runScan();
+
+        const titleEl = document.createElement("h2");
+        if (isAr) titleEl.className = "ar";
+        titleEl.textContent = sp.title;
+        card.appendChild(titleEl);
+
+        const storyEl = document.createElement("p");
+        storyEl.className = isAr ? "ext-summary ar" : "ext-summary";
+        storyEl.textContent = sp.story;
+        card.appendChild(storyEl);
+
+        const tipEl = document.createElement("p");
+        tipEl.className = isAr ? "ext-meta ar" : "ext-meta";
+        tipEl.textContent = sp.tip;
+        card.appendChild(tipEl);
+
+        const vendors = Array.isArray(sp.recommended_vendors) ? sp.recommended_vendors : [];
+        if (vendors.length) {
+          const group = document.createElement("div");
+          group.className = "vendor-group";
+
+          const heading = document.createElement("p");
+          heading.className = isAr ? "vendor-heading ar" : "vendor-heading";
+          heading.textContent = c.exploreVendorsHeading;
+          group.appendChild(heading);
+
+          vendors.forEach((v) => {
+            const vCard = document.createElement("div");
+            vCard.className = "vendor-card";
+
+            const head = document.createElement("div");
+            head.className = "vendor-head";
+            const nameEl = document.createElement("strong");
+            nameEl.className = "vendor-title";
+            nameEl.dir = "ltr";
+            nameEl.lang = "ko";
+            nameEl.textContent = v.shop_name;
+            const tagEl = document.createElement("span");
+            tagEl.className = isAr ? "vendor-tag ar" : "vendor-tag";
+            tagEl.textContent = v.tag;
+            head.appendChild(nameEl);
+            head.appendChild(tagEl);
+            vCard.appendChild(head);
+
+            if (v.area) {
+              const areaEl = document.createElement("p");
+              areaEl.className = "vendor-area";
+              areaEl.dir = "ltr";
+              areaEl.lang = "ko";
+              areaEl.textContent = v.area;
+              vCard.appendChild(areaEl);
             }
-            state.mode = "eat";
-            state.view = "board";
-            render();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+
+            const pitchEl = document.createElement("p");
+            pitchEl.className = isAr ? "vendor-pitch ar" : "vendor-pitch";
+            pitchEl.textContent = v.pitch;
+            vCard.appendChild(pitchEl);
+
+            const inspectBtn = document.createElement("button");
+            inspectBtn.type = "button";
+            inspectBtn.className = isAr ? "vendor-inspect-btn ar" : "vendor-inspect-btn";
+            inspectBtn.dataset.boardId = v.board_id;
+            inspectBtn.textContent = c.exploreInspectCta;
+            inspectBtn.addEventListener("click", () => {
+              let idx = state.boards.findIndex((b) => b.id === v.board_id);
+              if (idx < 0) idx = state.boards.findIndex((b) => b.shop_name === v.shop_name);
+              if (idx >= 0) {
+                state.activeBoardIdx = idx;
+                state.rawMenu = state.boards[idx].raw_menu;
+                state.filter = "all";
+                state.photoUrl = null;
+                runScan();
+              }
+              state.mode = "eat";
+              state.view = "board";
+              render();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+            vCard.appendChild(inspectBtn);
+            group.appendChild(vCard);
           });
+
+          card.appendChild(group);
         }
+
         stack.appendChild(card);
       });
     }
@@ -2722,9 +3021,7 @@
         }),
       });
       const data = await res.json();
-      if (state.modalContext === "shop" && state.mode === "shop") {
-        state.shopResult = data;
-      } else if (state.modalContext === "quick" && state.mode !== "eat") {
+      if (state.modalContext === "quick" && state.mode !== "eat") {
         state.quickResult = data;
       } else if (state.scanResult && state.scanResult.items[state.selectedIndex]) {
         state.merchantResultByIdx[state.selectedIndex] = data;
@@ -2734,7 +3031,6 @@
       render();
       const scrollTarget =
         (state.mode === "quick" && $("quickResultSlot")) ||
-        (state.mode === "shop" && $("shopResultSlot")) ||
         $("resultBannerSlot");
       if (scrollTarget && scrollTarget.firstElementChild) {
         scrollTarget.firstElementChild.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -2753,71 +3049,18 @@
       const stack = $("modalTouchStack");
       stack.innerHTML = "";
       const riskText = qNow.riskReply || "네, 들어가요";
-      const SHOP_REPLY_COPY = {
-        safe: {
-          ar_gulf: "الموظف أكد: المنتج بدون مكونات حيوانية أو إيثانول — تقدر تشتريه وأنت مرتاح.",
-          ar_egypt: "الموظف أكد إنه من غير مكونات حيوانية أو كحول — تقدر تشتريه وأنت مطمّن.",
-          ar_levant: "الموظف أكد: المنتج بدون مكونات حيوانية أو كحول — فيك تشتريه وأنت مرتاح.",
-          id: "Staf mengonfirmasi: produk bebas bahan hewani dan etanol.",
-          ms: "Staf mengesahkan: produk bebas ramuan haiwan dan etanol.",
-          en: "Staff confirmed: no animal-derived ingredients or ethanol in this item.",
-          ko: "직원 확인 완료: 동물성 원료와 에탄올이 포함되지 않은 제품입니다.",
-        },
-        risk: {
-          ar_gulf: "تنبيه: الموظف أكد إن المنتج فيه مكون حيواني أو إيثانول — راجع معيارك قبل الشراء.",
-          ar_egypt: "خد بالك: الموظف أكد إن المنتج فيه مكون حيواني أو كحول — راجع اختيارك قبل ما تشتريه.",
-          ar_levant: "انتبه: الموظف أكد إن المنتج فيه مكون حيواني أو إيثانول — راجع معيارك قبل الشراء.",
-          id: "Perhatian: staf mengonfirmasi produk mengandung bahan hewani atau etanol.",
-          ms: "Perhatian: staf mengesahkan produk mengandungi ramuan haiwan atau etanol.",
-          en: "Caution: staff confirmed this product contains animal-derived ingredients or ethanol.",
-          ko: "주의: 동물성 원료 또는 에탄올(알코올)이 포함된 제품으로 확인되었습니다.",
-        },
-        opt: {
-          ar_gulf: "الموظف يحتاج يراجع قائمة المكونات — تأكد من ملصق العلبة قبل الشراء.",
-          ar_egypt: "الموظف محتاج يراجع جدول المكونات على العلبة — اتأكد منه قبل ما تشتري.",
-          ar_levant: "الموظف بدّه يراجع قائمة المكونات عالعلبة — تأكد قبل الشراء.",
-          id: "Staf perlu mengecek daftar bahan pada kemasan terlebih dahulu.",
-          ms: "Staf perlu menyemak senarai ramuan pada pembungkusan dahulu.",
-          en: "Staff needs to check the full ingredient label on the box before confirming.",
-          ko: "성분표 확인이 필요합니다. 포장 뒷면의 전성분을 함께 확인해 주세요.",
-        },
-      };
-
-      const options =
-        context === "shop"
-          ? [
-              ["safe", "아니요, 동물성·알코올 없어요", "shop_safe"],
-              ["risk", "네, 포함돼 있어요", "shop_risk"],
-              ["opt", "성분표 확인이 필요해요", "shop_opt"],
-            ]
-          : [
-              ["safe", "아니요, 안 들어가요", "아니요, 안 들어가요"],
-              ["risk", "네, 들어가요", riskText],
-              ["opt", "빼고 해줄 수 있어요", "빼고 해줄 수 있어요"],
-            ];
+      const options = [
+        ["safe", "아니요, 안 들어가요", "아니요, 안 들어가요"],
+        ["risk", "네, 들어가요", riskText],
+        ["opt", "빼고 해줄 수 있어요", "빼고 해줄 수 있어요"],
+      ];
       options.forEach(([cls, label, replyPayload]) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = `modal-touch-btn ${cls}`;
         b.innerHTML = `<span>${label}</span>`;
         b.addEventListener("click", () => {
-          if (context === "shop") {
-            const lightMap = { safe: "green", risk: "red", opt: "yellow" };
-            const copyBucket = SHOP_REPLY_COPY[cls] || SHOP_REPLY_COPY.opt;
-            state.shopResult = {
-              updated_traffic_light: lightMap[cls],
-              tourist_reply: copyBucket[state.targetLang] || copyBucket.en,
-              decoded_korean: label,
-            };
-            $("merchantModal").close();
-            render();
-            const slot = $("shopResultSlot");
-            if (slot && slot.firstElementChild) {
-              slot.firstElementChild.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            }
-          } else {
-            sendMerchantReply(replyPayload, true);
-          }
+          sendMerchantReply(replyPayload, true);
         });
         stack.appendChild(b);
       });
@@ -3129,14 +3372,17 @@
     }
 
     // Global Event Bindings
-    $("boardStrip").addEventListener("wheel", (e) => {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        $("boardStrip").scrollLeft += e.deltaY;
-        e.preventDefault();
-      }
-    }, { passive: false });
-
     $("surfaceCycleBtn").addEventListener("click", () => applySurface(state.surfaceIdx + 1));
+
+    const recentModal = $("recentModal");
+    $("openRecentBtn").addEventListener("click", () => {
+      renderRecentList();
+      recentModal.showModal();
+    });
+    $("closeRecentModal").addEventListener("click", () => recentModal.close());
+    recentModal.addEventListener("click", (e) => {
+      if (e.target === recentModal) recentModal.close();
+    });
 
     document.querySelectorAll("[data-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -3155,7 +3401,23 @@
     $("closeScanModal").addEventListener("click", () => scanModal.close());
     $("cancelScanBtn").addEventListener("click", () => scanModal.close());
     $("applyScanBtn").addEventListener("click", () => {
-      state.rawMenu = $("rawMenuInput").value.trim() || state.rawMenu;
+      const scanned = $("rawMenuInput").value.trim() || state.rawMenu;
+      state.rawMenu = scanned;
+      const existingIdx = state.boards.findIndex((b) => b.raw_menu.trim() === scanned);
+      if (existingIdx >= 0) {
+        state.activeBoardIdx = existingIdx;
+      } else {
+        const firstLine = (scanned.split("\n").find((l) => l.trim()) || "직접 스캔한 식당").replace(/\s*\d[\d,]*\s*원?$/, "").trim();
+        const label = state.photoName ? state.photoName.replace(/\.[^.]+$/, "") : firstLine;
+        state.boards.unshift({
+          id: `recent_${Date.now()}`,
+          shop_name: label,
+          area: "최근 스캔",
+          raw_menu: scanned,
+        });
+        state.activeBoardIdx = 0;
+        renderScanSampleChips();
+      }
       state.filter = "all";
       state.mode = "eat";
       state.view = "board";

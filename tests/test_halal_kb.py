@@ -279,6 +279,50 @@ class TestHalalGuardrail(unittest.TestCase):
         self.assertIn("돼지고기", res["decoded_korean"])
         self.assertNotIn("حلال", res["tourist_reply"])
 
+    def test_ar_msa_fusha_support(self) -> None:
+        from jejuhufs.domain.dialogue_engine import ALL_MENU_ITEMS
+        from jejuhufs.domain.rafiq_guide import get_rafiq_extensions
+
+        raw = "\n".join(f"{item.jeju_term} 10,000" for item in ALL_MENU_ITEMS)
+        scan = scan_menu_board(raw, target_lang="ar_msa")
+        self.assertEqual(scan["target_lang"]["code"], "ar_msa")
+        self.assertEqual(scan["target_lang"]["dir"], "rtl")
+        self.assertEqual(len(scan["items"]), len(ALL_MENU_ITEMS))
+        for it in scan["items"]:
+            self.assertTrue(it["localized_summary"])
+            self.assertNotIn("حلال", it["localized_summary"])
+
+        reply = translate_dialogue_turn("merchant", "아니요, 안 들어가요", target_lang="ar_msa")
+        self.assertEqual(reply["target_lang"]["code"], "ar_msa")
+        self.assertEqual(reply["updated_traffic_light"], "green")
+        self.assertNotIn("حلال", reply["tourist_reply"])
+        self.assertNotIn("حلال", reply["disclaimer"])
+
+        ext = get_rafiq_extensions("ar_msa")
+        self.assertEqual(ext["target_lang"]["code"], "ar_msa")
+        self.assertEqual(len(ext["shopping"]), 4)
+        self.assertEqual(len(ext["explore"]), 3)
+        for s in ext["shopping"]:
+            self.assertNotIn("حلال", s["summary"])
+        for sp in ext["explore"]:
+            self.assertNotIn("حلال", sp["story"])
+
+    def test_explore_recommended_vendors_link_to_boards(self) -> None:
+        from jejuhufs.domain.dialogue_engine import SAMPLE_MENU_BOARDS
+        from jejuhufs.domain.rafiq_guide import get_rafiq_extensions
+
+        valid_board_ids = {b["id"] for b in SAMPLE_MENU_BOARDS}
+        for lang in ("ar_msa", "ar_gulf", "ar_egypt", "ar_levant", "id", "ms", "en", "ko"):
+            explore = get_rafiq_extensions(lang)["explore"]
+            self.assertEqual(explore[0]["id"], "dongmun_market")
+            for sp in explore:
+                vendors = sp.get("recommended_vendors", [])
+                self.assertTrue(vendors, f"Missing recommended_vendors for {sp['id']} ({lang})")
+                for v in vendors:
+                    self.assertIn(v["board_id"], valid_board_ids)
+                    self.assertNotIn("حلال", v["tag"])
+                    self.assertNotIn("حلال", v["pitch"])
+
 
 if __name__ == "__main__":
     unittest.main()

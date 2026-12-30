@@ -24,6 +24,13 @@ SHOPPING_JCC_ITEMS: tuple[dict[str, Any], ...] = (
         "risk_ingredients_ko": "글리세린(동물성/식물성 출처), 에탄올(알코올)",
         "staff_card_ko": "이 제품에 공식 할랄 인증이나 동물성 원료·에탄올(알코올) 포함 정보가 있나요?",
         "localized": {
+            "ar_msa": {
+                "title": "كريم الشاي الأخضر (شهادة جيجو JCC)",
+                "jcc_badge": "أصل جيجو JCC: مؤكّد",
+                "cert_badge": "شهادة دينية رسمية: غير مؤكّدة",
+                "summary": "تشير شهادة JCC إلى أن المكونات من جيجو فقط، وليست شهادة دينية رسمية. استفسر من الموظف عن مصدر الجليسرين والكحول.",
+                "check_items": "المكونات للتحقق: الجليسرين (نباتي/حيواني) والإيثانول",
+            },
             "ar_gulf": {
                 "title": "كريم الشاي الأخضر (شهادة جيجو JCC)",
                 "jcc_badge": "أصل جيجو JCC: مؤكد",
@@ -83,6 +90,13 @@ SHOPPING_JCC_ITEMS: tuple[dict[str, Any], ...] = (
         "risk_ingredients_ko": "식물성 단일 오일 여부, 향료 용매(알코올)",
         "staff_card_ko": "이 동백 오일에 동물성 성분이나 에탄올(알코올)이 들어가나요?",
         "localized": {
+            "ar_msa": {
+                "title": "سيروم زيت الكاميليا (شهادة JCC)",
+                "jcc_badge": "أصل جيجو JCC: مؤكّد",
+                "cert_badge": "شهادة رسمية: غير مؤكّدة",
+                "summary": "زيت الكاميليا نباتي الأصل وخيار ممتاز، لكن تحقّق من الموظف بشأن خلوّ العطر من الكحول أو المكونات الحيوانية.",
+                "check_items": "المكونات للتحقق: زيت نباتي ١٠٠٪ أم يحتوي على كحول عطري",
+            },
             "ar_gulf": {
                 "title": "سيروم زيت الكاميليا (شهادة JCC)",
                 "jcc_badge": "أصل جيجو JCC: مؤكد",
@@ -142,6 +156,13 @@ SHOPPING_JCC_ITEMS: tuple[dict[str, Any], ...] = (
         "risk_ingredients_ko": "콜라겐(돼지/어류 출처), 젤라틴, 주정",
         "staff_card_ko": "이 젤리의 콜라겐·젤라틴이 돼지 유래인가요, 생선(어류) 유래인가요?",
         "localized": {
+            "ar_msa": {
+                "title": "جيلي الكولاجين بيوسفي جيجو",
+                "jcc_badge": "منتج محلي (دون JCC)",
+                "cert_badge": "تنبيه مكونات: تحقّق من مصدر الكولاجين",
+                "summary": "تحتوي كثير من منتجات الجيلي على جيلاتين أو كولاجين مشتق من الخنزير — تأكد من أنه بحري (من السمك) وخالٍ من الكحول.",
+                "check_items": "المكونات للتحقق: مصدر الكولاجين والجيلاتين (خنزير أم سمك)",
+            },
             "ar_gulf": {
                 "title": "جيلي الكولاجين بيوسفي جيجو",
                 "jcc_badge": "منتج محلي (بدون JCC)",
@@ -201,6 +222,13 @@ SHOPPING_JCC_ITEMS: tuple[dict[str, Any], ...] = (
         "risk_ingredients_ko": "가향 녹차의 향료 알코올·혼합 원료 여부",
         "staff_card_ko": "이 녹차는 순수 찻잎 100%인가요, 아니면 가향(향료·알코올)이 들어가나요?",
         "localized": {
+            "ar_msa": {
+                "title": "شاي جيجو الأخضر العضوي (أوراق كاملة)",
+                "jcc_badge": "منتج جيجو طبيعي",
+                "cert_badge": "شهادة رسمية: غير مؤكّدة",
+                "summary": "أوراق الشاي النقية ١٠٠٪ خيار هدية ممتاز — تحقّق فقط من خلوّ الأصناف المنكّهة من مذيبات كحولية.",
+                "check_items": "المكونات للتحقق: أوراق شاي نقية ١٠٠٪ أم منكّهة",
+            },
             "ar_gulf": {
                 "title": "شاي جيجو الأخضر العضوي (أوراق)",
                 "jcc_badge": "منتج جيجو طبيعي",
@@ -257,130 +285,241 @@ SHOPPING_JCC_ITEMS: tuple[dict[str, Any], ...] = (
 
 CULTURE_SPOTS: tuple[dict[str, Any], ...] = (
     {
-        "id": "manjanggul",
-        "name_ko": "만장굴",
-        "bridge_tag": "사우디 움 지르산 용암동굴 연결",
+        "id": "dongmun_market",
+        "name_ko": "동문시장 · 원도심 야시장",
+        "bridge_tag": "중동 전통 수크(سوق) 연결",
         "localized": {
+            "ar_msa": {
+                "title": "سوق دونغمون التقليدي ← أجواء قريبة من الأسواق الشعبية التراثية",
+                "story": "على غرار الأسواق الشعبية النابضة بالحياة، يجمع سوق دونغمون بين الفواكه الطازجة والمأكولات البحرية وأكشاك المساء. ابدأ بأكشاك الحلويات التقليدية ومحلات النودلز القريبة ثم افحص مكوناتها خلال ٣ ثوانٍ.",
+                "tip": "يزدحم السوق مساءً · إن كان البائع مشغولاً، انتقل بهدوء إلى الكشك المجاور أو افحص القائمة مسبقاً.",
+            },
             "ar_gulf": {
-                "title": "كهف مانجانغ-غول ← يشبه كهف أم جرسان في السعودية",
-                "story": "مثل كهف أم جرسان البركاني في حرة خيبر بالسعودية، تشكّل هذا النفق عندما برد سطح الحمم وبقي الداخل يتدفق. تمشي هنا داخل ممر بركاني حقيقي من آلاف السنين.",
-                "tip": "مدة الزيارة ~٥٠ دقيقة · الحرارة داخل الكهف ١١ إلى ٢١ درجة، خذ معك جاكيت خفيف وحذاء غير منزلق.",
+                "title": "سوق دونغمون التقليدي ← أجواء قريبة من السوق الشعبي",
+                "story": "مثل الأسواق الشعبية الحيّة في مدننا، يجمع سوق دونغمون بين الفواكه الطازجة والمأكولات البحرية وأكشاك المساء. جرّب أكشاك السوق ومطاعم النودلز القريبة وتأكد من المكونات بضغطة واحدة.",
+                "tip": "الممر الرئيسي مزدحم مساءً · لو البائع مشغول لا تضغط، جرّب الكشك المجاور أو افحص القائمة أول.",
             },
             "ar_egypt": {
-                "title": "كهف مانجانج-جول ← زي كهف أم جرسان البركاني في السعودية",
-                "story": "زي كهف أم جرسان في السعودية، النفق ده اتكون لما الحمم البركانية بردت من بره وفضلت ماشية من جوه. هتمشي جوه ممر بركاني طبيعي عمره آلاف السنين.",
-                "tip": "الزيارة حوالي ٥٠ دقيقة · الجو جوه بارد (١١–٢١ درجة)، هات جاكيت خفيف وكوتشي مريح.",
+                "title": "سوق دونجمون التقليدي ← أجواء شبه السوق الشعبي",
+                "story": "زي الأسواق الشعبية الحلوة عندنا، سوق دونجمون مليان فواكه جيجو وأكشاك تقليدية. اختار أي محل من السوق تحت عشان تفحص مكونات أكلاته في ٣ ثواني.",
+                "tip": "السوق بيزحم بالليل · لو البائع مشغول مفيش مشكلة، اختار محل قريب وافحص المنيو قبل الطلب.",
             },
             "ar_levant": {
-                "title": "كهف مانجانغ-غول ← بيشبه كهف أم جرسان بالسعودية",
-                "story": "متل كهف أم جرسان البركاني بالسعودية، تشكل هاد النفق لما بردت الحمم عالسطح وظلت تجري من جوا. تجربة مشي هادية جوا ممر بركاني طبيعي.",
-                "tip": "مدة الجولة ~٥٠ دقيقة · الحرارة جوا ١١–٢١ درجة، خذ جاكيت خفيف وحذاء ثابت.",
+                "title": "سوق دونغمون التقليدي ← أجواء قريبة من السوق الشعبي",
+                "story": "متل الأسواق الشعبية عندنا، سوق دونغمون بيجمع الفواكه والمأكولات البحرية وأكشاك المساء. اختار من محلات السوق تحت لتفحص المكونات فوراً.",
+                "tip": "السوق مزدحم بالمسا · إذا البائع مشغول جرّب الكشك القريب وافحص القائمة أولاً.",
             },
             "id": {
-                "title": "Gua Manjanggul — Serupa Gua Lava Umm Jirsan di Arab Saudi",
-                "story": "Seperti gua lava Umm Jirsan di Harrat Khaybar, terowongan ini terbentuk saat permukaan lava mendingin sementara lava di dalamnya terus mengalir ribuan tahun lalu.",
-                "tip": "Durasi ~50 menit · Suhu di dalam 11–21°C, bawa jaket tipis dan sepatu antiselip.",
+                "title": "Pasar Dongmun — Nuansa Pasar Tradisional (Souq)",
+                "story": "Layaknya pasar tradisional yang ramai, Pasar Dongmun memadukan jeruk Jeju, jajanan pasar, dan kedai lokal. Pilih vendor pasar di bawah untuk langsung memeriksa bahan menunya.",
+                "tip": "Ramai di malam hari · Jika penjual sibuk, cek menu vendor terdekat terlebih dulu.",
             },
             "ms": {
-                "title": "Gua Manjanggul — Seperti Gua Lava Umm Jirsan di Arab Saudi",
-                "story": "Seperti gua lava Umm Jirsan, terowong ini terbentuk apabila lapisan luar lava menyejuk sementara aliran dalam terus bergerak ribuan tahun lalu.",
-                "tip": "Tempoh ~50 minit · Suhu dalaman 11–21°C, bawa jaket nipis dan kasut tidak licin.",
+                "title": "Pasar Dongmun — Suasana Pasar Tradisional (Souq)",
+                "story": "Seperti pasar tradisional yang meriah, Pasar Dongmun menghimpunkan snek pasar dan kedai tempatan. Pilih gerai di bawah untuk terus menyemak ramuan menunya.",
+                "tip": "Sesak pada waktu malam · Jika peniaga sibuk, semak menu gerai berdekatan dahulu.",
             },
             "en": {
-                "title": "Manjanggul Lava Tube — Like Saudi Arabia's Umm Jirsan",
-                "story": "Just like the volcanic Umm Jirsan lava tube in Harrat Khaybar, this tunnel formed when outer lava cooled into stone while molten rock flowed beneath.",
-                "tip": "Allow ~50 min · Inside temp stays 11–21°C; wear non-slip shoes and a light layer.",
+                "title": "Dongmun Traditional Market — Like a Lively Night Souq",
+                "story": "Much like a bustling traditional souq, Dongmun blends Jeju citrus, street snacks, and local noodle stalls. Pick a market vendor below to inspect ingredients in 3 seconds.",
+                "tip": "Peak crowd after sunset · Check the menu ahead of time so ordering stays calm.",
             },
             "ko": {
-                "title": "만장굴 — 사우디 '움 지르산' 용암동굴과 잇는 이야기",
-                "story": "사우디 하라트 카이바르의 용암동굴 움 지르산처럼, 용암 겉면이 먼저 식고 안쪽이 계속 흘러나가며 만들어진 천연 용암 통로입니다.",
-                "tip": "관람 약 50분 · 동굴 안 온도 11~21℃, 얇은 겉옷과 미끄럼 방지 신발을 권장합니다.",
+                "title": "동문시장 — 중동 전통 수크(Souq)와 닮은 활기찬 시장",
+                "story": "감귤과 전통 떡, 시장 먹거리가 어우러진 제주 대표 시장입니다. 시장 안 맛집 벤더를 골라 메뉴 성분을 3초 만에 먼저 확인해 보세요.",
+                "tip": "저녁 시간대 혼잡 · 주문 전에 메뉴판 성분 검사로 안심 후보를 먼저 골라두면 편합니다.",
             },
         },
+        "recommended_vendors": (
+            {
+                "board_id": "dongmun_snack",
+                "shop_name": "동문시장 떡간식",
+                "area": "제주시 동문시장 내부",
+                "localized": {
+                    "ar_msa": {"tag": "كشك داخل السوق", "pitch": "أكشاك فطائر الحنطة السوداء (بينغ-توك) وحلوى أوميغي التقليدية — تحقّق من زيت القلي بسرعة."},
+                    "ar_gulf": {"tag": "كشك داخل السوق", "pitch": "أكشاك بينغ-توك وأوميغي التقليدية داخل السوق — افحص الزيت والمكونات في ٣ ثواني."},
+                    "ar_egypt": {"tag": "كشك جوه السوق", "pitch": "فطاير بينج-توك وحلى أوميجي المشهور جوه السوق — اتأكد من الزيت والمكونات بسرعة."},
+                    "ar_levant": {"tag": "كشك داخل السوق", "pitch": "فطاير بينغ-توك وحلوى أوميغي جوا السوق — افحص الزيت والمكونات فوراً."},
+                    "id": {"tag": "Vendor Pasar", "pitch": "Jajanan khas pasar seperti bingtteok & omegi-tteok — cek minyak olesnya dalam 3 detik."},
+                    "ms": {"tag": "Gerai Pasar", "pitch": "Snek pasar tradisi seperti bingtteok & omegi-tteok — semak minyak masaknya segera."},
+                    "en": {"tag": "Inside Market", "pitch": "Traditional bingtteok & omegi-tteok market stalls — check griddle oil & ingredients fast."},
+                    "ko": {"tag": "시장 내부 벤더", "pitch": "동문시장 대표 빙떡·오메기떡 좌판 — 철판 기름과 발효 성분을 바로 확인해 보세요."},
+                },
+            },
+            {
+                "board_id": "jamae_noodle",
+                "shop_name": "자매국수 동문국수",
+                "area": "제주시 동문 인근",
+                "localized": {
+                    "ar_msa": {"tag": "نودلز قرب السوق", "pitch": "نودلز الأنشوجة وحلزون البحر بومال قرب السوق — تحقّق من عدم خلط مرق الخنزير."},
+                    "ar_gulf": {"tag": "نودلز قرب السوق", "pitch": "نودلز الأنشوجة وبومال قرب السوق — افحص القائمة وتأكد إنها بدون مرق خنزير."},
+                    "ar_egypt": {"tag": "نودلز جنب السوق", "pitch": "نودلز أنشوجة وحلزون بحر بومال جنب السوق — افحص المنيو واتأكد من الشوربة."},
+                    "ar_levant": {"tag": "نودلز قرب السوق", "pitch": "نودلز أنشوجة وبومال قرب السوق — افحص القائمة وتأكد من المرقة."},
+                    "id": {"tag": "Kedai Mi Dekat Pasar", "pitch": "Mi kuah bilis & siput laut bomal dekat pasar — pastikan kuahnya tanpa kaldu babi."},
+                    "ms": {"tag": "Kedai Mi Dekat Pasar", "pitch": "Mi bilis & siput laut bomal berdekatan pasar — sahkan tiada stok babi."},
+                    "en": {"tag": "Near Market", "pitch": "Anchovy & bomal sea-snail noodles nearby — inspect broth & toppings before ordering."},
+                    "ko": {"tag": "시장 인근 맛집", "pitch": "고기국수 외에 멸치국수·보말칼국수 후보를 미리 검사하고 육수 혼합 여부를 확인하세요."},
+                },
+            },
+        ),
     },
     {
         "id": "haenyeo",
         "name_ko": "제주 해녀 문화",
         "bridge_tag": "걸프 옛 진주잡이(غوص اللؤلؤ) 연결",
         "localized": {
+            "ar_msa": {
+                "title": "غواصات جيجو (هاينيو) ← على خطى غوص اللؤلؤ التراثي في الخليج",
+                "story": "مثل غواصي اللؤلؤ القدماء في الخليج العربي، تغوص نساء جيجو من دون أجهزة أكسجين وبنفس واحد لجمع أذن البحر وقنفذ البحر. بعد التعرّف على هذه الثقافة، جرّب مطاعم المأكولات البحرية الطازجة التي تقدّم صيدهن.",
+                "tip": "أفضل وقت للزيارة: صباحاً قرب سونغسان أو الساحل · تحقّق فقط من التوابل وميرين الصلصة.",
+            },
             "ar_gulf": {
                 "title": "غواصات جيجو (هاينيو) ← مثل غوص اللؤلؤ القديم في الخليج",
-                "story": "مثل غواصي اللؤلؤ في الخليج قديماً، تغوص نساء جيجو بدون أجهزة أكسجين وبنفس واحد فقط لجمع أذن البحر وقنفذ البحر، مع روح تعاون قوية تحمي البحر للأجيال القادمة.",
-                "tip": "أفضل وقت للزيارة: صباحاً قرب سونغسان أو متحف الهاينيو · يمكنك تنسيق الرجوع قبل وقت صلاة المغرب.",
+                "story": "مثل غواصي اللؤلؤ في الخليج قديماً، تغوص نساء جيجو بدون أكسجين وبنفس واحد لجمع أذن البحر وقنفذ البحر. بعد ما تتعرف على قصتهن، جرّب مطاعم البحر الطازج القريبة.",
+                "tip": "أفضل وقت صباحاً قرب سونغسان أو الساحل · تأكد سريعاً من البهارات والميرين بس.",
             },
             "ar_egypt": {
                 "title": "غواصات جيجو (هاينيو) ← زي غوص اللؤلؤ زمان في الخليج",
-                "story": "زي غواصين اللؤلؤ في الخليج زمان، ستات جيجو بيغوصوا في البحر من غير أنبوبة أكسجين وبنفس واحد بس عشان يجمعوا أذن البحر وقنفذ البحر بروح جماعية جميلة.",
-                "tip": "أحلى وقت الصبح عند سونجسان أو متحف الهاينيو، وتقدر ترتب الرجوع قبل وقت الصلاة.",
+                "story": "زي غواصين اللؤلؤ في الخليج زمان، ستات جيجو بيغوصوا من غير أنبوبة أكسجين عشان يجمعوا أذن البحر وقنفذ البحر. بعدها تقدر تجرب مطاعم السمك والمأكولات البحرية الطازجة تحت.",
+                "tip": "أحلى وقت الصبح عند الساحل · نتأكد بس من التتبيلة والبهارات في ٣ ثواني.",
             },
             "ar_levant": {
                 "title": "غواصات جيجو (هاينيو) ← متل غوص اللؤلؤ القديم بالخليج",
-                "story": "متل غواصي اللؤلؤ بالخليج زمان، نساء جيجو بيغوصوا بدون أكسجين وبنفس واحد ليجمعوا أذن البحر وقنفذ البحر، وبيحافظوا عالبحر بتقاليد مشتركة.",
-                "tip": "الوقت الأنسب صباحاً قرب سونغسان أو متحف الهاينيو مع مراعاة أوقات الصلاة.",
+                "story": "متل غواصي اللؤلؤ بالخليج زمان، نساء جيجو بيغوصوا بنفس واحد ليجمعوا أذن البحر وقنفذ البحر. وبعد القصة، جرّب مطاعم السمك والمأكولات البحرية الطازجة القريبة.",
+                "tip": "الوقت الأنسب صباحاً قرب الساحل · افحص التوابل والصلصة قبل الطلب.",
             },
             "id": {
                 "title": "Haenyeo Jeju — Serupa Penyelam Mutiara Tradisional Teluk",
-                "story": "Seperti penyelam mutiara tradisional di Teluk Arab, para perempuan Haenyeo Jeju menyelam tanpa tabung oksigen dalam satu tarikan napas untuk memanen hasil laut secara lestari.",
-                "tip": "Waktu terbaik: pagi di Seongsan atau Museum Haenyeo · Rencanakan rute pulang sesuai waktu salat.",
+                "story": "Seperti penyelam mutiara tradisional di Teluk Arab, para perempuan Haenyeo menyelam tanpa tabung oksigen untuk memanen abalon dan bulu babi segar. Lanjutkan dengan mencicipi restoran seafood lokal di bawah.",
+                "tip": "Waktu terbaik pagi hari di pesisir · Cukup cek bumbu dan mirin di dapur.",
             },
             "ms": {
                 "title": "Haenyeo Jeju — Seperti Penyelam Mutiara Tradisional Teluk",
-                "story": "Seperti penyelam mutiara tradisional di Teluk, wanita Haenyeo menyelam tanpa tangki oksigen dengan satu nafas bagi menuai hasil laut secara mampan.",
-                "tip": "Masa terbaik: pagi berhampiran Seongsan atau Muzium Haenyeo · Rancang perjalanan mengikut waktu solat.",
+                "story": "Seperti penyelam mutiara tradisional di Teluk, wanita Haenyeo menyelam dengan satu nafas untuk menuai abalon dan landak laut segar. Teruskan ke restoran makanan laut tempatan di bawah.",
+                "tip": "Masa terbaik waktu pagi di pesisir · Semak perasa dan mirin secara ringkas.",
             },
             "en": {
                 "title": "Jeju Haenyeo Divers — Echoing Gulf Pearl Diving Heritage",
-                "story": "Like historic pearl divers of the Arabian Gulf, Jeju's Haenyeo women free-dive on a single breath without oxygen tanks, harvesting seafood under strict community conservation rules.",
-                "tip": "Best visited in the morning near Seongsan or Haenyeo Museum · Plan return around prayer times.",
+                "story": "Like historic pearl divers of the Arabian Gulf, Jeju's Haenyeo free-dive on a single breath to harvest abalone and sea urchin. Follow the story straight to fresh coastal seafood kitchens below.",
+                "tip": "Best in the morning near the coast · Only quick seasoning and mirin checks needed.",
             },
             "ko": {
                 "title": "제주 해녀 — 걸프의 옛 진주잡이 문화와 잇는 이야기",
-                "story": "걸프의 옛 진주잡이처럼 산소통 없이 한 숨만으로 바다에 들어가 전복과 성게를 채취하고, 바다를 함께 지키는 공동체 문화를 이어왔습니다.",
-                "tip": "추천 시간: 오전 성산·해녀박물관 방문 · 기도 시간에 맞춰 이동 동선을 여유 있게 잡으세요.",
+                "story": "걸프의 옛 진주잡이처럼 산소통 없이 한 숨으로 바다에 들어가 전복과 성게를 채취하는 공동체 문화입니다. 해녀가 올린 제철 해산물을 맛볼 수 있는 주변 식당으로 이어가 보세요.",
+                "tip": "오전 성산·해안 방문 추천 · 해산물 식당은 맛술·소고기 다시다만 확인하면 안심 후보가 많습니다.",
             },
         },
+        "recommended_vendors": (
+            {
+                "board_id": "sunok",
+                "shop_name": "순옥이네명가 (도두동)",
+                "area": "제주시 도두 해안",
+                "localized": {
+                    "ar_msa": {"tag": "مأكولات بحرية", "pitch": "حساء قنفذ البحر (غوسال) وعصيدة أذن البحر الطازجة من صيد البحر — افحص التوابل بسرعة."},
+                    "ar_gulf": {"tag": "مأكولات بحرية", "pitch": "شوربة قنفذ البحر وعصيدة أذن البحر الطازجة — خيار بحري ممتاز بعد فحص سريع."},
+                    "ar_egypt": {"tag": "مأكولات بحرية", "pitch": "شوربة قنفذ البحر وطاجن أذن البحر الطازج — افحص البهارات والتتبيلة بسرعة."},
+                    "ar_levant": {"tag": "مأكولات بحرية", "pitch": "شوربة قنفذ البحر وأذن البحر الطازج — خيار بحري ممتاز بعد فحص بسيط."},
+                    "id": {"tag": "Seafood Haenyeo", "pitch": "Sup bulu babi (gusal) & bubur abalon segar — periksa bumbu kaldunya langsung."},
+                    "ms": {"tag": "Makanan Laut", "pitch": "Sup landak laut (gusal) & bubur abalon segar — semak perasa kuahnya segera."},
+                    "en": {"tag": "Coastal Seafood", "pitch": "Fresh sea-urchin soup (gusal) & abalone porridge — inspect seasoning in 3 seconds."},
+                    "ko": {"tag": "해녀 해산물 맛집", "pitch": "성게미역국(구살국)·전복죽·전복물회 등 대표 해산물 메뉴를 바로 검사해 보세요."},
+                },
+            },
+            {
+                "board_id": "olle_galchi",
+                "shop_name": "올레 갈치향토식당",
+                "area": "서귀포 올레시장",
+                "localized": {
+                    "ar_msa": {"tag": "سوق أولي", "pitch": "سمك الماكريل والأوكدوم المشوي في سوق أولي — تحقّق من الشواية وصلصة السمك."},
+                    "ar_gulf": {"tag": "سوق أولي", "pitch": "سمك ماكريل وأوكدوم مشوي في سوق أولي — افحص الشواية والصلصة بضغطة."},
+                    "ar_egypt": {"tag": "سوق أولي", "pitch": "سمك مشوي وطازج في سوق أولي — افحص الشواية والتتبيلة قبل ما تطلب."},
+                    "ar_levant": {"tag": "سوق أولي", "pitch": "سمك مشوي وطازج بسوق أولي — افحص الشواية والصلصة بسرعة."},
+                    "id": {"tag": "Pasar Olle", "pitch": "Ikan makarel & tilefish panggang di Pasar Olle — cek panggangan & sausnya."},
+                    "ms": {"tag": "Pasar Olle", "pitch": "Ikan kembung & okdom bakar di Pasar Olle — semak pemanggang & sosnya."},
+                    "en": {"tag": "Olle Market", "pitch": "Grilled mackerel & Jeju red tilefish at Olle Market — verify grill & braising sauce."},
+                    "ko": {"tag": "올레시장 생선 맛집", "pitch": "고등어구이·옥돔구이·갈치조림의 맛술과 불판 교차 여부를 바로 확인해 보세요."},
+                },
+            },
+        ),
     },
     {
-        "id": "dongmun_market",
-        "name_ko": "동문시장 · 원도심 야시장",
-        "bridge_tag": "중동 전통 수크(سوق) 연결",
+        "id": "manjanggul",
+        "name_ko": "만장굴 · 제주시 원도심",
+        "bridge_tag": "사우디 움 지르산 용암동굴 연결",
         "localized": {
+            "ar_msa": {
+                "title": "كهف مانجانغ-غول ← يشبه كهف أم جرسان في السعودية",
+                "story": "على غرار كهف أم جرسان البركاني في حرة خيبر بالسعودية، تشكّل هذا النفق حين برد سطح الحمم وبقي باطنها يتدفّق. عند العودة إلى وسط مدينة جيجو لتناول الطعام، افحص الأطباق الشعبية أولاً لتجنّب مرق الخنزير الخفي.",
+                "tip": "مدة الزيارة نحو ٥٠ دقيقة · الحرارة ١١ إلى ٢١ درجة مئوية، يُنصح بسترة خفيفة وحذاء ثابت.",
+            },
             "ar_gulf": {
-                "title": "سوق دونغمون التقليدي ← أجواء قريبة من السوق الشعبي",
-                "story": "مثل الأسواق الشعبية الحيّة في مدننا، يجمع سوق دونغمون بين الفواكه الطازجة والمأكولات البحرية وأكشاك المساء. استخدم تبويب «الأكل» قبل الطلب للتأكد من المكونات بسهولة.",
-                "tip": "الممر الرئيسي مزدحم مساءً · لو البائع مشغول لا تضغط، جرّب كشك المأكولات البحرية أو فطائر الحنطة السوداء المجاورة.",
+                "title": "كهف مانجانغ-غول ← يشبه كهف أم جرسان في السعودية",
+                "story": "مثل كهف أم جرسان البركاني في حرة خيبر بالسعودية، تشكّل هذا النفق عندما برد سطح الحمم وبقي الداخل يتدفق. لو رجعت لوسط مدينة جيجو للأكل، افحص المطاعم الشعبية المشهورة أول عشان تتجنب مرق الخنزير الخفي.",
+                "tip": "مدة الزيارة ~٥٠ دقيقة · الحرارة داخل الكهف ١١ إلى ٢١ درجة، خذ جاكيت خفيف وحذاء غير منزلق.",
             },
             "ar_egypt": {
-                "title": "سوق دونجمون التقليدي ← أجواء شبه السوق الشعبي",
-                "story": "زي الأسواق الشعبية الحلوة عندنا، سوق دونجمون مليان فواكه جيجو وأكلات بحرية. استخدم قسم «الأكل» عشان تتأكد من المكونات في ٣ ثواني.",
-                "tip": "السوق بيزحم بالليل · لو البائع مشغول مفيش مشكلة، فيه محلات سمك ومأكولات بحرية كتير حواليك.",
+                "title": "كهف مانجانج-جول ← زي كهف أم جرسان البركاني في السعودية",
+                "story": "زي كهف أم جرسان في السعودية، النفق ده اتكون من حمم بركانية قديمة. ولما ترجع وسط مدينة جيجو تاكل، افحص المطاعم المشهورة تحت الأول عشان تتجنب شوربة الخنزير المستخبية.",
+                "tip": "الزيارة حوالي ٥٠ دقيقة · الجو جوه بارد (١١–٢١ درجة)، هات جاكيت خفيف وكوتشي مريح.",
             },
             "ar_levant": {
-                "title": "سوق دونغمون التقليدي ← أجواء قريبة من السوق الشعبي",
-                "story": "متل الأسواق الشعبية عندنا، سوق دونغمون بيجمع الفواكه والمأكولات البحرية وأكشاك المساء. افتح قسم «الأكل» قبل ما تطلب لتتأكد بسرعة.",
-                "tip": "السوق مزدحم بالمسا · إذا البائع مشغول جرّب كشك المأكولات البحرية القريب.",
+                "title": "كهف مانجانغ-غول ← بيشبه كهف أم جرسان بالسعودية",
+                "story": "متل كهف أم جرسان البركاني بالسعودية، تشكل هاد النفق من الحمم البركانية. وبس ترجع على وسط جيجو للأكل، افحص قائمة المطاعم الشعبية أولاً لتتجنب مرقة الخنزير الخفية.",
+                "tip": "مدة الجولة ~٥٠ دقيقة · الحرارة جوا ١١–٢١ درجة، خذ جاكيت خفيف وحذاء ثابت.",
             },
             "id": {
-                "title": "Pasar Dongmun — Nuansa Pasar Tradisional (Souq)",
-                "story": "Layaknya pasar tradisional yang ramai, Pasar Dongmun memadukan jeruk Jeju, seafood segar, dan jajanan malam. Gunakan tab 'Makan' untuk mengecek bahan ke dapur.",
-                "tip": "Ramai di malam hari · Jika penjual sibuk, pindah ke kios seafood segar terdekat tanpa terburu-buru.",
+                "title": "Gua Manjanggul — Serupa Gua Lava Umm Jirsan di Arab Saudi",
+                "story": "Seperti gua lava Umm Jirsan di Harrat Khaybar, terowongan ini terbentuk dari aliran lava purba. Saat kembali makan di pusat kota Jeju, periksa dulu restoran lokal populer di bawah agar aman dari kaldu babi tersembunyi.",
+                "tip": "Durasi ~50 menit · Suhu di dalam 11–21°C, bawa jaket tipis dan sepatu antiselip.",
             },
             "ms": {
-                "title": "Pasar Dongmun — Suasana Pasar Tradisional (Souq)",
-                "story": "Seperti pasar tradisional yang meriah, Pasar Dongmun menghimpunkan hasil laut segar dan snek malam. Gunakan tab 'Makan' untuk semakan pantas bersama peniaga.",
-                "tip": "Sesak pada waktu malam · Jika peniaga sibuk, pilih gerai makanan laut berdekatan.",
+                "title": "Gua Manjanggul — Seperti Gua Lava Umm Jirsan di Arab Saudi",
+                "story": "Seperti gua lava Umm Jirsan, terowong ini terbentuk daripada aliran lava purba. Apabila pulang menjamu selera di pusat bandar Jeju, semak dahulu menu kedai terkenal di bawah.",
+                "tip": "Tempoh ~50 minit · Suhu dalaman 11–21°C, bawa jaket nipis dan kasut tidak licin.",
             },
             "en": {
-                "title": "Dongmun Traditional Market — Like a Lively Night Souq",
-                "story": "Much like a bustling traditional souq, Dongmun blends Jeju citrus, fresh seafood, and evening stalls. Switch to the 'Eat' tab anytime to verify ingredients in 3 seconds.",
-                "tip": "Peak crowd after sunset · If a vendor is busy, move calmly to verified seafood stalls nearby.",
+                "title": "Manjanggul Lava Tube — Like Saudi Arabia's Umm Jirsan",
+                "story": "Just like Saudi Arabia's Umm Jirsan lava tube, this volcanic tunnel formed millennia ago. Heading back into Jeju City for dinner? Inspect famous local restaurants below to spot hidden pork broths first.",
+                "tip": "Allow ~50 min · Inside temp stays 11–21°C; wear non-slip shoes and a light layer.",
             },
             "ko": {
-                "title": "동문시장 — 활기찬 중동 전통 수크(Souq)와 닮은 야시장",
-                "story": "감귤·해산물·야시장 먹거리가 어우러진 제주 대표 전통시장입니다. 주문 전 '먹기' 탭으로 재료를 3초 만에 확인해 보세요.",
-                "tip": "저녁 시간대 혼잡 · 상인이 바쁘면 무리하지 말고 옆 해산물·검증 후보 매장을 이용하세요.",
+                "title": "만장굴 — 사우디 '움 지르산' 용암동굴과 잇는 이야기",
+                "story": "사우디 하라트 카이바르의 용암동굴 움 지르산처럼 용암이 흘러 만들어진 천연 동굴입니다. 관람 후 제주시 원도심 유명 향토 식당에 들르기 전 숨은 돼지 육수 여부를 먼저 확인해 보세요.",
+                "tip": "관람 약 50분 · 동굴 안 온도 11~21℃, 얇은 겉옷과 미끄럼 방지 신발을 권장합니다.",
             },
         },
+        "recommended_vendors": (
+            {
+                "board_id": "woojin",
+                "shop_name": "우진해장국 (제주시)",
+                "area": "제주시 서사로",
+                "localized": {
+                    "ar_msa": {"tag": "مطعم شهير وسط المدينة", "pitch": "مطعم شعبي شهير — افحص قائمته مسبقاً لكشف مرق الخنزير الخفي وإيجاد البديل الأنسب."},
+                    "ar_gulf": {"tag": "مطعم شهير بوسط جيجو", "pitch": "مطعم معروف بوسط المدينة — افحص القائمة أول عشان تتفادى مرق الخنزير الخفي."},
+                    "ar_egypt": {"tag": "مطعم مشهور وسط جيجو", "pitch": "مطعم شعبي مشهور جداً — افحص المنيو الأول عشان تعرف إيه اللي فيه خنزير وإيه البديل."},
+                    "ar_levant": {"tag": "مطعم شهير بوسط جيجو", "pitch": "مطعم شعبي معروف — افحص قائمته قبل ما تروح لتكشف مرقة الخنزير الخفية."},
+                    "id": {"tag": "Ikon Pusat Kota", "pitch": "Kedai populer Jeju — periksa menunya dulu untuk menghindari kaldu babi tersembunyi."},
+                    "ms": {"tag": "Kedai Terkenal", "pitch": "Restoran terkenal di bandar Jeju — semak menunya dahulu bagi mengelak stok babi."},
+                    "en": {"tag": "Jeju City Classic", "pitch": "Famous local spot — inspect its menu first to flag hidden pork broth & check alternatives."},
+                    "ko": {"tag": "제주시 원도심 명소", "pitch": "유명 향토 식당 — 고사리육개장·몸국의 숨은 돼지 육수를 미리 확인하고 대안을 살펴보세요."},
+                },
+            },
+            {
+                "board_id": "black_pork",
+                "shop_name": "연동 흑돼지 구이집",
+                "area": "제주시 연동",
+                "localized": {
+                    "ar_msa": {"tag": "عند مرافقة مجموعة", "pitch": "إن رافقت أصدقاءك إلى مطعم شواء، افحص الأطباق الجانبية كالبيض بالبخار قبل الطلب."},
+                    "ar_gulf": {"tag": "مع مجموعة", "pitch": "لو رحت مع ربعك لمطعم شواء، افحص الأطباق الجانبية مثل البيض بالبخار أول."},
+                    "ar_egypt": {"tag": "لو مع صحابك", "pitch": "لو رايح مع مجموعة لمطعم شواء، افحص الأطباق الجانبية زي البيض على البخار الأول."},
+                    "ar_levant": {"tag": "مع مجموعة", "pitch": "إذا رحت مع مجموعة لمطعم شواء، افحص الأطباق الجانبية متل البيض بالبخار أولاً."},
+                    "id": {"tag": "Makan Bersama Grup", "pitch": "Jika menemani rombongan ke restoran BBQ, cek menu pendamping seperti telur kukus dulu."},
+                    "ms": {"tag": "Bersama Kumpulan", "pitch": "Jika mengiringi rakan ke kedai BBQ, semak hidangan sampingan seperti telur kukus dahulu."},
+                    "en": {"tag": "Group Dining Check", "pitch": "Joining friends at a BBQ spot? Inspect side dishes like steamed egg & stew first."},
+                    "ko": {"tag": "일행 동반 시 확인", "pitch": "흑돼지 구이집에 동행할 때 계란찜·된장찌개의 육수와 교차오염을 먼저 확인하세요."},
+                },
+            },
+        ),
     },
 )
 
@@ -412,6 +551,18 @@ def get_rafiq_extensions(target_lang: str = "ar_gulf") -> dict[str, Any]:
     explore = []
     for spot in CULTURE_SPOTS:
         loc = spot["localized"][target_lang]
+        vendors = []
+        for v in spot.get("recommended_vendors", ()):
+            vloc = v["localized"][target_lang]
+            vendors.append(
+                {
+                    "board_id": v["board_id"],
+                    "shop_name": v["shop_name"],
+                    "area": v["area"],
+                    "tag": vloc["tag"],
+                    "pitch": vloc["pitch"],
+                }
+            )
         explore.append(
             {
                 "id": spot["id"],
@@ -420,6 +571,7 @@ def get_rafiq_extensions(target_lang: str = "ar_gulf") -> dict[str, Any]:
                 "title": loc["title"],
                 "story": loc["story"],
                 "tip": loc["tip"],
+                "recommended_vendors": vendors,
             }
         )
 
