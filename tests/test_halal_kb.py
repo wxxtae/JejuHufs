@@ -323,6 +323,45 @@ class TestHalalGuardrail(unittest.TestCase):
                     self.assertNotIn("حلال", v["tag"])
                     self.assertNotIn("حلال", v["pitch"])
 
+    def test_ocr_menu_image_opengateway_and_fallback(self) -> None:
+        from http import HTTPStatus
+        from unittest.mock import MagicMock, patch
+
+        from jejuhufs.web.demo_server import ocr_menu_image
+
+        # Missing API key -> safe 503 fallback
+        with patch.dict("os.environ", {"OPENGATEWAY_API_KEY": "", "VISION_API_KEY": ""}, clear=False):
+            body, status = ocr_menu_image("data:image/jpeg;base64,AAAA")
+        self.assertEqual(status, HTTPStatus.SERVICE_UNAVAILABLE)
+        self.assertFalse(body["ok"])
+        self.assertEqual(body["code"], "NO_API_KEY")
+
+        # Mocked OpenGateway Vision 200 response with markdown fences
+        mock_resp = MagicMock()
+        mock_resp.status = 200
+        mock_resp.read.return_value = json.dumps(
+            {
+                "choices": [
+                    {
+                        "message": {
+                            "content": "```text\n1. 몸국 11,000\n- 빙떡 1,500\n```",
+                        }
+                    }
+                ]
+            }
+        ).encode("utf-8")
+        mock_resp.__enter__.return_value = mock_resp
+
+        with patch("jejuhufs.web.demo_server.urlopen", return_value=mock_resp):
+            body, status = ocr_menu_image(
+                "data:image/jpeg;base64,AAAA",
+                api_key="test-key",
+            )
+        self.assertEqual(status, HTTPStatus.OK)
+        self.assertTrue(body["ok"])
+        self.assertEqual(body["raw_menu"], "몸국 11,000\n빙떡 1,500")
+        self.assertEqual(body["lines"], ["몸국 11,000", "빙떡 1,500"])
+
 
 if __name__ == "__main__":
     unittest.main()

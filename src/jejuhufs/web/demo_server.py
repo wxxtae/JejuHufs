@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 from collections import OrderedDict
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -233,6 +234,122 @@ class RemoteJejuTranslator:
             return (None, None)
 
 
+DEFAULT_OPENGATEWAY_BASE_URL = "https://apis.opengateway.ai/v1"
+DEFAULT_OPENGATEWAY_OCR_MODEL = "deepseek/deepseek-v4.1-flash-eco"
+MENU_OCR_PROMPT = (
+    "사진 속 한국어(제주어 포함) 메뉴명과 가격만 한 줄에 하나씩(예: 몸국 11,000) 추출하세요. "
+    "가격이 보이지 않으면 메뉴명만 적으세요. "
+    "가게 이름, 안내 문구, 번호, 마크다운, 다른 언어 설명은 절대 쓰지 마세요."
+)
+
+
+def _clean_ocr_menu_text(raw: str) -> str:
+    text = raw.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```[a-zA-Z0-9_-]*\n?", "", text)
+        text = re.sub(r"\n?```$", "", text)
+    lines = []
+    for ln in text.splitlines():
+        cleaned = re.sub(r"^[\s\-\*\u2022\d.)]+", "", ln).strip()
+        if cleaned:
+            lines.append(cleaned)
+    return "\n".join(lines)
+
+
+def ocr_menu_image(
+    image_data_url: str,
+    *,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model: str | None = None,
+    timeout_sec: float = 25.0,
+) -> tuple[dict[str, Any], HTTPStatus]:
+    """Extract Korean/Jeju menu lines from a menu photo via OpenGateway Vision API."""
+    key = (api_key or os.environ.get("OPENGATEWAY_API_KEY") or os.environ.get("VISION_API_KEY") or "").strip()
+    if not key:
+        return (
+            {
+                "ok": False,
+                "code": "NO_API_KEY",
+                "error": "OPENGATEWAY_API_KEY is not configured on the server.",
+            },
+            HTTPStatus.SERVICE_UNAVAILABLE,
+        )
+
+    url_str = image_data_url.strip()
+    if not url_str.startswith("data:image/"):
+        return (
+            {"ok": False, "code": "INVALID_IMAGE", "error": "image_data_url must be a data:image/* base64 URL."},
+            HTTPStatus.BAD_REQUEST,
+        )
+    if len(url_str) > 4_000_000:
+        return (
+            {"ok": False, "code": "IMAGE_TOO_LARGE", "error": "Image payload exceeds 4MB limit."},
+            HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
+        )
+
+    endpoint_base = (base_url or os.environ.get("OPENGATEWAY_BASE_URL") or DEFAULT_OPENGATEWAY_BASE_URL).rstrip("/")
+    target_model = (model or os.environ.get("OPENGATEWAY_OCR_MODEL") or DEFAULT_OPENGATEWAY_OCR_MODEL).strip()
+    payload = {
+        "model": target_model,
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": MENU_OCR_PROMPT},
+                    {"type": "image_url", "image_url": {"url": url_str}},
+                ],
+            }
+        ],
+        "temperature": 0.0,
+        "max_tokens": 1536,
+    }
+    req = Request(
+        f"{endpoint_base}/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {key}",
+        },
+        method="POST",
+    )
+    try:
+        with urlopen(req, timeout=timeout_sec) as resp:
+            if resp.status != 200:
+                return (
+                    {"ok": False, "code": "UPSTREAM_ERROR", "error": f"Upstream status {resp.status}"},
+                    HTTPStatus.BAD_GATEWAY,
+                )
+            data = json.loads(resp.read().decode("utf-8"))
+        choices = data.get("choices") or []
+        content = ""
+        if choices and isinstance(choices[0], dict):
+            msg = choices[0].get("message") or {}
+            content = str(msg.get("content") or "").strip()
+        cleaned = _clean_ocr_menu_text(content)
+        lines = [ln for ln in cleaned.splitlines() if ln.strip()]
+        if not lines:
+            return (
+                {"ok": False, "code": "EMPTY_OCR", "error": "No menu items were detected in the image."},
+                HTTPStatus.OK,
+            )
+        return (
+            {
+                "ok": True,
+                "raw_menu": cleaned,
+                "lines": lines,
+                "model": target_model,
+                "source": "opengateway_vision",
+            },
+            HTTPStatus.OK,
+        )
+    except Exception as exc:  # noqa: BLE001
+        return (
+            {"ok": False, "code": "UPSTREAM_ERROR", "error": f"Vision OCR request failed: {type(exc).__name__}"},
+            HTTPStatus.BAD_GATEWAY,
+        )
+
+
 def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
     router = JejuTranslatorRouter(translator)
 
@@ -334,7 +451,7 @@ def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
 
         def do_POST(self) -> None:  # noqa: N802
             parsed = urlparse(self.path)
-            if parsed.path not in ("/api/evaluate", "/api/scan-menu", "/api/dialogue", "/api/translate"):
+            if parsed.path not in ("/api/evaluate", "/api/scan-menu", "/api/ocr-menu", "/api/dialogue", "/api/translate"):
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return
             length = int(self.headers.get("Content-Length", "0"))
@@ -343,6 +460,15 @@ def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
                 data = json.loads(body.decode("utf-8"))
             except json.JSONDecodeError:
                 self._send_json({"error": "Invalid JSON"}, status=HTTPStatus.BAD_REQUEST)
+                return
+
+            if parsed.path == "/api/ocr-menu":
+                image_data_url = str(data.get("image_data_url", "")).strip()
+                if not image_data_url:
+                    self._send_json({"ok": False, "error": "image_data_url is required"}, status=HTTPStatus.BAD_REQUEST)
+                    return
+                res_body, status = ocr_menu_image(image_data_url)
+                self._send_json(res_body, status=status)
                 return
 
             if parsed.path == "/api/translate":
