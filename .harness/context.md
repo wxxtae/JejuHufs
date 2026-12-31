@@ -25,5 +25,5 @@
 - 제주어 전용 STT HF (`v2` 반영): `https://huggingface.co/wxxtae/jejuhufs-whisper-small-lora-v2`
 
 ## 추후 해야 할 것 (우선순위 순)
-- 핵심 모델 과제 4건 완료 (OpenGateway Vision OCR 연동, `4B v2.1-food` 동기화·HF 갱신, `0.6B v2.1-food` ONNX `q4f16` 재변환·HF 갱신, `Jeju-Whisper-small` v2 학습·HF 배포).
-- [선택] 실제 메뉴판 사진 2~3장으로 `/api/ocr-menu` → `/api/scan-menu` E2E 품질 점검 및 Vercel `OPENGATEWAY_OCR_MODEL` 환경변수 일치 확인.
+- 2027-01-01 완료: 동문시장·서귀포 매일올레시장 Aside 실사 반영(실점포 9곳 신규·땅콩만두 `red` 차단), 첫 화면 액션 허브 개편, 지옥 QA(XSS·모달 잔류·다크 대비), 성능(SW v2·gzip -79.7%·Cache-Control·확장 API 캐시)·음성 STT/TTS/OCR 수명주기 하드닝(`verify.sh` 32/32 OK).
+- [대기] `git push origin main` 및 `vercel --prod` 배포 재확인 후 실기기/라이브 `/api/ocr-menu` 최종 점검.

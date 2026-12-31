@@ -11,6 +11,7 @@ with `--use-mlx`.
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import os
 import re
@@ -426,61 +427,89 @@ def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
         def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
             return
 
-        def _send_json(self, payload: Any, status: int = HTTPStatus.OK) -> None:
+        def _accepts_gzip(self) -> bool:
+            enc = self.headers.get("Accept-Encoding", "") if self.headers else ""
+            return "gzip" in enc.lower()
+
+        def _send_json(
+            self,
+            payload: Any,
+            status: int = HTTPStatus.OK,
+            cache_control: str = "no-store",
+        ) -> None:
             raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            use_gzip = len(raw) >= 1024 and self._accepts_gzip()
+            body = gzip.compress(raw, compresslevel=5) if use_gzip else raw
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Content-Length", str(len(raw)))
-            self.send_header("Cache-Control", "no-store")
+            if use_gzip:
+                self.send_header("Content-Encoding", "gzip")
+                self.send_header("Vary", "Accept-Encoding")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", cache_control)
             self.end_headers()
-            self.wfile.write(raw)
+            self.wfile.write(body)
 
-        def _send_file(self, path: Path, content_type: str) -> None:
+        def _send_file(
+            self,
+            path: Path,
+            content_type: str,
+            cache_control: str = "no-cache",
+        ) -> None:
             if not path.exists():
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return
             raw = path.read_bytes()
+            compressible = content_type.startswith(
+                ("text/", "application/javascript", "application/manifest+json", "image/svg+xml")
+            )
+            use_gzip = compressible and len(raw) >= 1024 and self._accepts_gzip()
+            body = gzip.compress(raw, compresslevel=5) if use_gzip else raw
             self.send_response(HTTPStatus.OK)
             self.send_header("Content-Type", content_type)
-            self.send_header("Content-Length", str(len(raw)))
-            self.send_header("Cache-Control", "no-store")
+            if use_gzip:
+                self.send_header("Content-Encoding", "gzip")
+                self.send_header("Vary", "Accept-Encoding")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", cache_control)
             self.end_headers()
-            self.wfile.write(raw)
+            self.wfile.write(body)
 
         def do_GET(self) -> None:  # noqa: N802
             parsed = urlparse(self.path)
+            asset_cache = "public, max-age=86400, stale-while-revalidate=604800"
             if parsed.path in ("/", "/index.html", "/app"):
-                self._send_file(STATIC_DIR / "app.html", "text/html; charset=utf-8")
+                self._send_file(STATIC_DIR / "app.html", "text/html; charset=utf-8", "no-cache")
                 return
             if parsed.path == "/draft-a":
-                self._send_file(STATIC_DIR / "draft-a.html", "text/html; charset=utf-8")
+                self._send_file(STATIC_DIR / "draft-a.html", "text/html; charset=utf-8", "no-cache")
                 return
             if parsed.path == "/draft-b":
-                self._send_file(STATIC_DIR / "draft-b.html", "text/html; charset=utf-8")
+                self._send_file(STATIC_DIR / "draft-b.html", "text/html; charset=utf-8", "no-cache")
                 return
             if parsed.path == "/draft-c":
-                self._send_file(STATIC_DIR / "draft-c.html", "text/html; charset=utf-8")
+                self._send_file(STATIC_DIR / "draft-c.html", "text/html; charset=utf-8", "no-cache")
                 return
             if parsed.path == "/legacy":
-                self._send_file(STATIC_DIR / "index.html", "text/html; charset=utf-8")
+                self._send_file(STATIC_DIR / "index.html", "text/html; charset=utf-8", "no-cache")
                 return
             if parsed.path == "/tokens.css":
-                self._send_file(STATIC_DIR / "tokens.css", "text/css; charset=utf-8")
+                self._send_file(STATIC_DIR / "tokens.css", "text/css; charset=utf-8", asset_cache)
                 return
             if parsed.path == "/manifest.webmanifest":
-                self._send_file(STATIC_DIR / "manifest.webmanifest", "application/manifest+json; charset=utf-8")
+                self._send_file(STATIC_DIR / "manifest.webmanifest", "application/manifest+json; charset=utf-8", asset_cache)
                 return
             if parsed.path == "/sw.js":
-                self._send_file(STATIC_DIR / "sw.js", "application/javascript; charset=utf-8")
+                self._send_file(STATIC_DIR / "sw.js", "application/javascript; charset=utf-8", "no-cache")
                 return
             if parsed.path == "/assets/hareubang.svg":
-                self._send_file(STATIC_DIR / "assets" / "hareubang.svg", "image/svg+xml; charset=utf-8")
+                self._send_file(STATIC_DIR / "assets" / "hareubang.svg", "image/svg+xml; charset=utf-8", asset_cache)
                 return
             if parsed.path == "/assets/rafiq-icon.webp":
-                self._send_file(STATIC_DIR / "assets" / "rafiq-icon.webp", "image/webp")
+                self._send_file(STATIC_DIR / "assets" / "rafiq-icon.webp", "image/webp", asset_cache)
                 return
             if parsed.path == "/assets/rafiq-icon.png":
-                self._send_file(STATIC_DIR / "assets" / "rafiq-icon.png", "image/png")
+                self._send_file(STATIC_DIR / "assets" / "rafiq-icon.png", "image/png", asset_cache)
                 return
             if parsed.path.startswith("/assets/foods/"):
                 fname = parsed.path.removeprefix("/assets/foods/")
@@ -492,7 +521,7 @@ def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
                         "jpg": "image/jpeg",
                         "jpeg": "image/jpeg",
                     }[ext]
-                    self._send_file(STATIC_DIR / "assets" / "foods" / fname, ctype)
+                    self._send_file(STATIC_DIR / "assets" / "foods" / fname, ctype, asset_cache)
                     return
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return
@@ -522,13 +551,14 @@ def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
                     {
                         "menu_boards": SAMPLE_MENU_BOARDS,
                         "merchant_sample_replies": MERCHANT_SAMPLE_REPLIES,
-                    }
+                    },
+                    cache_control="public, max-age=300",
                 )
                 return
             if parsed.path == "/api/extensions":
                 qs = parse_qs(parsed.query)
                 lang = qs.get("lang", ["ar_gulf"])[0]
-                self._send_json(get_rafiq_extensions(lang))
+                self._send_json(get_rafiq_extensions(lang), cache_control="public, max-age=300")
                 return
             if parsed.path == "/api/vendor-guide":
                 qs = parse_qs(parsed.query)

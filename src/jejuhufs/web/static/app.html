@@ -701,8 +701,10 @@
       cursor: pointer;
       transition: border-color var(--motion-fast), color var(--motion-fast);
     }
-    .voice-btn:hover {
+    .voice-btn:hover,
+    .voice-btn[aria-pressed="true"] {
       border-color: var(--accent);
+      background: var(--accent-soft);
       color: var(--accent);
     }
 
@@ -1094,6 +1096,45 @@
       font-size: 12.5px;
       color: var(--text-secondary);
     }
+    .market-facts {
+      margin: 12px 0 0;
+      padding: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .market-fact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .market-fact-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .market-fact-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .market-fact-value {
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.48;
+      margin: 0;
+    }
+    .market-fact-note {
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.5;
+      margin: 0;
+    }
     .staff-strip {
       margin-top: 12px;
       padding-top: 12px;
@@ -1262,6 +1303,133 @@
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
+    }
+
+    /* Empty First-Screen Action Hub */
+    .empty-hub[hidden],
+    .menu-row[hidden],
+    #boardActiveWrap[hidden] {
+      display: none;
+    }
+    .empty-hub {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 8px;
+    }
+    .hub-head h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .hub-primary-cta {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: none;
+      background: var(--accent);
+      color: var(--text-on-accent);
+      border-radius: var(--radius-lg);
+      min-block-size: 54px;
+      padding: 0 20px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--motion-fast), transform var(--motion-fast);
+    }
+    .hub-primary-cta:hover {
+      background: var(--accent-hover);
+    }
+    .hub-primary-cta:active {
+      transform: scale(0.985);
+    }
+    .hub-quick-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .hub-quick-form .text-input {
+      flex: 1;
+      min-block-size: 46px;
+    }
+    .hub-quick-form .action-btn {
+      min-block-size: 46px;
+      padding: 0 18px;
+      white-space: nowrap;
+    }
+    .hub-samples {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .hub-section-label {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .board-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .board-shop-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .board-home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background var(--motion-fast), border-color var(--motion-fast);
+    }
+    .board-home-btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--accent);
+    }
+    .board-shop-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .board-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .recent-section-title {
+      margin: 12px 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .recent-section-title:first-child {
+      margin-top: 0;
     }
     .explore-modal-body {
       margin-top: 8px;
@@ -1567,6 +1735,11 @@
       background: var(--bg);
       color: var(--text);
     }
+    .merchant-modal .ghost-btn {
+      border-color: var(--flip-border);
+      background: var(--flip-bg);
+      color: var(--flip-ink);
+    }
     .modal-big-q {
       margin: 0 0 8px;
       font-size: 24px;
@@ -1709,47 +1882,90 @@
     </header>
 
     <main id="appMain">
-      <!-- VIEW 1: Eat / Menu Board Scanner -->
+      <!-- VIEW 1: Eat / First-Screen Action Hub + Active Menu Board -->
       <section id="boardView" class="view">
-        <div class="companion-bar">
-          <div class="companion-copy">
-            <h1 id="heroTitle"></h1>
-            <p id="heroSub"></p>
+        <!-- Empty First-Visit Action Hub (shown when no restaurant is loaded yet) -->
+        <div id="boardEmptyHub" class="empty-hub">
+          <div class="hub-head">
+            <h1 id="hubTitle"></h1>
           </div>
-          <button type="button" class="scan-cta" id="openScanBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+          <button type="button" class="hub-primary-cta" id="hubScanBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
               <circle cx="12" cy="13" r="4"/>
             </svg>
-            <span id="scanBtnLabel">스캔</span>
+            <span id="hubScanLabel">메뉴판 사진 찍기</span>
           </button>
-        </div>
 
-        <div class="recent-bar">
-          <div class="current-shop-meta">
-            <span class="current-shop-label" id="currentShopLabel"></span>
-            <span class="current-shop-name"><bdi id="currentShopName" dir="ltr" lang="ko"></bdi></span>
+          <form class="hub-quick-form" id="hubQuickForm">
+            <input class="text-input" id="hubDishInput" type="text" autocomplete="off" />
+            <button type="submit" class="action-btn" id="hubDishSubmit">확인</button>
+          </form>
+
+          <div class="menu-group" id="hubShortcuts">
+            <button type="button" class="menu-row" id="hubToQuickBtn">
+              <div class="row-copy">
+                <div class="row-title" id="hubQuickTitle">사장님 3초 카드</div>
+              </div>
+              <svg class="chev chev-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button type="button" class="menu-row" id="hubToExploreBtn">
+              <div class="row-copy">
+                <div class="row-title" id="hubExploreTitle">동문·올레시장 둘러보기</div>
+              </div>
+              <svg class="chev chev-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button type="button" class="menu-row" id="hubRecentRowBtn" hidden>
+              <div class="row-copy">
+                <div class="row-title" id="hubRecentRowTitle">최근 스캔한 식당</div>
+              </div>
+              <svg class="chev chev-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
           </div>
-          <button type="button" class="recent-btn" id="openRecentBtn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"/>
-              <polyline points="12 7 12 12 15 15"/>
-            </svg>
-            <span id="recentBtnLabel">최근 검색한 식당</span>
-          </button>
-        </div>
-        <div class="filter-row" id="filterRow" role="group" aria-label="Dish filters"></div>
 
-        <div class="photo-preview" id="photoPreview" hidden>
-          <div id="photoThumbSlot"></div>
-          <div class="photo-preview-info">
-            <strong id="photoName"></strong>
-            <span id="photoHint"></span>
+          <div class="hub-samples" id="hubSampleWrap">
+            <p class="hub-section-label" id="hubSampleLabel">예시 식당</p>
+            <div class="sample-chips" id="hubSampleChips"></div>
           </div>
         </div>
 
-        <section class="menu-group" id="menuList" aria-live="polite"></section>
-        <p class="board-disclaimer" id="boardDisclaimer"></p>
+        <!-- Active Scanned/Selected Restaurant View -->
+        <div id="boardActiveWrap" hidden>
+          <div class="board-topbar">
+            <div class="board-shop-left">
+              <button type="button" class="board-home-btn" id="backToHubBtn" aria-label="Back">
+                <svg class="chev-flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <h1 class="board-shop-title"><bdi id="currentShopName" dir="ltr" lang="ko"></bdi></h1>
+            </div>
+            <div class="board-topbar-actions">
+              <button type="button" class="recent-btn" id="openRecentBtn">
+                <span id="recentBtnLabel">최근</span>
+              </button>
+              <button type="button" class="scan-cta" id="openScanBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+                <span id="scanBtnLabel">스캔</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-row" id="filterRow" role="group" aria-label="Dish filters"></div>
+
+          <div class="photo-preview" id="photoPreview" hidden>
+            <div id="photoThumbSlot"></div>
+            <div class="photo-preview-info">
+              <strong id="photoName"></strong>
+              <span id="photoHint"></span>
+            </div>
+          </div>
+
+          <section class="menu-group" id="menuList" aria-live="polite"></section>
+          <p class="board-disclaimer" id="boardDisclaimer"></p>
+        </div>
       </section>
 
       <!-- VIEW 1B: Dish Detail & Bidirectional Interpreter -->
@@ -2483,8 +2699,11 @@
     const state = {
       surfaceIdx: 0,
       boards: [],
+      recentScans: [],
       sampleReplies: [],
-      activeBoardIdx: 0,
+      activeBoardIdx: -1,
+      activeShopName: "",
+      hasActiveBoard: false,
       rawMenu: "",
       targetLang: "ko",
       filter: "all",
@@ -2509,6 +2728,9 @@
       photoUrl: null,
       photoName: "",
       voiceNote: "",
+      isListening: false,
+      listeningTarget: "",
+      extCache: {},
       onDeviceStatus: "idle",
       onDeviceProgress: "",
       onDeviceDevice: "",
@@ -2710,6 +2932,13 @@
     };
 
     const $ = (id) => document.getElementById(id);
+    const escHtml = (value) =>
+      String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     const ui = () => UI_COPY[state.targetLang] || UI_COPY.ko;
     const apiLang = () => state.targetLang;
 
@@ -2743,7 +2972,8 @@
           state.targetLang = opt.code;
           const pop = $("langPopover");
           if (pop && typeof pop.hidePopover === "function") pop.hidePopover();
-          const tasks = [runScan(true), loadExtensions()];
+          const tasks = [loadExtensions()];
+          if (state.hasActiveBoard) tasks.push(runScan(true));
           if (state.exploreSubView === "vendor" && state.exploreVendorId) {
             tasks.push(loadExploreVendorGuide(state.exploreVendorId));
           }
@@ -2753,8 +2983,143 @@
       });
     }
 
+    const HUB_COPY = {
+      ko: {
+        scanCta: "메뉴판 사진 찍기",
+        dishPlaceholder: "메뉴명 입력 (예: 몸국, 빙떡)",
+        dishBtn: "확인",
+        quickRow: "사장님 3초 카드 바로 열기",
+        exploreRow: "동문·올레시장 검증 점포 둘러보기",
+        recentRow: "최근 스캔한 식당",
+        samplesLabel: "예시로 먼저 보기",
+        recentSection: "최근 스캔한 식당",
+        sampleSection: "예시 메뉴판",
+        placesCount: (n) => `정보 · 점포 ${n}곳`,
+        voiceListening: "음성 듣는 중... 다시 누르면 중지됩니다.",
+        voiceDenied: "마이크 권한이 거부되었습니다. 브라우저 설정에서 허용하거나 직접 입력해 주세요.",
+        voiceNoSpeech: "음성이 감지되지 않았습니다. 다시 눌러 말씀해 주세요.",
+      },
+      en: {
+        scanCta: "Scan menu photo",
+        dishPlaceholder: "Check one dish (e.g. 몸국, 빙떡)",
+        dishBtn: "Check",
+        quickRow: "Open 3-sec staff card",
+        exploreRow: "Browse Dongmun & Olle Markets",
+        recentRow: "Recent scans",
+        samplesLabel: "Try a sample",
+        recentSection: "Recent scans",
+        sampleSection: "Sample menus",
+        placesCount: (n) => `Info · ${n} places`,
+        voiceListening: "Listening... tap again to stop.",
+        voiceDenied: "Microphone access denied. Allow it in browser settings or type instead.",
+        voiceNoSpeech: "No speech detected. Tap again and speak.",
+      },
+      ar: {
+        scanCta: "صوّر قائمة الطعام",
+        dishPlaceholder: "ابحث عن طبق واحد (مثل: 몸국, 빙떡)",
+        dishBtn: "فحص",
+        quickRow: "بطاقة المطبخ السريعة (٣ ثوانٍ)",
+        exploreRow: "تصفّح سوقي دونغمون وأولي",
+        recentRow: "المطاعم التي فحصتها مؤخراً",
+        samplesLabel: "جرّب قائمة تجريبية",
+        recentSection: "المطاعم التي فحصتها مؤخراً",
+        sampleSection: "قوائم تجريبية",
+        placesCount: (n) => `التفاصيل · ${n} متاجر`,
+        voiceListening: "جارٍ الاستماع... اضغط مرة أخرى للإيقاف.",
+        voiceDenied: "تم رفض صلاحية الميكروفون. اسمح بها في الإعدادات أو اكتب سؤالك.",
+        voiceNoSpeech: "لم يُلتقط صوت. اضغط مرة أخرى وتحدّث.",
+      },
+      id: {
+        scanCta: "Foto menu restoran",
+        dishPlaceholder: "Cek satu menu (mis. 몸국, 빙떡)",
+        dishBtn: "Cek",
+        quickRow: "Buka kartu dapur 3 detik",
+        exploreRow: "Jelajah Pasar Dongmun & Olle",
+        recentRow: "Riwayat pindai terbaru",
+        samplesLabel: "Coba contoh menu",
+        recentSection: "Riwayat pindai terbaru",
+        sampleSection: "Contoh menu",
+        placesCount: (n) => `Info · ${n} tempat`,
+        voiceListening: "Mendengarkan... ketuk lagi untuk berhenti.",
+        voiceDenied: "Izin mikrofon ditolak. Aktifkan di pengaturan browser atau ketik saja.",
+        voiceNoSpeech: "Suara tidak terdeteksi. Ketuk lagi dan bicara.",
+      },
+      ms: {
+        scanCta: "Ambil foto menu",
+        dishPlaceholder: "Semak satu menu (cth. 몸국, 빙떡)",
+        dishBtn: "Semak",
+        quickRow: "Buka kad dapur 3 saat",
+        exploreRow: "Teroka Pasar Dongmun & Olle",
+        recentRow: "Imbasan terkini",
+        samplesLabel: "Cuba menu contoh",
+        recentSection: "Imbasan terkini",
+        sampleSection: "Menu contoh",
+        placesCount: (n) => `Info · ${n} kedai`,
+        voiceListening: "Mendengar... ketik lagi untuk berhenti.",
+        voiceDenied: "Akses mikrofon ditolak. Benarkan dalam tetapan pelayar atau taip sahaja.",
+        voiceNoSpeech: "Tiada suara dikesan. Ketik lagi dan bercakap.",
+      },
+    };
+
+    function hubCopy() {
+      if (state.targetLang.startsWith("ar_")) return HUB_COPY.ar;
+      return HUB_COPY[state.targetLang] || HUB_COPY.en;
+    }
+
+    const RECENT_STORAGE_KEY = "rafiq_recent_v1";
+
+    function loadRecentScans() {
+      try {
+        const raw = localStorage.getItem(RECENT_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.slice(0, 10) : [];
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    function saveRecentScan(shopName, rawMenu, area = "") {
+      const cleanedMenu = (rawMenu || "").trim();
+      if (!cleanedMenu) return;
+      const entry = {
+        id: `recent_${Date.now()}`,
+        shop_name: (shopName || cleanedMenu.split("\n")[0] || "스캔한 식당").trim().slice(0, 40),
+        area: area || "",
+        raw_menu: cleanedMenu,
+      };
+      const next = [
+        entry,
+        ...state.recentScans.filter((item) => item.raw_menu.trim() !== cleanedMenu),
+      ].slice(0, 10);
+      state.recentScans = next;
+      try {
+        localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(next));
+      } catch (_e) {}
+    }
+
+    function activateBoard(shopName, rawMenu, { boardIdx = -1, keepPhoto = false, recordRecent = false, area = "" } = {}) {
+      state.activeBoardIdx = boardIdx;
+      state.activeShopName = shopName || "";
+      state.rawMenu = (rawMenu || "").trim();
+      state.hasActiveBoard = Boolean(state.rawMenu);
+      state.filter = "all";
+      state.mode = "eat";
+      state.view = "board";
+      if (!keepPhoto) {
+        state.photoUrl = null;
+        state.photoName = "";
+      }
+      if (recordRecent && state.rawMenu) {
+        saveRecentScan(shopName, state.rawMenu, area);
+      }
+      render();
+      if (state.hasActiveBoard) runScan();
+    }
+
     function applyChromeLanguage() {
       const c = ui();
+      const h = hubCopy();
+      const isAr = state.targetLang.startsWith("ar_");
       const frame = $("appFrame");
       document.documentElement.dir = c.dir;
       document.documentElement.lang = c.langAttr;
@@ -2770,9 +3135,17 @@
       $("modeQuickLabel").textContent = c.modes.quick;
       $("modeExploreLabel").textContent = c.modes.explore;
       $("scanBtnLabel").textContent = c.scanBtn;
-      $("heroTitle").textContent = c.heroTitle;
-      $("heroSub").textContent = c.heroSub;
-      $("currentShopLabel").textContent = c.currentShopLabel;
+      $("hubTitle").textContent = c.heroTitle;
+      $("hubTitle").className = isAr ? "ar" : "";
+      $("hubScanLabel").textContent = h.scanCta;
+      $("hubDishInput").placeholder = h.dishPlaceholder;
+      $("hubDishSubmit").textContent = h.dishBtn;
+      $("hubQuickTitle").textContent = h.quickRow;
+      $("hubQuickTitle").className = isAr ? "row-title ar" : "row-title";
+      $("hubExploreTitle").textContent = h.exploreRow;
+      $("hubExploreTitle").className = isAr ? "row-title ar" : "row-title";
+      $("hubSampleLabel").textContent = h.samplesLabel;
+      $("hubSampleLabel").className = isAr ? "hub-section-label ar" : "hub-section-label";
       $("recentBtnLabel").textContent = c.recentBtn;
       $("recentModalTitle").textContent = c.recentTitle;
       $("recentModalHint").textContent = "";
@@ -2818,28 +3191,91 @@
       speakText(text, "ko-KR");
     }
 
-    function listenSpeech(langCode, onResult) {
+    let activeRecognition = null;
+
+    function stopActiveVoice() {
+      if (activeRecognition) {
+        const rec = activeRecognition;
+        activeRecognition = null;
+        try {
+          rec.abort();
+        } catch (_e) {}
+      }
+      state.isListening = false;
+      state.listeningTarget = "";
+    }
+
+    function listenSpeech(langCode, onResult, targetId = "") {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
         state.voiceNote = ui().voiceUnsupported;
         render();
         return;
       }
+      if (state.isListening && activeRecognition) {
+        try {
+          activeRecognition.stop();
+        } catch (_e) {
+          stopActiveVoice();
+          render();
+        }
+        return;
+      }
       const rec = new SR();
+      activeRecognition = rec;
       rec.lang = langCode;
       rec.interimResults = false;
-      state.voiceNote = "음성 듣는 중...";
+      state.isListening = true;
+      state.listeningTarget = targetId;
+      state.voiceNote = hubCopy().voiceListening;
       render();
       rec.onresult = (e) => {
-        const transcript = e.results[0][0].transcript;
+        const transcript = (e.results && e.results[0] && e.results[0][0] ? e.results[0][0].transcript : "").trim();
+        activeRecognition = null;
+        state.isListening = false;
+        state.listeningTarget = "";
         state.voiceNote = "";
-        onResult(transcript);
+        if (transcript) {
+          onResult(transcript);
+        } else {
+          state.voiceNote = hubCopy().voiceNoSpeech;
+          render();
+        }
       };
-      rec.onerror = () => {
-        state.voiceNote = ui().voiceUnsupported;
+      rec.onerror = (ev) => {
+        activeRecognition = null;
+        state.isListening = false;
+        state.listeningTarget = "";
+        const errCode = ev && ev.error ? ev.error : "";
+        if (errCode === "not-allowed" || errCode === "service-not-allowed") {
+          state.voiceNote = hubCopy().voiceDenied;
+        } else if (errCode === "no-speech") {
+          state.voiceNote = hubCopy().voiceNoSpeech;
+        } else {
+          state.voiceNote = ui().voiceUnsupported;
+        }
         render();
       };
-      rec.start();
+      rec.onend = () => {
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+        }
+        if (state.isListening) {
+          state.isListening = false;
+          state.listeningTarget = "";
+          if (state.voiceNote === hubCopy().voiceListening) state.voiceNote = "";
+          render();
+        }
+      };
+      try {
+        rec.start();
+      } catch (_err) {
+        activeRecognition = null;
+        state.isListening = false;
+        state.listeningTarget = "";
+        state.voiceNote = ui().voiceUnsupported;
+        render();
+      }
     }
 
     async function init() {
@@ -2859,16 +3295,57 @@
       const data = await res.json();
       state.boards = data.menu_boards;
       state.sampleReplies = data.merchant_sample_replies;
-      state.rawMenu = state.boards[0].raw_menu;
+      state.recentScans = loadRecentScans();
       renderScanSampleChips();
+      renderHubSampleChips();
       applyChromeLanguage();
-      await Promise.all([runScan(), loadExtensions()]);
+      await loadExtensions();
+    }
+
+    function renderHubSampleChips() {
+      const wrap = $("hubSampleChips");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      const featuredIds = ["dongmun_snack", "sunok", "woojin"];
+      const picks = featuredIds
+        .map((id) => state.boards.find((b) => b.id === id))
+        .filter(Boolean);
+      const list = picks.length ? picks : state.boards.slice(0, 3);
+      list.forEach((b) => {
+        const idx = state.boards.indexOf(b);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sample-chip";
+        btn.dir = "ltr";
+        btn.lang = "ko";
+        btn.textContent = b.shop_name;
+        btn.addEventListener("click", () => {
+          activateBoard(b.shop_name, b.raw_menu, { boardIdx: idx });
+        });
+        wrap.appendChild(btn);
+      });
     }
 
     async function loadExtensions() {
-      const res = await fetch(`/api/extensions?lang=${encodeURIComponent(apiLang())}`);
-      state.extResult = await res.json();
+      const lang = apiLang();
+      if (state.extCache[lang]) {
+        state.extResult = state.extCache[lang];
+        render();
+        return;
+      }
+      const res = await fetch(`/api/extensions?lang=${encodeURIComponent(lang)}`);
+      const data = await res.json();
+      state.extCache[lang] = data;
+      state.extResult = data;
       render();
+    }
+
+    function syncScanApplyState() {
+      const input = $("rawMenuInput");
+      const btn = $("applyScanBtn");
+      if (input && btn) {
+        btn.disabled = !input.value.trim();
+      }
     }
 
     function renderScanSampleChips() {
@@ -2881,6 +3358,7 @@
         btn.textContent = b.shop_name;
         btn.addEventListener("click", () => {
           $("rawMenuInput").value = b.raw_menu;
+          syncScanApplyState();
         });
         wrap.appendChild(btn);
       });
@@ -2938,14 +3416,17 @@
 
     function renderRecentList() {
       const c = ui();
+      const h = hubCopy();
+      const isAr = state.targetLang.startsWith("ar_");
       const list = $("recentList");
       list.innerHTML = "";
-      state.boards.forEach((b, idx) => {
+
+      const appendEntry = (b, { boardIdx = -1, isCurrent = false } = {}) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "recent-item-btn";
         btn.setAttribute("role", "listitem");
-        btn.setAttribute("aria-pressed", String(idx === state.activeBoardIdx));
+        btn.setAttribute("aria-pressed", String(isCurrent));
         const dishCount = b.raw_menu ? b.raw_menu.split("\n").filter((l) => l.trim()).length : 0;
         const info = document.createElement("span");
         info.className = "recent-item-info";
@@ -2962,30 +3443,72 @@
         info.appendChild(nameEl);
         info.appendChild(subEl);
         btn.appendChild(info);
-        if (idx === state.activeBoardIdx) {
+        if (isCurrent) {
           const badge = document.createElement("span");
           badge.className = "recent-item-badge";
           badge.textContent = c.recentActive;
           btn.appendChild(badge);
         }
         btn.addEventListener("click", () => {
-          state.activeBoardIdx = idx;
-          state.rawMenu = b.raw_menu;
-          state.filter = "all";
-          state.photoUrl = null;
-          state.view = "board";
           $("recentModal").close();
-          renderBoardView();
-          runScan();
+          activateBoard(b.shop_name, b.raw_menu, { boardIdx });
         });
         list.appendChild(btn);
+      };
+
+      if (state.recentScans.length) {
+        const recHead = document.createElement("p");
+        recHead.className = isAr ? "recent-section-title ar" : "recent-section-title";
+        recHead.textContent = h.recentSection;
+        list.appendChild(recHead);
+        state.recentScans.forEach((b) => {
+          appendEntry(b, {
+            boardIdx: -1,
+            isCurrent: state.hasActiveBoard && state.rawMenu.trim() === b.raw_menu.trim(),
+          });
+        });
+      }
+
+      const sampleHead = document.createElement("p");
+      sampleHead.className = isAr ? "recent-section-title ar" : "recent-section-title";
+      sampleHead.textContent = h.sampleSection;
+      list.appendChild(sampleHead);
+      state.boards.forEach((b, idx) => {
+        appendEntry(b, {
+          boardIdx: idx,
+          isCurrent: state.hasActiveBoard && idx === state.activeBoardIdx,
+        });
       });
     }
 
     function renderBoardView() {
       const c = ui();
-      const activeBoard = state.boards[state.activeBoardIdx];
-      $("currentShopName").textContent = activeBoard ? activeBoard.shop_name : "";
+      const h = hubCopy();
+      const isAr = state.targetLang.startsWith("ar_");
+      const hub = $("boardEmptyHub");
+      const activeWrap = $("boardActiveWrap");
+
+      if (!state.hasActiveBoard) {
+        hub.hidden = false;
+        activeWrap.hidden = true;
+        const recentRowBtn = $("hubRecentRowBtn");
+        if (recentRowBtn) {
+          recentRowBtn.hidden = state.recentScans.length === 0;
+          if (state.recentScans.length) {
+            const titleEl = $("hubRecentRowTitle");
+            titleEl.textContent = `${h.recentRow} (${state.recentScans.length})`;
+            titleEl.className = isAr ? "row-title ar" : "row-title";
+          }
+        }
+        renderRecentList();
+        return;
+      }
+
+      hub.hidden = true;
+      activeWrap.hidden = false;
+
+      const activeBoard = state.activeBoardIdx >= 0 ? state.boards[state.activeBoardIdx] : null;
+      $("currentShopName").textContent = state.activeShopName || (activeBoard ? activeBoard.shop_name : "");
       renderRecentList();
 
       const pWrap = $("photoPreview");
@@ -3047,17 +3570,17 @@
           const summaryText = state.targetLang === "ko" ? item.standard_ko : item.localized_summary;
           btn.innerHTML = `
             <div class="row-main">
-              <span class="status-dot ${item.traffic_light}"></span>
+              <span class="status-dot ${escHtml(item.traffic_light)}"></span>
               <div class="row-copy">
                 <div class="row-title">
-                  <span>${item.menu_name}</span>
-                  <span class="row-price">${item.price}</span>
+                  <span>${escHtml(item.menu_name)}</span>
+                  <span class="row-price">${escHtml(item.price)}</span>
                 </div>
-                <div class="row-summary ${state.targetLang.startsWith("ar_") ? "ar" : ""}">${summaryText}</div>
+                <div class="row-summary ${state.targetLang.startsWith("ar_") ? "ar" : ""}">${escHtml(summaryText)}</div>
               </div>
             </div>
             <div class="row-right">
-              <span class="badge ${item.traffic_light}">${c.status[item.traffic_light]}</span>
+              <span class="badge ${escHtml(item.traffic_light)}">${escHtml(c.status[item.traffic_light])}</span>
               <svg class="chev chev-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
             </div>
           `;
@@ -3091,12 +3614,13 @@
         <div class="quick-custom-box">
           <label class="quick-custom-label ${isAr ? "ar" : ""}" for="quickAskInput">${c.quickCustomLabel}</label>
           <div class="ask-row">
-            <button type="button" class="voice-btn" id="quickVoiceBtn" aria-label="Voice input">
+            <button type="button" class="voice-btn" id="quickVoiceBtn" aria-label="Voice input" aria-pressed="${String(state.isListening && state.listeningTarget === "quickVoiceBtn")}">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
             </button>
             <input class="text-input" id="quickAskInput" type="text" placeholder="${c.askPlaceholder}" />
             <button type="button" class="action-btn" id="quickAskBtn">${c.askSend}</button>
           </div>
+          <p class="status-feedback">${escHtml(state.voiceNote)}</p>
           <div id="quickResultSlot"></div>
         </div>
       `;
@@ -3144,16 +3668,22 @@
           "quick"
         );
       };
-      view.querySelector("#quickVoiceBtn").addEventListener("click", () => listenSpeech(speechLangCode(), askNow));
+      view.querySelector("#quickVoiceBtn").addEventListener("click", () => listenSpeech(speechLangCode(), askNow, "quickVoiceBtn"));
       view.querySelector("#quickAskBtn").addEventListener("click", () => askNow(qInput.value));
+      qInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          askNow(qInput.value);
+        }
+      });
 
       const rSlot = view.querySelector("#quickResultSlot");
       if (state.quickResult) {
         const res = state.quickResult;
         rSlot.innerHTML = `
-          <div class="result-banner ${res.updated_traffic_light}">
-            <p class="result-banner-main ${isAr ? "ar" : ""}" dir="${c.dir}" lang="${c.langAttr}">${res.tourist_reply}</p>
-            <p class="result-banner-sub"><bdi dir="${c.dir}">${c.decodedLabel}</bdi>: <bdi dir="ltr" lang="ko">${res.decoded_korean}</bdi></p>
+          <div class="result-banner ${escHtml(res.updated_traffic_light)}">
+            <p class="result-banner-main ${isAr ? "ar" : ""}" dir="${c.dir}" lang="${c.langAttr}">${escHtml(res.tourist_reply)}</p>
+            <p class="result-banner-sub"><bdi dir="${c.dir}">${escHtml(c.decodedLabel)}</bdi>: <bdi dir="ltr" lang="ko">${escHtml(res.decoded_korean)}</bdi></p>
           </div>
         `;
         if (res.literal_translation) {
@@ -3195,6 +3725,71 @@
       tipEl.textContent = sp.tip;
       body.appendChild(tipEl);
 
+      if (sp.details && typeof sp.details === "object") {
+        const detailLabelsByLang = {
+          ko: {
+            address: "주소",
+            hours: "운영시간",
+            parking_transit: "주차 · 교통",
+            zones: "게이트 · 구역",
+            specialties: "대표 특산물",
+            muslim_note: "무슬림 방문 팁",
+          },
+          en: {
+            address: "Address",
+            hours: "Hours",
+            parking_transit: "Parking & Transit",
+            zones: "Gates & Zones",
+            specialties: "Specialties",
+            muslim_note: "Muslim Visitor Note",
+          },
+          ar: {
+            address: "العنوان",
+            hours: "ساعات العمل",
+            parking_transit: "المواقف والمواصلات",
+            zones: "البوابات والأقسام",
+            specialties: "أبرز المنتجات",
+            muslim_note: "ملاحظة للزوار المسلمين",
+          },
+          id: {
+            address: "Alamat",
+            hours: "Jam Buka",
+            parking_transit: "Parkir & Transportasi",
+            zones: "Gerbang & Zona",
+            specialties: "Khas Pasar",
+            muslim_note: "Catatan Wisatawan Muslim",
+          },
+          ms: {
+            address: "Alamat",
+            hours: "Waktu Operasi",
+            parking_transit: "Parkir & Pengangkutan",
+            zones: "Pintu & Zon",
+            specialties: "Keistimewaan",
+            muslim_note: "Nota Pelawat Muslim",
+          },
+        };
+        const labelKey = isAr ? "ar" : (detailLabelsByLang[state.targetLang] ? state.targetLang : "en");
+        const labels = detailLabelsByLang[labelKey];
+        const facts = document.createElement("dl");
+        facts.className = "market-facts";
+        ["address", "hours", "parking_transit", "zones", "specialties", "muslim_note"].forEach((field) => {
+          const val = sp.details[field];
+          if (!val) return;
+          const row = document.createElement("div");
+          row.className = "market-fact-row";
+          const dt = document.createElement("dt");
+          dt.className = isAr ? "market-fact-label ar" : "market-fact-label";
+          dt.textContent = labels[field];
+          const dd = document.createElement("dd");
+          dd.className = (field === "muslim_note" ? "market-fact-note" : "market-fact-value") + (isAr ? " ar" : "");
+          dd.textContent = val;
+          row.appendChild(dt);
+          row.appendChild(dd);
+          facts.appendChild(row);
+        });
+        if (facts.children.length) body.appendChild(facts);
+      }
+
       const vendors =
         Array.isArray(sp.curated_vendors) && sp.curated_vendors.length
           ? sp.curated_vendors
@@ -3228,12 +3823,12 @@
           head.appendChild(tagEl);
           vCard.appendChild(head);
 
-          if (v.area) {
+          if (v.area || v.hours) {
             const areaEl = document.createElement("p");
             areaEl.className = "vendor-area";
             areaEl.dir = "ltr";
             areaEl.lang = "ko";
-            areaEl.textContent = v.area;
+            areaEl.textContent = [v.area, v.hours].filter(Boolean).join(" · ");
             vCard.appendChild(areaEl);
           }
 
@@ -3358,12 +3953,12 @@
       }
       hero.appendChild(heroTop);
 
-      if (vendor.area) {
+      if (vendor.area || vendor.hours) {
         const areaEl = document.createElement("p");
         areaEl.className = "vendor-hero-area";
         areaEl.dir = "ltr";
         areaEl.lang = "ko";
-        areaEl.textContent = vendor.area;
+        areaEl.textContent = [vendor.area, vendor.hours].filter(Boolean).join(" · ");
         hero.appendChild(areaEl);
       }
 
@@ -3496,6 +4091,8 @@
           const img = document.createElement("img");
           img.src = dish.image_url;
           img.alt = dish.menu_name;
+          img.width = 88;
+          img.height = 88;
           img.loading = "lazy";
           img.decoding = "async";
           thumb.appendChild(img);
@@ -3541,11 +4138,15 @@
         oneLiner.textContent = extractFirstSentence(sp.story);
         card.appendChild(oneLiner);
 
+        const vendorCount =
+          Array.isArray(sp.curated_vendors) && sp.curated_vendors.length
+            ? sp.curated_vendors.length
+            : (Array.isArray(sp.recommended_vendors) ? sp.recommended_vendors.length : 0);
         const openBtn = document.createElement("button");
         openBtn.type = "button";
         openBtn.className = isAr ? "explore-open-btn ar" : "explore-open-btn";
         openBtn.dataset.spotId = sp.id;
-        openBtn.textContent = c.exploreOpenBtn;
+        openBtn.textContent = vendorCount ? hubCopy().placesCount(vendorCount) : c.exploreOpenBtn;
         openBtn.addEventListener("click", () => openExploreModal(sp));
         card.appendChild(openBtn);
 
@@ -3684,11 +4285,11 @@
       const summaryCopy = state.targetLang === "ko" ? item.standard_ko : item.localized_summary;
       sheet.innerHTML = `
         <div class="detail-head">
-          <h2>${item.menu_name}</h2>
-          <p class="detail-sub">${item.standard_ko} ${item.price}</p>
+          <h2>${escHtml(item.menu_name)}</h2>
+          <p class="detail-sub">${escHtml(item.standard_ko)} ${escHtml(item.price)}</p>
         </div>
-        <p class="detail-summary ${isAr ? "ar" : ""}" dir="${c.dir}" lang="${c.langAttr}">${summaryCopy}</p>
-        <div class="trap-note">${item.mistranslation_trap}</div>
+        <p class="detail-summary ${isAr ? "ar" : ""}" dir="${c.dir}" lang="${c.langAttr}">${escHtml(summaryCopy)}</p>
+        <div class="trap-note">${escHtml(item.mistranslation_trap)}</div>
       `;
 
       // Red dishes immediately guide to safer alternatives
@@ -3718,10 +4319,10 @@
             ab.className = "alt-btn";
             ab.innerHTML = `
               <div>
-                <strong>${alt.menu_name}</strong>
-                <small>${alt.standard_ko}</small>
+                <strong>${escHtml(alt.menu_name)}</strong>
+                <small>${escHtml(alt.standard_ko)}</small>
               </div>
-              <span class="badge ${alt.traffic_light}">${c.status[alt.traffic_light]}</span>
+              <span class="badge ${escHtml(alt.traffic_light)}">${escHtml(c.status[alt.traffic_light])}</span>
             `;
             ab.addEventListener("click", () => {
               state.selectedIndex = alt.index;
@@ -3745,7 +4346,7 @@
       if (qList.length) {
         const qSec = document.createElement("div");
         qSec.className = "divider-sec";
-        qSec.innerHTML = `<h3 class="sec-title">${c.askTitle}</h3><div class="q-list" id="qListWrap"></div><div class="ask-row"><button type="button" class="voice-btn" id="touristVoiceBtn" aria-label="Tourist voice input"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button><input class="text-input" id="touristAskInput" type="text" placeholder="${c.askPlaceholder}" /><button type="button" class="action-btn" id="touristAskBtn">${c.askSend}</button></div>`;
+        qSec.innerHTML = `<h3 class="sec-title">${c.askTitle}</h3><div class="q-list" id="qListWrap"></div><div class="ask-row"><button type="button" class="voice-btn" id="touristVoiceBtn" aria-label="Tourist voice input" aria-pressed="${String(state.isListening && state.listeningTarget === "touristVoiceBtn")}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button><input class="text-input" id="touristAskInput" type="text" placeholder="${c.askPlaceholder}" /><button type="button" class="action-btn" id="touristAskBtn">${c.askSend}</button></div>`;
         sheet.appendChild(qSec);
 
         const qWrap = qSec.querySelector("#qListWrap");
@@ -3757,7 +4358,7 @@
           qb.lang = c.langAttr;
           qb.setAttribute("aria-pressed", String(qNow.merchant_korean === q.merchant_korean));
           const displayQ = state.targetLang === "ko" ? q.merchant_korean : q.tourist_text;
-          qb.innerHTML = `<span>${displayQ}</span><svg class="chev chev-flip" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+          qb.innerHTML = `<span>${escHtml(displayQ)}</span><svg class="chev chev-flip" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>`;
           qb.addEventListener("click", () => {
             state.activeQObj = q;
             renderDetail();
@@ -3765,8 +4366,14 @@
           qWrap.appendChild(qb);
         });
         const tIn = qSec.querySelector("#touristAskInput");
-        qSec.querySelector("#touristVoiceBtn").addEventListener("click", () => listenSpeech(speechLangCode(), askCustomQuestion));
+        qSec.querySelector("#touristVoiceBtn").addEventListener("click", () => listenSpeech(speechLangCode(), askCustomQuestion, "touristVoiceBtn"));
         qSec.querySelector("#touristAskBtn").addEventListener("click", () => askCustomQuestion(tIn.value));
+        tIn.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            askCustomQuestion(tIn.value);
+          }
+        });
       }
 
       // Merchant Show Card (always dir="ltr" lang="ko")
@@ -3786,8 +4393,8 @@
               </button>
             </div>
           </div>
-          <p class="merchant-question">${primaryQ}</p>
-          <p class="merchant-alt">${altQ}</p>
+          <p class="merchant-question">${escHtml(primaryQ)}</p>
+          <p class="merchant-alt">${escHtml(altQ)}</p>
           <div class="merchant-cta-row">
             <button type="button" class="expand-btn" id="expandMerchantBtn">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
@@ -3826,7 +4433,7 @@
           <div class="dialect-body">
             <div class="sample-chips" id="merchantSampleChips"></div>
             <div class="ask-row" dir="ltr">
-              <button type="button" class="voice-btn" id="voiceReplyBtn" aria-label="Jeju voice input">
+              <button type="button" class="voice-btn" id="voiceReplyBtn" aria-label="Jeju voice input" aria-pressed="${String(state.sttStatus === "recording" || (state.isListening && state.listeningTarget === "voiceReplyBtn"))}">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
               </button>
               <input class="text-input" id="jejuReplyInput" type="text" lang="ko" placeholder="${c.jejuPlaceholder}" />
@@ -3840,7 +4447,7 @@
               <span class="engine-meta" id="sttStatusText"></span>
               <button type="button" class="engine-btn" id="loadSttBtn"></button>
             </div>
-            <p class="status-feedback">${state.voiceNote}</p>
+            <p class="status-feedback">${escHtml(state.voiceNote)}</p>
           </div>
         </details>
       `;
@@ -3923,11 +4530,17 @@
         if (state.sttStatus === "ready" || state.sttStatus === "recording") {
           whisperEngine.toggleRecord(sendMerchantReply);
         } else {
-          listenSpeech("ko-KR", sendMerchantReply);
+          listenSpeech("ko-KR", sendMerchantReply, "voiceReplyBtn");
         }
       });
       const jIn = rSec.querySelector("#jejuReplyInput");
       rSec.querySelector("#decodeReplyBtn").addEventListener("click", () => sendMerchantReply(jIn.value));
+      jIn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          sendMerchantReply(jIn.value);
+        }
+      });
 
       const result = state.merchantResultByIdx[state.selectedIndex];
       if (result) {
@@ -3937,11 +4550,11 @@
           ? "Qwen3-0.6B"
           : (src.includes("qwen3") ? "Qwen3-0.6B" : c.engineFallback);
         slot.innerHTML = `
-          <div class="result-banner ${result.updated_traffic_light}">
-            <p class="result-banner-main ${isAr ? "ar" : ""}" dir="${lang.dir}" lang="${lang.lang_attr}">${result.tourist_reply}</p>
-            <p class="result-banner-sub"><bdi dir="${c.dir}">${c.decodedLabel}</bdi>: <bdi dir="ltr" lang="ko">${result.decoded_korean}</bdi> <bdi dir="${c.dir}">(${srcTag})</bdi></p>
+          <div class="result-banner ${escHtml(result.updated_traffic_light)}">
+            <p class="result-banner-main ${isAr ? "ar" : ""}" dir="${lang.dir}" lang="${lang.lang_attr}">${escHtml(result.tourist_reply)}</p>
+            <p class="result-banner-sub"><bdi dir="${c.dir}">${escHtml(c.decodedLabel)}</bdi>: <bdi dir="ltr" lang="ko">${escHtml(result.decoded_korean)}</bdi> <bdi dir="${c.dir}">(${escHtml(srcTag)})</bdi></p>
             <div class="result-actions">
-              <button type="button" class="ghost-btn" id="speakResultTouristBtn">${c.speak}</button>
+              <button type="button" class="ghost-btn" id="speakResultTouristBtn">${escHtml(c.speak)}</button>
             </div>
           </div>
         `;
@@ -3990,9 +4603,19 @@
       if (e.target === exploreModal) exploreModal.close();
     });
 
+    function closeAllModals() {
+      stopActiveVoice();
+      ["merchantModal", "exploreModal", "recentModal", "scanModal"].forEach((id) => {
+        const el = $(id);
+        if (el && el.open) el.close();
+      });
+    }
+
     document.querySelectorAll("[data-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        closeAllModals();
         state.mode = btn.dataset.mode;
+        state.voiceNote = "";
         if (state.mode === "eat") state.view = "board";
         if (state.mode === "explore") state.exploreSubView = "spots";
         render();
@@ -4001,35 +4624,71 @@
     });
 
     const scanModal = $("scanModal");
-    $("openScanBtn").addEventListener("click", () => {
-      $("rawMenuInput").value = state.rawMenu;
+    function openScanDialog(prefillCurrent = false) {
+      $("rawMenuInput").value = prefillCurrent && state.hasActiveBoard ? state.rawMenu : "";
+      $("scanModalHint").textContent = "";
+      syncScanApplyState();
       scanModal.showModal();
+    }
+    $("rawMenuInput").addEventListener("input", syncScanApplyState);
+    $("openScanBtn").addEventListener("click", () => openScanDialog(true));
+    $("hubScanBtn").addEventListener("click", () => openScanDialog(false));
+    $("hubQuickForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = $("hubDishInput").value.trim();
+      if (!q) return;
+      $("hubDishInput").value = "";
+      activateBoard(q, q, { recordRecent: true });
     });
+      $("hubToQuickBtn").addEventListener("click", () => {
+        stopActiveVoice();
+        state.voiceNote = "";
+        state.mode = "quick";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      $("hubToExploreBtn").addEventListener("click", () => {
+        stopActiveVoice();
+        state.voiceNote = "";
+        state.mode = "explore";
+        state.exploreSubView = "spots";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      $("hubRecentRowBtn").addEventListener("click", () => {
+        renderRecentList();
+        recentModal.showModal();
+      });
+      $("backToHubBtn").addEventListener("click", () => {
+        stopActiveVoice();
+        state.voiceNote = "";
+        state.hasActiveBoard = false;
+        state.activeBoardIdx = -1;
+        state.view = "board";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     $("closeScanModal").addEventListener("click", () => scanModal.close());
     $("cancelScanBtn").addEventListener("click", () => scanModal.close());
     $("applyScanBtn").addEventListener("click", () => {
-      const scanned = $("rawMenuInput").value.trim() || state.rawMenu;
-      state.rawMenu = scanned;
+      const scanned = $("rawMenuInput").value.trim();
+      if (!scanned) return;
       const existingIdx = state.boards.findIndex((b) => b.raw_menu.trim() === scanned);
-      if (existingIdx >= 0) {
-        state.activeBoardIdx = existingIdx;
-      } else {
-        const firstLine = (scanned.split("\n").find((l) => l.trim()) || "직접 스캔한 식당").replace(/\s*\d[\d,]*\s*원?$/, "").trim();
-        const label = state.photoName ? state.photoName.replace(/\.[^.]+$/, "") : firstLine;
-        state.boards.unshift({
-          id: `recent_${Date.now()}`,
-          shop_name: label,
-          area: "최근 스캔",
-          raw_menu: scanned,
-        });
-        state.activeBoardIdx = 0;
-        renderScanSampleChips();
-      }
-      state.filter = "all";
-      state.mode = "eat";
-      state.view = "board";
       scanModal.close();
-      runScan();
+      if (existingIdx >= 0) {
+        const b = state.boards[existingIdx];
+        activateBoard(b.shop_name, b.raw_menu, { boardIdx: existingIdx, keepPhoto: Boolean(state.photoUrl) });
+      } else {
+        const firstLine = (scanned.split("\n").find((l) => l.trim()) || "직접 스캔한 식당")
+          .replace(/\s*\d[\d,]*\s*원?$/, "")
+          .trim();
+        const label = state.photoName ? state.photoName.replace(/\.[^.]+$/, "") : firstLine;
+        activateBoard(label, scanned, {
+          boardIdx: -1,
+          keepPhoto: Boolean(state.photoUrl),
+          recordRecent: true,
+        });
+      }
     });
     async function compressImageToDataUrl(file, maxDim = 1280) {
       return new Promise((resolve, reject) => {
@@ -4089,13 +4748,16 @@
         if (res.ok && data.ok && data.raw_menu) {
           $("rawMenuInput").value = data.raw_menu;
           hintEl.textContent = c.ocrDone;
+          syncScanApplyState();
+          applyBtn.focus();
         } else {
           hintEl.textContent = c.ocrFallback;
         }
       } catch (_err) {
         hintEl.textContent = c.ocrFallback;
       } finally {
-        applyBtn.disabled = false;
+        syncScanApplyState();
+        e.target.value = "";
       }
     });
 

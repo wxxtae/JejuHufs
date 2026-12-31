@@ -1,7 +1,8 @@
-const CACHE_NAME = "rafiq-jeju-v1";
+const CACHE_NAME = "rafiq-jeju-v2";
 const APP_SHELL = [
   "/",
   "/tokens.css",
+  "/assets/rafiq-icon.webp",
   "/assets/hareubang.svg",
   "/manifest.webmanifest",
 ];
@@ -27,7 +28,9 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/")) {
+
+  const isNav = request.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html");
+  if (isNav || url.pathname.startsWith("/api/")) {
     event.respondWith(
       fetch(request)
         .then((resp) => {
@@ -41,6 +44,7 @@ self.addEventListener("fetch", (event) => {
     );
     return;
   }
+
   event.respondWith(
     caches.match(request).then((cached) => {
       const network = fetch(request)

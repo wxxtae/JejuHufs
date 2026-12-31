@@ -14,7 +14,7 @@ from jejuhufs.domain.halal_kb import LANG_PROFILES, evaluate_menu_input
 
 class TestHalalGuardrail(unittest.TestCase):
     def test_hidden_pork_always_red(self) -> None:
-        for text in ("제주 몸국", "고사리육개장", "전통 수애국", "돗고기 수육"):
+        for text in ("제주 몸국", "고사리육개장", "전통 수애국", "돗고기 수육", "땅콩만두"):
             for strictness in ("strict", "standard", "flexible"):
                 res = evaluate_menu_input(text, strictness=strictness, target_lang="ar_gulf")
                 self.assertEqual(res["traffic_light"], "red", f"Expected red for {text} ({strictness})")
@@ -231,7 +231,7 @@ class TestHalalGuardrail(unittest.TestCase):
         for lang in ("ar_gulf", "ar_egypt", "ar_levant", "id", "ms", "en", "ko"):
             ext = get_rafiq_extensions(lang)
             self.assertEqual(len(ext["shopping"]), 4)
-            self.assertEqual(len(ext["explore"]), 3)
+            self.assertEqual(len(ext["explore"]), 4)
             self.assertTrue(ext["halal_claim_blocked"])
             for s in ext["shopping"]:
                 self.assertNotIn("حلال", s["summary"])
@@ -301,7 +301,7 @@ class TestHalalGuardrail(unittest.TestCase):
         ext = get_rafiq_extensions("ar_msa")
         self.assertEqual(ext["target_lang"]["code"], "ar_msa")
         self.assertEqual(len(ext["shopping"]), 4)
-        self.assertEqual(len(ext["explore"]), 3)
+        self.assertEqual(len(ext["explore"]), 4)
         for s in ext["shopping"]:
             self.assertNotIn("حلال", s["summary"])
         for sp in ext["explore"]:
@@ -372,13 +372,38 @@ class TestHalalGuardrail(unittest.TestCase):
         )
 
         static_dir = Path(__file__).resolve().parents[1] / "src" / "jejuhufs" / "web" / "static"
-        expected_ids = {"asalam", "dongmun_snack", "sunok", "olle_galchi", "wardah", "bagdad", "uribong"}
+        expected_ids = {
+            "asalam",
+            "dongmun_jerahon",
+            "dongmun_bingtteok",
+            "dongmun_woori",
+            "dongmun_chakan",
+            "dongmun_gyulmedal",
+            "dongmun_snack",
+            "olle_halmeoni",
+            "olle_guksu",
+            "olle_woojung",
+            "olle_hoseong",
+            "sunok",
+            "olle_galchi",
+            "wardah",
+            "bagdad",
+            "uribong",
+        }
+        expected_active_explore_ids = expected_ids - {"dongmun_snack"}
         self.assertEqual(set(CURATED_EXPLORE_VENDORS.keys()), expected_ids)
 
         for lang in ("ar_msa", "ar_gulf", "ar_egypt", "ar_levant", "id", "ms", "en", "ko"):
             explore = get_rafiq_extensions(lang)["explore"]
+            self.assertEqual([sp["id"] for sp in explore[:2]], ["dongmun_market", "olle_market"])
             seen_ids: set[str] = set()
             for sp in explore:
+                if sp["id"] in ("dongmun_market", "olle_market"):
+                    details = sp.get("details")
+                    self.assertIsInstance(details, dict, f"Missing market details for {sp['id']} ({lang})")
+                    for field in ("address", "hours", "parking_transit", "zones", "specialties", "muslim_note"):
+                        self.assertTrue(details.get(field), f"Missing {field} for {sp['id']} ({lang})")
+                        self.assertNotIn("حلال", details[field])
                 curated = sp.get("curated_vendors", [])
                 self.assertTrue(curated, f"Missing curated_vendors for {sp['id']} ({lang})")
                 for v in curated:
@@ -386,7 +411,7 @@ class TestHalalGuardrail(unittest.TestCase):
                     self.assertNotIn("حلال", v["tag"])
                     self.assertNotIn("حلال", v["pitch"])
                     self.assertNotIn("حلال", v["reference_label"])
-            self.assertEqual(seen_ids, expected_ids)
+            self.assertEqual(seen_ids, expected_active_explore_ids)
 
         for vid in expected_ids:
             guide = get_vendor_menu_guide(vid, target_lang="ar_gulf")
@@ -439,6 +464,53 @@ class TestHalalGuardrail(unittest.TestCase):
         self.assertIsNotNone(m_res["literal_translation"])
         self.assertNotIn("حلال", m_res["literal_translation"])
         self.assertTrue(m_res["halal_claim_blocked"])
+
+    def test_ocr_menu_image_validation_errors(self) -> None:
+        from http import HTTPStatus
+
+        from jejuhufs.web.demo_server import ocr_menu_image
+
+        body, status = ocr_menu_image("https://example.com/not-data-url.png", api_key="test-key")
+        self.assertEqual(status, HTTPStatus.BAD_REQUEST)
+        self.assertEqual(body["code"], "INVALID_IMAGE")
+
+        huge = "data:image/jpeg;base64," + ("A" * 4_000_050)
+        body2, status2 = ocr_menu_image(huge, api_key="test-key")
+        self.assertEqual(status2, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
+        self.assertEqual(body2["code"], "IMAGE_TOO_LARGE")
+
+    def test_demo_server_gzip_and_cache_headers(self) -> None:
+        import gzip
+        import threading
+        from http.server import ThreadingHTTPServer
+        from urllib.request import Request, urlopen
+
+        from jejuhufs.web.demo_server import OptionalMLXTranslator, make_handler
+
+        handler_cls = make_handler(OptionalMLXTranslator(None))
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), handler_cls)
+        port = srv.server_address[1]
+        t = threading.Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        try:
+            req_gz = Request(f"http://127.0.0.1:{port}/", headers={"Accept-Encoding": "gzip"})
+            with urlopen(req_gz, timeout=5) as resp:
+                self.assertEqual(resp.headers.get("Content-Encoding"), "gzip")
+                self.assertEqual(resp.headers.get("Cache-Control"), "no-cache")
+                html = gzip.decompress(resp.read()).decode("utf-8")
+                self.assertIn("RAFIQ", html)
+
+            req_plain = Request(f"http://127.0.0.1:{port}/")
+            with urlopen(req_plain, timeout=5) as resp:
+                self.assertIsNone(resp.headers.get("Content-Encoding"))
+                self.assertIn("RAFIQ", resp.read().decode("utf-8"))
+
+            for asset_path in ("/tokens.css", "/assets/foods/bingtteok.webp"):
+                with urlopen(f"http://127.0.0.1:{port}{asset_path}", timeout=5) as resp:
+                    self.assertIn("public, max-age=86400", resp.headers.get("Cache-Control", ""))
+        finally:
+            srv.shutdown()
+            srv.server_close()
 
 
 if __name__ == "__main__":
