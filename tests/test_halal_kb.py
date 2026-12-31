@@ -402,6 +402,44 @@ class TestHalalGuardrail(unittest.TestCase):
                 self.assertNotIn("حلال", dish["food_intro"])
                 self.assertNotIn("حلال", dish["localized_summary"])
 
+    def test_scan_menu_board_uses_jeju_model_for_unmatched_pork_item(self) -> None:
+        from jejuhufs.domain.dialogue_engine import scan_menu_board
+
+        res = scan_menu_board(
+            raw_menu_text="돗궤기 특선 15,000",
+            target_lang="ar_gulf",
+            translator_fn=lambda _t: ("돼지고기 특선", "remote_qwen3_0.6b"),
+        )
+        self.assertEqual(len(res["items"]), 1)
+        item = res["items"][0]
+        self.assertEqual(item["traffic_light"], "red")
+        self.assertEqual(item["translation_source"], "remote_qwen3_0.6b")
+        self.assertIn("돼지고기", item["standard_ko"])
+
+    def test_dialogue_free_translator_and_halal_overclaim_scrub(self) -> None:
+        from jejuhufs.domain.dialogue_engine import translate_dialogue_turn
+
+        t_res = translate_dialogue_turn(
+            speaker="tourist",
+            text="ممكن صحن إضافي للطفل؟",
+            target_lang="ar_gulf",
+            free_translator_fn=lambda _txt, _src, _tgt: "아이용 앞접시 하나 주실 수 있나요?",
+        )
+        self.assertTrue(t_res["free_translation_used"])
+        self.assertEqual(t_res["merchant_korean"], "아이용 앞접시 하나 주실 수 있나요?")
+
+        m_res = translate_dialogue_turn(
+            speaker="merchant",
+            text="멸치로만 국물 낸 거우다.",
+            target_lang="ar_gulf",
+            model_translation="멸치로만 국물 낸 겁니다.",
+            translation_source="remote_qwen3_0.6b",
+            free_translator_fn=lambda _txt, _src, _tgt: "هذا المرق من الأنشوجة فقط وهو حلال",
+        )
+        self.assertIsNotNone(m_res["literal_translation"])
+        self.assertNotIn("حلال", m_res["literal_translation"])
+        self.assertTrue(m_res["halal_claim_blocked"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -136,7 +136,7 @@ license: apache-2.0
 
 # {repo_id}
 
-Fine-tuned `Qwen/Qwen3-0.6B` Jeju dialect -> Standard Korean translator (`chrF++ 85.79` on speaker-disjoint sealed test set), quantized to 4-bit ONNX (`onnx/model_q4f16.onnx`) for `$0` in-browser on-device inference via Transformers.js.
+Fine-tuned `Qwen/Qwen3-0.6B` Jeju dialect -> Standard Korean translator (`v2.1-food`: food/halal held-out `chrF++ 83.50`, sealed general `chrF++ 84.23`), quantized to 4-bit ONNX (`onnx/model_q4f16.onnx`) for `$0` in-browser on-device inference via Transformers.js.
 """,
         encoding="utf-8",
     )
@@ -145,7 +145,7 @@ Fine-tuned `Qwen/Qwen3-0.6B` Jeju dialect -> Standard Korean translator (`chrF++
         folder_path=str(onnx_root),
         repo_id=repo_id,
         repo_type="model",
-        commit_message="Upload Qwen3-0.6B Jeju LoRA v1 4-bit ONNX (q4f16) for Transformers.js",
+        commit_message="Upload Qwen3-0.6B Jeju LoRA v2.1-food 4-bit ONNX (q4f16) for Transformers.js",
     )
     print(f"[4/4] Uploaded successfully: https://huggingface.co/{repo_id}", flush=True)
     return repo_id
@@ -154,12 +154,24 @@ Fine-tuned `Qwen/Qwen3-0.6B` Jeju dialect -> Standard Korean translator (`chrF++
 def main() -> None:
     parser = argparse.ArgumentParser(description="Export Qwen3-0.6B Jeju LoRA to 4-bit ONNX (q4f16)")
     parser.add_argument("--repo-name", default="jejuhufs-qwen3-0.6b-onnx")
+    parser.add_argument(
+        "--adapter-dir",
+        type=Path,
+        default=None,
+        help="Path to PEFT adapter directory (default: outputs/qwen3-0.6b-jeju-lora-v2_1-food/final_adapter)",
+    )
+    parser.add_argument(
+        "--onnx-root",
+        type=Path,
+        default=None,
+        help="Output directory for ONNX repo (default: outputs/qwen3-0.6b-jeju-onnx-v2_1-food)",
+    )
     parser.add_argument("--upload", action="store_true")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parents[1]
-    adapter_dir = root / "outputs" / "qwen3-0.6b-jeju-lora" / "final_adapter"
-    onnx_root = root / "outputs" / "qwen3-0.6b-jeju-onnx"
+    adapter_dir = args.adapter_dir or (root / "outputs" / "qwen3-0.6b-jeju-lora-v2_1-food" / "final_adapter")
+    onnx_root = args.onnx_root or (root / "outputs" / "qwen3-0.6b-jeju-onnx-v2_1-food")
 
     raw_or_q4 = merge_and_export_onnx(adapter_dir, onnx_root)
     if raw_or_q4.name != "model_q4f16.onnx":

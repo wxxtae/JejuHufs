@@ -843,15 +843,16 @@ def evaluate_menu_input(
     answers = kitchen_answers or {}
     lang_profile = LANG_PROFILES[target_lang]
     cleaned = text.strip()
+    search_text = f"{cleaned} {model_translation}".strip() if model_translation else cleaned
 
     matched_entries: list[JejuFoodEntry] = []
     for entry in JEJU_FOOD_ITEMS:
-        if any(alias in cleaned for alias in entry.aliases):
+        if any(alias in search_text for alias in entry.aliases):
             matched_entries.append(entry)
 
     detected_processed: list[dict[str, str]] = []
     for kw, (risk_type, desc) in PROCESSED_RISK_KEYWORDS.items():
-        if kw in cleaned:
+        if kw in search_text:
             detected_processed.append({"keyword": kw, "risk_type": risk_type, "note": desc})
 
     # Determine base traffic light & questions

@@ -350,6 +350,75 @@ def ocr_menu_image(
         )
 
 
+_LANG_NAMES_FOR_TRANSLATION: dict[str, str] = {
+    "ar_gulf": "Gulf Arabic (Khaleeji colloquial Ammiya)",
+    "ar_egypt": "Egyptian Arabic (Masri colloquial Ammiya)",
+    "ar_levant": "Levantine Arabic (Shami colloquial Ammiya)",
+    "ar_msa": "Modern Standard Arabic (Fusha)",
+    "id": "Indonesian (Bahasa Indonesia)",
+    "ms": "Malay (Bahasa Melayu)",
+    "en": "English",
+    "ko": "polite Korean",
+}
+
+
+def translate_text_opengateway(
+    text: str,
+    source_lang: str,
+    target_lang: str,
+    *,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model: str | None = None,
+    timeout_sec: float = 10.0,
+) -> str | None:
+    """Translate free-form restaurant dialogue via OpenGateway ($0 key-gated, graceful None fallback)."""
+    key = (api_key or os.environ.get("OPENGATEWAY_API_KEY") or os.environ.get("VISION_API_KEY") or "").strip()
+    if not key or not text.strip():
+        return None
+    endpoint_base = (base_url or os.environ.get("OPENGATEWAY_BASE_URL") or DEFAULT_OPENGATEWAY_BASE_URL).rstrip("/")
+    target_model = (
+        model
+        or os.environ.get("OPENGATEWAY_TRANSLATE_MODEL")
+        or os.environ.get("OPENGATEWAY_OCR_MODEL")
+        or DEFAULT_OPENGATEWAY_OCR_MODEL
+    ).strip()
+    src_label = _LANG_NAMES_FOR_TRANSLATION.get(source_lang, source_lang)
+    tgt_label = _LANG_NAMES_FOR_TRANSLATION.get(target_lang, target_lang)
+    prompt = (
+        f"Translate the following restaurant sentence from {src_label} to natural {tgt_label}. "
+        "Output ONLY the translated sentence with no quotes, markdown, or explanations. "
+        "Never add or claim 'halal' or 'حلال' unless explicitly certified."
+    )
+    payload = {
+        "model": target_model,
+        "messages": [
+            {"role": "system", "content": prompt},
+            {"role": "user", "content": text.strip()},
+        ],
+        "temperature": 0.0,
+        "max_tokens": 256,
+    }
+    req = Request(
+        f"{endpoint_base}/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+        method="POST",
+    )
+    try:
+        with urlopen(req, timeout=timeout_sec) as resp:
+            if resp.status != 200:
+                return None
+            data = json.loads(resp.read().decode("utf-8"))
+        choices = data.get("choices") or []
+        if choices and isinstance(choices[0], dict):
+            content = str((choices[0].get("message") or {}).get("content") or "").strip()
+            return content or None
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
+
 def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
     router = JejuTranslatorRouter(translator)
 
@@ -527,10 +596,16 @@ def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
                 if not raw_menu:
                     self._send_json({"error": "raw_menu is required"}, status=HTTPStatus.BAD_REQUEST)
                     return
+
+                def _menu_jeju_translator(dish_line: str) -> tuple[str, str]:
+                    tr_res = router.translate(dish_line)
+                    return tr_res.standard, tr_res.source
+
                 res = scan_menu_board(
                     raw_menu_text=raw_menu,
                     target_lang=str(data.get("target_lang", "ar_gulf")),
                     strictness=str(data.get("strictness", "standard")),
+                    translator_fn=_menu_jeju_translator,
                 )
                 self._send_json(res)
                 return
@@ -560,6 +635,7 @@ def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
                     tone=str(data.get("tone", "jeju")),
                     model_translation=model_translation,
                     translation_source=model_source,
+                    free_translator_fn=translate_text_opengateway,
                 )
                 self._send_json(res)
                 return

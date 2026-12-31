@@ -8,29 +8,22 @@
 
 ## 스택·경로
 - 루트: `/Users/taewoo/Developer/JejuHufs`, 검증: `bash .harness/verify.sh`
-- 데이터: 화자 프로필 완전 분리(누수 0%) — `data/processed/{train_v2.jsonl,train_v2_stage2.jsonl,val.jsonl,test_sealed.jsonl,jeju_lexicon.json}`
-- 핵심 모듈: `src/jejuhufs/train/train_qlora.py`, `src/jejuhufs/domain/translator_router.py`, `src/jejuhufs/web/demo_server.py`
+- 데이터: 화자 분리(누수 0%) `data/processed/{train_v2.jsonl,train_v2_stage2.jsonl,test_sealed.jsonl}` + 식문화 `data/food_domain/{food_train_v3.jsonl,food_test_heldout.jsonl}`
+- 아키텍처: 공유 STT 1개(브라우저 `Whisper-base` / Web Speech) → 번역 2-트랙(대형 `4B` / 소형 `0.6B`) → 할랄 KB 가드레일 → 공유 TTS 1개
 
-## 최종 봉인 평가셋(200문장, 누수 0%) SOTA 리더보드
-- 🥇 **JejuHufs `Qwen3-4B` v2 (Stage-2 SFT, 1h11m)**: **chrF++ 87.93 / BLEU 84.10 / CER 5.60% / EM 54.5% / Hard 79.91 / 60대+ 80.27 / 여행지 91.39** (`outputs/bench_qwen3_4b_v2_200.json`)
-- 🥈 **JejuHufs `Qwen3-4B` v3-DPO (On-Policy RL, 28m, 기각)**: chrF++ 87.54 / BLEU 83.21 / CER 5.83% / EM 53.5% / **Hard 79.98** / 미번역 1.5% (`under_translated` 절반 감소·Hard 최고이나 Easy 과교정으로 전체 -0.39 → v2 유지)
-- 🥉 **JejuHufs `Qwen3-0.6B` v2.1-food (Stage-3 식문화 MLX 4-bit, 10m)**: **식문화 미노출 40문장 `chrF++ 56.13→83.50 (+27.37) / CER 21.32%→8.40% / EM 2.5%→32.5%`**, 일반 봉인 200문장 `chrF++ 84.23 / EM 45.0%` (`outputs/mlx-qwen3-0.6b-v2_1-food`)
-- **JejuHufs `Qwen3-0.6B` v2 (Mobile fp16, 39m)**: **chrF++ 87.10 / BLEU 83.24 / CER 6.11% / EM 50.0% / Hard 77.86 / 60대+ 76.75 / 여행지 90.09** (`outputs/bench_qwen3_0.6b_v2_200.json`, MLX 4-bit `outputs/mlx-qwen3-0.6b-colab-v2`)
-- 🥉 **JejuHufs `Qwen3-4B` v1 (`ckpt-2000`)**: chrF++ 86.81 / BLEU 82.21 / CER 6.04% / EM 49.0% / Hard 77.67
-- `postcn/Jeju-Standard_Korean_Translator` (88M): chrF++ 85.15 / BLEU 78.18 / CER 6.68% / EM 47.0% / Hard 74.58
-- `sbaru/jeju-satoru` (KoBART 124M): chrF++ 83.02 / BLEU 70.91 / CER 8.92% / EM 21.5%
+## 검증된 SOTA 리더보드 (누수 0%, 가드레일 OFF 순수 모델)
+- 🥇 **대형 Pro (`Qwen3-4B` v2.1-food)**: 식문화 미노출 40문장 **chrF++ 87.04 / BLEU 80.49 / CER 6.32% / EM 47.5%** (`outputs/bench_food_4b_v2_1_food.json`) + 일반 봉인 200문장 **chrF++ 87.64 / BLEU 83.55 / CER 5.73% / EM 54.0% / Hard 79.85** (`outputs/bench_sealed200_4b_v2_1_food.json`, v2 대비 망각 -0.29)
+- 🥈 **소형 Mobile (`Qwen3-0.6B` v2.1-food)**: 식문화 미노출 40문장 **chrF++ 56.13→83.50 (+27.37) / CER 21.32%→8.40% / 돼지핵심어 100%(20/20)** + 일반 봉인 200문장 `chrF++ 84.23 / EM 45.0%` (`outputs/mlx-qwen3-0.6b-v2_1-food`, PEFT `outputs/qwen3-0.6b-jeju-lora-v2_1-food/final_adapter`)
+- 🎙️ **제주어 전용 STT (`Jeju-Whisper-small` v2)**: 정제 제주어 100클립 **CER 54.84%→32.82% (-22.02%p) / chrF++ 47.81→53.85 (+6.04)** (`outputs/bench_jeju_whisper_v2_100.json`, fp32 마스터+AMP fp16, `lr=1e-4`, 2ep)
+- 기준선: `postcn` 85.15 / `sbaru/jeju-satoru` 83.02 / `4B v3-DPO`(기각: 87.54) / `Jeju-Whisper v1`(기각: `lr=1e-3` 바이트 깨짐)
 
-## 라이브 공개 ($0)
-- 웹 앱 (Vercel Hobby): `https://jejuhufs.vercel.app` (`/health`, `/api/meta`, `/api/translate`, `/api/metrics`)
-- Pro v2 #1: `https://huggingface.co/wxxtae/jejuhufs-qwen3-4b-lora-v2`
-- Mobile v2 #2: `https://huggingface.co/wxxtae/jejuhufs-qwen3-0.6b-lora-v2`
-- Pro v1 / Browser ONNX: `wxxtae/jejuhufs-qwen3-4b-lora`, `wxxtae/jejuhufs-qwen3-0.6b-onnx`
+## 라이브 공개 자산 ($0)
+- 웹 앱 (Vercel Hobby): `https://jejuhufs.vercel.app` (양방향 7개 언어 STT/TTS + 브라우저 `Whisper-base` STT + OpenGateway Vision `/api/ocr-menu` + `/api/translate`, `/api/metrics`)
+- 대형 Pro HF (`v2.1-food` 반영): `https://huggingface.co/wxxtae/jejuhufs-qwen3-4b-lora-v2`
+- 소형 Mobile HF (`v2.1-food` 반영): `https://huggingface.co/wxxtae/jejuhufs-qwen3-0.6b-lora-v2`
+- 브라우저 ONNX HF (`v2.1-food` `q4f16` 564MB 반영): `https://huggingface.co/wxxtae/jejuhufs-qwen3-0.6b-onnx`
+- 제주어 전용 STT HF (`v2` 반영): `https://huggingface.co/wxxtae/jejuhufs-whisper-small-lora-v2`
 
-## Colab / Drive
-- Drive `MyDrive/JejuHufs`: `1i82NP7vIAyObvfFTmQp2WDyjyvLx7bDF`
-- 로컬 Colab CLI: `/Users/taewoo/.local/bin/colab` (`colab new -s <name> --gpu T4`)
-
-## 열린 과제
-- `Jeju-Whisper-small` v1 실측(`jp1924/JejuSpeech` 2,500발화, 11분): Zero-shot `CER 74.93%` → LoRA v1 `CER 52.50%` (`-22.43%p`, `outputs/bench_jeju_whisper_100.json`). v2는 `&name&` 노이즈 필터 + `lr=2e-4`로 바이트 깨짐(``) 제거 후 HF/ONNX 공개 예정.
-- 0.6B v2 브라우저 ONNX(q4f16) 재변환 및 `wxxtae/jejuhufs-qwen3-0.6b-onnx` 갱신
-- (2026-12-30 완료) 모바일 99% 친화 제주석 기본 UI/UX + 3초 카드 탭 + PWA(`manifest.webmanifest`, `sw.js`) 재설계 및 `verify.sh` + 390px/1440px 시각 검수 완료(`.harness/research/20261230-visual-mobile-ux-redesign.md`)
+## 추후 해야 할 것 (우선순위 순)
+- 핵심 모델 과제 4건 완료 (OpenGateway Vision OCR 연동, `4B v2.1-food` 동기화·HF 갱신, `0.6B v2.1-food` ONNX `q4f16` 재변환·HF 갱신, `Jeju-Whisper-small` v2 학습·HF 배포).
+- [선택] 실제 메뉴판 사진 2~3장으로 `/api/ocr-menu` → `/api/scan-menu` E2E 품질 점검 및 Vercel `OPENGATEWAY_OCR_MODEL` 환경변수 일치 확인.

@@ -151,8 +151,8 @@ def main() -> None:
     parser.add_argument("--train-samples", type=int, default=3000)
     parser.add_argument("--eval-samples", type=int, default=100)
     parser.add_argument("--output-dir", type=Path, default=Path("/content/outputs/jeju-whisper-small-lora-v2"))
-    parser.add_argument("--lr", type=float, default=2e-4)
-    parser.add_argument("--epochs", type=float, default=3.0)
+    parser.add_argument("--lr", type=float, default=1e-4)
+    parser.add_argument("--epochs", type=float, default=2.0)
     args, _ = parser.parse_known_args()
 
     t0 = time.time()
@@ -162,7 +162,7 @@ def main() -> None:
     print(f"Loaded {len(train_rows)} clean train, {len(eval_rows)} clean val in {time.time() - t0:.1f}s", flush=True)
 
     processor = WhisperProcessor.from_pretrained(args.base_model, language="Korean", task="transcribe")
-    model = WhisperForConditionalGeneration.from_pretrained(args.base_model, torch_dtype=torch.float16).to("cuda")
+    model = WhisperForConditionalGeneration.from_pretrained(args.base_model, torch_dtype=torch.float32).to("cuda")
     model.config.forced_decoder_ids = processor.get_decoder_prompt_ids(language="korean", task="transcribe")
     model.config.suppress_tokens = []
     model.config.use_cache = False
@@ -207,7 +207,11 @@ def main() -> None:
         num_train_epochs=args.epochs,
         fp16=True,
         eval_strategy="epoch",
-        save_strategy="no",
+        save_strategy="epoch",
+        save_total_limit=1,
+        load_best_model_at_end=True,
+        metric_for_best_model="eval_loss",
+        greater_is_better=False,
         logging_steps=50,
         predict_with_generate=False,
         remove_unused_columns=False,

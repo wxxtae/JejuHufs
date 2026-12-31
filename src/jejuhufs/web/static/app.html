@@ -3156,6 +3156,14 @@
             <p class="result-banner-sub"><bdi dir="${c.dir}">${c.decodedLabel}</bdi>: <bdi dir="ltr" lang="ko">${res.decoded_korean}</bdi></p>
           </div>
         `;
+        if (res.literal_translation) {
+          const litP = document.createElement("p");
+          litP.className = `result-banner-sub ${isAr ? "ar" : ""}`;
+          litP.dir = c.dir;
+          litP.lang = c.langAttr;
+          litP.textContent = res.literal_translation;
+          rSlot.querySelector(".result-banner").appendChild(litP);
+        }
       }
     }
 
@@ -3937,6 +3945,15 @@
             </div>
           </div>
         `;
+        if (result.literal_translation) {
+          const litP = document.createElement("p");
+          litP.className = `result-banner-sub ${isAr ? "ar" : ""}`;
+          litP.dir = lang.dir;
+          litP.lang = lang.lang_attr;
+          litP.textContent = result.literal_translation;
+          const banner = slot.querySelector(".result-banner");
+          banner.insertBefore(litP, banner.querySelector(".result-actions"));
+        }
         slot.querySelector("#speakResultTouristBtn").addEventListener("click", () =>
           speakText(result.tourist_reply, speechLangCode())
         );

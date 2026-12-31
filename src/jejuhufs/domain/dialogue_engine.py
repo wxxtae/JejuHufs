@@ -241,6 +241,7 @@ def scan_menu_board(
     raw_menu_text: str,
     target_lang: str = "ar_gulf",
     strictness: str = "standard",
+    translator_fn: Any = None,
 ) -> dict[str, Any]:
     """Step 1: Parse a photographed/pasted Jeju menu board into tappable dish cards."""
     if target_lang not in LANG_PROFILES:
@@ -292,7 +293,22 @@ def scan_menu_board(
                 }
             )
         else:
-            eval_res = evaluate_menu_input(dish_text, strictness=strictness, target_lang=target_lang)
+            model_tr: str | None = None
+            tr_source = "jeju_food_kb_rule"
+            if translator_fn is not None and dish_text:
+                try:
+                    std_out, src_out = translator_fn(dish_text)
+                    if std_out and std_out.strip():
+                        model_tr = std_out.strip()
+                        tr_source = src_out or "jeju_model"
+                except Exception:
+                    model_tr = None
+            eval_res = evaluate_menu_input(
+                dish_text,
+                strictness=strictness,
+                target_lang=target_lang,
+                model_translation=model_tr,
+            )
             items.append(
                 {
                     "index": idx,
@@ -302,9 +318,12 @@ def scan_menu_board(
                     "price": price,
                     "jeju_term": dish_text,
                     "standard_ko": eval_res["normalized_korean"],
+                    "translation_source": tr_source,
                     "traffic_light": eval_res["traffic_light"],
                     "mistranslation_trap": (
-                        "메뉴명에 돼지고기 원재료 명시 — 섭취 불가"
+                        "제주어 모델 정규화 후 돼지고기 원재료 감지 — 섭취 불가"
+                        if eval_res["traffic_light"] == "red" and model_tr
+                        else "메뉴명에 돼지고기 원재료 명시 — 섭취 불가"
                         if eval_res["traffic_light"] == "red"
                         else "DB 미등록 메뉴 — 추측하지 않고 주방 확인 질문 자동 생성"
                     ),
@@ -582,6 +601,7 @@ def translate_dialogue_turn(
     tone: str = "jeju",
     model_translation: str | None = None,
     translation_source: str | None = None,
+    free_translator_fn: Any = None,
 ) -> dict[str, Any]:
     """Step 3: Bidirectional Ammiya <-> Jeju dialect dialogue turn."""
     if target_lang not in LANG_PROFILES:
@@ -616,6 +636,16 @@ def translate_dialogue_turn(
         }
         ko_out = intent_to_ko[intent]
         jeju_out = intent_to_jeju[intent]
+        free_translation_used = False
+        if intent == "general_ingredients" and free_translator_fn is not None and cleaned:
+            try:
+                free_ko = free_translator_fn(cleaned, target_lang, "ko")
+                if free_ko and free_ko.strip():
+                    ko_out = free_ko.strip()
+                    jeju_out = free_ko.strip()
+                    free_translation_used = True
+            except Exception:
+                pass
         return {
             "speaker": "tourist",
             "original_text": cleaned,
@@ -623,6 +653,7 @@ def translate_dialogue_turn(
             "merchant_display": jeju_out if tone == "jeju" else ko_out,
             "merchant_korean": ko_out,
             "merchant_jeju": jeju_out,
+            "free_translation_used": free_translation_used,
             "target_lang": {
                 "code": lang["code"],
                 "dir": lang["dir"],
@@ -635,6 +666,16 @@ def translate_dialogue_turn(
     decoded_ko = model_translation or normalize_jeju_text_rule(cleaned)
     verdict, reason_code = _analyze_merchant_reply(decoded_ko, cleaned)
     ammiya_reply = MERCHANT_REPLY_TEMPLATES[reason_code][target_lang]
+    literal_translation: str | None = None
+    if free_translator_fn is not None and target_lang != "ko" and decoded_ko:
+        try:
+            lit = free_translator_fn(decoded_ko, "ko", target_lang)
+            if lit and lit.strip():
+                # Guardrail: never allow uncertified Arabic/English "halal" overclaim in free translation
+                safe_lit = re.sub(r"(حلال|halal|할랄)", "—", lit.strip(), flags=re.IGNORECASE)
+                literal_translation = safe_lit
+        except Exception:
+            literal_translation = None
 
     return {
         "speaker": "merchant",
@@ -646,6 +687,7 @@ def translate_dialogue_turn(
         "updated_traffic_light": verdict,
         "reason_code": reason_code,
         "tourist_reply": ammiya_reply,
+        "literal_translation": literal_translation,
         "disclaimer": lang["disclaimer"],
         "target_lang": {
             "code": lang["code"],
