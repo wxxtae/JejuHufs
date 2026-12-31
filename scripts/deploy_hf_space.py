@@ -21,11 +21,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Deploy Qwen3-0.6B Jeju LoRA to HF Free CPU Space")
     parser.add_argument("--space-name", default="jejuhufs-jeju-slm")
     parser.add_argument("--private", action="store_true", help="Create private Space (public recommended for Vercel)")
+    parser.add_argument(
+        "--adapter-dir",
+        default="outputs/qwen3-0.6b-jeju-lora-v2_1-food/final_adapter",
+        help="Path to PEFT LoRA adapter directory",
+    )
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parents[1]
     hf_space_dir = root / "hf_space"
-    adapter_src = root / "outputs" / "qwen3-0.6b-jeju-lora" / "final_adapter"
+    adapter_src = (root / args.adapter_dir).resolve()
     if not adapter_src.exists():
         raise FileNotFoundError(f"Adapter directory not found: {adapter_src}")
 
@@ -51,7 +56,7 @@ def main() -> None:
             folder_path=str(stage),
             repo_id=repo_id,
             repo_type="space",
-            commit_message="Deploy JejuHufs Qwen3-0.6B LoRA v1 inference API",
+            commit_message="Deploy JejuHufs Qwen3-0.6B LoRA v2.1-food inference API",
         )
 
     space_url = f"https://{user.lower()}-{args.space_name.lower()}.hf.space"

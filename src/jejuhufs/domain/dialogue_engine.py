@@ -408,8 +408,10 @@ def _analyze_merchant_reply(standard_ko: str, raw_jeju: str) -> tuple[str, str]:
     else:
         text_for_clauses = combined
 
-    # Conditional customization offered -> yellow
-    if any(
+    # Conditional customization offered -> yellow (never when merchant refuses customization)
+    refusal_markers = ("못 ", "못해", "못드", "못 빼", "못빼", "안 돼", "안 되", "안 뒈", "어렵", "어려", "불가")
+    has_refusal = any(r in text_for_clauses or r in combined for r in refusal_markers)
+    if not has_refusal and any(
         k in text_for_clauses or k in combined
         for k in ("빼고", "빼곡", "빼줄", "빼서", "빼달", "따로 해줄", "안 넣고 해줄", "빼고 해줄 수 있어요")
     ):
@@ -469,7 +471,6 @@ def _analyze_merchant_reply(standard_ko: str, raw_jeju: str) -> tuple[str, str]:
         "멸치랑 다시마만",
         "해물만",
         "생선만",
-        "빼고",
     )
     pos_risk_markers = ("들어가", "들었", "넣었", "넣습", "넣어", "섞어", "섞였", "씁니다", "써요", "굽어요", "굽습", "조금", "쪼끔", "네,", "네 ")
     explicit_neg_verbs = ("안 들어", "안 들었", "안 넣", "안 씁", "안 씀", "안 써", "안 쓰", "없")

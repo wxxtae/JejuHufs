@@ -465,6 +465,14 @@ class TestHalalGuardrail(unittest.TestCase):
         self.assertNotIn("حلال", m_res["literal_translation"])
         self.assertTrue(m_res["halal_claim_blocked"])
 
+        refused = translate_dialogue_turn(
+            speaker="merchant",
+            text="양념에 맛술 쪼끔 넣긴 햄수다, 빼고는 못 해드림수다.",
+            target_lang="ar_egypt",
+        )
+        self.assertEqual(refused["updated_traffic_light"], "red")
+        self.assertNotIn("حلال", refused["tourist_reply"])
+
     def test_ocr_menu_image_validation_errors(self) -> None:
         from http import HTTPStatus
 

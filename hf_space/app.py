@@ -100,7 +100,7 @@ class TranslateRequest(BaseModel):
 def health() -> dict[str, Any]:
     return {
         "ok": bool(_STATE["ready"]),
-        "model": f"{BASE_MODEL_ID}+jeju-lora-v1",
+        "model": f"{BASE_MODEL_ID}+jeju-lora-v2.1-food",
         "adapter_loaded": ADAPTER_DIR.exists(),
         "quantized_int8": bool(_STATE["quantized_int8"]),
         "cache_size": len(_CACHE),

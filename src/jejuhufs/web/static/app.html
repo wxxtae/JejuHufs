@@ -2787,6 +2787,9 @@
           }
           state.onDeviceStatus = "ready";
           state.onDeviceProgress = "";
+          try {
+            localStorage.setItem("rafiq_ondevice_enabled", "1");
+          } catch (_e) {}
           renderDetail();
         } catch (err) {
           state.onDeviceStatus = "error";
@@ -3300,6 +3303,11 @@
       renderHubSampleChips();
       applyChromeLanguage();
       await loadExtensions();
+      try {
+        if (localStorage.getItem("rafiq_ondevice_enabled") === "1") {
+          onDeviceEngine.load();
+        }
+      } catch (_e) {}
     }
 
     function renderHubSampleChips() {

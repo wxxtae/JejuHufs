@@ -25,5 +25,5 @@
 - 제주어 전용 STT HF (`v2` 반영): `https://huggingface.co/wxxtae/jejuhufs-whisper-small-lora-v2`
 
 ## 추후 해야 할 것 (우선순위 순)
-- 2027-01-01 완료: 동문시장·서귀포 매일올레시장 Aside 실사 반영(실점포 9곳 신규·땅콩만두 `red` 차단), 첫 화면 액션 허브 개편, 지옥 QA(XSS·모달 잔류·다크 대비), 성능(SW v2·gzip -79.7%·Cache-Control·확장 API 캐시)·음성 STT/TTS/OCR 수명주기 하드닝(`verify.sh` 32/32 OK).
-- [대기] `git push origin main` 및 `vercel --prod` 배포 재확인 후 실기기/라이브 `/api/ocr-menu` 최종 점검.
+- 2027-01-01 완료: 동문시장·서귀포 매일올레시장 Aside 실사 반영(실점포 9곳·땅콩만두 `red`), 첫 화면 액션 허브, 지옥 QA(XSS·모달 잔류·`"빼고는 못"` `red` 차단), 성능(SW v2·gzip -79.7%), 브라우저 ONNX 재방문 자동 로드 반영.
+- 참고: HF Docker Space(`cpu-basic`)는 `402 Payment Required`(PRO 필요)로 `$0` 규칙상 미배포 — 무료 브라우저 ONNX(`wxxtae/jejuhufs-qwen3-0.6b-onnx`) + OpenGateway 조합으로 라이브 운영.
