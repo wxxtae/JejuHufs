@@ -1609,6 +1609,59 @@
     .explore-geo-btn:active {
       transform: scale(0.97);
     }
+    .explore-pager {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .explore-page-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-block-size: 38px;
+      min-inline-size: 80px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border, var(--hairline));
+      background: var(--glass-pill-bg, var(--surface));
+      backdrop-filter: blur(14px) saturate(165%);
+      -webkit-backdrop-filter: blur(14px) saturate(165%);
+      box-shadow: var(--glass-pill-shadow, var(--shadow-sm));
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--motion-fast), border-color var(--motion-fast), transform var(--motion-fast);
+    }
+    .explore-page-btn:hover:not(:disabled) {
+      border-color: var(--glass-border-strong, var(--accent));
+      transform: translateY(-1px);
+    }
+    .explore-page-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .explore-page-btn:disabled {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border-color: var(--glass-border, var(--hairline));
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .explore-page-indicator {
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-chip-bg, var(--surface-subtle));
+      border: 1px solid var(--glass-border, var(--hairline));
+    }
     .explore-geo-btn:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
@@ -3495,6 +3548,8 @@
       exploreVendorId: null,
       exploreSpotsOpen: true,
       exploreVendorsOpen: true,
+      exploreSpotsPage: 0,
+      exploreVendorsPage: 0,
       userGeo: null,
       userGeoStatus: "idle",
       userGeoCheckedPerm: false,
@@ -4808,6 +4863,8 @@
         storyToggle: "장소 이야기",
         prayerBadge: "기도실",
         mapLink: "지도",
+        prevPage: "이전",
+        nextPage: "다음",
         retryBtn: "다시 시도",
         loadingSpots: "장소 정보를 불러오는 중...",
         loadErrorSpots: "장소 정보를 불러오지 못했습니다.",
@@ -4839,6 +4896,8 @@
         storyToggle: "About this place",
         prayerBadge: "Prayer room",
         mapLink: "Map",
+        prevPage: "Prev",
+        nextPage: "Next",
         retryBtn: "Retry",
         loadingSpots: "Loading places...",
         loadErrorSpots: "Could not load places.",
@@ -4870,6 +4929,8 @@
         storyToggle: "عن هذا المكان",
         prayerBadge: "مصلى",
         mapLink: "الخريطة",
+        prevPage: "السابق",
+        nextPage: "التالي",
         retryBtn: "إعادة المحاولة",
         loadingSpots: "جارٍ تحميل الأماكن...",
         loadErrorSpots: "تعذّر تحميل الأماكن.",
@@ -4901,6 +4962,8 @@
         storyToggle: "Tentang tempat ini",
         prayerBadge: "Musala",
         mapLink: "Peta",
+        prevPage: "Sebelumnya",
+        nextPage: "Berikutnya",
         retryBtn: "Coba lagi",
         loadingSpots: "Memuat tempat...",
         loadErrorSpots: "Gagal memuat daftar tempat.",
@@ -4932,6 +4995,8 @@
         storyToggle: "Tentang tempat ini",
         prayerBadge: "Ruang solat",
         mapLink: "Peta",
+        prevPage: "Sebelum",
+        nextPage: "Seterusnya",
         retryBtn: "Cuba lagi",
         loadingSpots: "Memuatkan tempat...",
         loadErrorSpots: "Gagal memuatkan senarai tempat.",
@@ -5683,6 +5748,47 @@
       }
     }
 
+    const EXPLORE_SPOTS_PER_PAGE = 4;
+    const EXPLORE_VENDORS_PER_PAGE = 6;
+
+    function buildExplorePager({ page, totalPages, idPrefix, isAr, ex, onChange }) {
+      const nav = document.createElement("div");
+      nav.className = "explore-pager";
+      nav.id = idPrefix;
+
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = isAr ? "explore-page-btn ar" : "explore-page-btn";
+      prevBtn.id = `${idPrefix}Prev`;
+      prevBtn.disabled = page <= 0;
+      prevBtn.innerHTML = `${EXPLORE_ICONS.chevBack}<span></span>`;
+      prevBtn.querySelector("span").textContent = ex.prevPage || "이전";
+      prevBtn.addEventListener("click", () => {
+        if (page > 0) onChange(page - 1);
+      });
+
+      const ind = document.createElement("span");
+      ind.className = "explore-page-indicator";
+      ind.id = `${idPrefix}Indicator`;
+      ind.textContent = `${page + 1} / ${totalPages}`;
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = isAr ? "explore-page-btn ar" : "explore-page-btn";
+      nextBtn.id = `${idPrefix}Next`;
+      nextBtn.disabled = page >= totalPages - 1;
+      nextBtn.innerHTML = `<span></span>${EXPLORE_ICONS.chevRight}`;
+      nextBtn.querySelector("span").textContent = ex.nextPage || "다음";
+      nextBtn.addEventListener("click", () => {
+        if (page < totalPages - 1) onChange(page + 1);
+      });
+
+      nav.appendChild(prevBtn);
+      nav.appendChild(ind);
+      nav.appendChild(nextBtn);
+      return nav;
+    }
+
     function renderExploreView() {
       const view = $("exploreView");
       const c = ui();
@@ -5747,9 +5853,13 @@
       const spotGrid = document.createElement("div");
       spotGrid.className = "explore-spot-grid";
 
-      spots.forEach((sp, idx) => {
+      const totalSpotPages = Math.max(1, Math.ceil(spots.length / EXPLORE_SPOTS_PER_PAGE));
+      state.exploreSpotsPage = Math.min(Math.max(0, state.exploreSpotsPage || 0), totalSpotPages - 1);
+      const spotStart = state.exploreSpotsPage * EXPLORE_SPOTS_PER_PAGE;
+      const pageSpots = spots.slice(spotStart, spotStart + EXPLORE_SPOTS_PER_PAGE);
+
+      pageSpots.forEach((sp, idx) => {
         const { main, sub } = splitSpotTitle(sp.title);
-        const vendorCount = getSpotVendors(sp).length;
 
         const card = document.createElement("button");
         card.type = "button";
@@ -5777,13 +5887,6 @@
         nameEl.className = isAr ? "explore-spot-name ar" : "explore-spot-name";
         nameEl.textContent = main;
         head.appendChild(nameEl);
-
-        if (vendorCount) {
-          const pill = document.createElement("span");
-          pill.className = isAr ? "explore-count-pill ar" : "explore-count-pill";
-          pill.textContent = ex.placeCount(vendorCount);
-          head.appendChild(pill);
-        }
         body.appendChild(head);
 
         const subText = sub || extractFirstSentence(sp.story);
@@ -5800,6 +5903,21 @@
       });
 
       spotsBody.appendChild(spotGrid);
+      if (totalSpotPages > 1) {
+        spotsBody.appendChild(
+          buildExplorePager({
+            page: state.exploreSpotsPage,
+            totalPages: totalSpotPages,
+            idPrefix: "exploreSpotsPager",
+            isAr,
+            ex,
+            onChange: (nextPage) => {
+              state.exploreSpotsPage = nextPage;
+              renderExploreView();
+            },
+          })
+        );
+      }
       spotsAcc.appendChild(spotsBody);
       accordions.appendChild(spotsAcc);
 
@@ -5848,7 +5966,10 @@
               : ex.geoSortIdle;
         geoBtn.innerHTML = `${EXPLORE_ICONS.locate}<span></span>`;
         geoBtn.querySelector("span").textContent = geoLabel;
-        geoBtn.addEventListener("click", () => requestUserLocation(false));
+        geoBtn.addEventListener("click", () => {
+          state.exploreVendorsPage = 0;
+          requestUserLocation(false);
+        });
         geoBar.appendChild(geoBtn);
 
         const geoStatus = document.createElement("span");
@@ -5880,11 +6001,16 @@
           });
         }
 
+        const totalVendorPages = Math.max(1, Math.ceil(vendorList.length / EXPLORE_VENDORS_PER_PAGE));
+        state.exploreVendorsPage = Math.min(Math.max(0, state.exploreVendorsPage || 0), totalVendorPages - 1);
+        const vendorStart = state.exploreVendorsPage * EXPLORE_VENDORS_PER_PAGE;
+        const pageVendors = vendorList.slice(vendorStart, vendorStart + EXPLORE_VENDORS_PER_PAGE);
+
         const cardsWrap = document.createElement("div");
         cardsWrap.className = "explore-vendor-cards";
         cardsWrap.id = "exploreAllVendorsList";
 
-        vendorList.forEach((v) => {
+        pageVendors.forEach((v) => {
           const card = document.createElement("button");
           card.type = "button";
           card.className = "explore-vendor-card";
@@ -5959,6 +6085,21 @@
         });
 
         vendorsBody.appendChild(cardsWrap);
+        if (totalVendorPages > 1) {
+          vendorsBody.appendChild(
+            buildExplorePager({
+              page: state.exploreVendorsPage,
+              totalPages: totalVendorPages,
+              idPrefix: "exploreVendorsPager",
+              isAr,
+              ex,
+              onChange: (nextPage) => {
+                state.exploreVendorsPage = nextPage;
+                renderExploreView();
+              },
+            })
+          );
+        }
         vendorsAcc.appendChild(vendorsBody);
         accordions.appendChild(vendorsAcc);
       }
