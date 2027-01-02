@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from .dialogue_engine import default_reply_options_for_intent
 from .halal_kb import LANG_PROFILES
 
 
@@ -3688,6 +3689,7 @@ def get_vendor_menu_guide(
                     "tourist_text": q_pork,
                     "merchant_korean": "이 음식에 돼지고기나 돼지 육수가 들어가지 않나요?",
                     "merchant_jeju": "사장님, 이 음식에 돗고기나 돗 육수 안 들엄수과?",
+                    "reply_options": default_reply_options_for_intent("pork_broth", target_lang),
                 },
                 {
                     "id": "mirin",
@@ -3695,6 +3697,7 @@ def get_vendor_menu_guide(
                     "tourist_text": q_mirin,
                     "merchant_korean": "양념이나 조리할 때 맛술(미림)·술이 들어가나요?",
                     "merchant_jeju": "사장님, 양념에 맛술이나 술 쪼끔이라도 놩수과?",
+                    "reply_options": default_reply_options_for_intent("mirin", target_lang),
                 },
             ]
             dishes.append(

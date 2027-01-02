@@ -67,7 +67,7 @@ for rule in required_token_rules:
 
 for t in targets:
     src = t.read_text(encoding="utf-8")
-    if 'href="/tokens.css"' not in src:
+    if 'href="/tokens.css' not in src:
         errors.append(f"{t}: missing link to /tokens.css")
     if "حلال" in src:
         errors.append(f"{t}: forbidden uncertified literal 'حلال' found")

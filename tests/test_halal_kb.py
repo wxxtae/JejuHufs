@@ -550,6 +550,233 @@ class TestHalalGuardrail(unittest.TestCase):
             srv.shutdown()
             srv.server_close()
 
+    def test_meat_type_fallback_and_non_pork_meat_guardrail(self) -> None:
+        from jejuhufs.domain.dialogue_engine import MERCHANT_REPLY_TEMPLATES, translate_dialogue_turn
+
+        t_res = translate_dialogue_turn(
+            speaker="tourist",
+            text="أي نوع من اللحم فيه؟",
+            target_lang="ar_gulf",
+            dish_name="멸치국수",
+        )
+        self.assertEqual(t_res["detected_intent"], "meat_type")
+        self.assertIn("어떤", t_res["merchant_korean"])
+        self.assertNotIn("돼지", t_res["merchant_korean"])
+        self.assertEqual(t_res["translation_source"], "rule_fallback")
+        self.assertTrue(len(t_res["reply_options"]) >= 3)
+        self.assertTrue(any("소고기" in o["label_ko"] for o in t_res["reply_options"]))
+
+        m_res = translate_dialogue_turn(
+            speaker="merchant",
+            text="돼지고기는 아니고 소고기나 닭고기가 들어가요",
+            target_lang="ar_gulf",
+        )
+        self.assertEqual(m_res["updated_traffic_light"], "yellow")
+        self.assertEqual(m_res["reason_code"], "confirmed_non_pork_meat")
+        self.assertNotIn("حلال", m_res["tourist_reply"])
+
+        for lang, txt in MERCHANT_REPLY_TEMPLATES["confirmed_non_pork_meat"].items():
+            self.assertNotIn("حلال", txt, f"forbidden literal in {lang}")
+            self.assertNotIn("halal", txt.lower(), f"forbidden literal in {lang}")
+
+    def test_model_first_tourist_turn_and_dynamic_reply_options(self) -> None:
+        from jejuhufs.domain.dialogue_engine import translate_dialogue_turn
+
+        calls: list[tuple[str, str, str]] = []
+
+        def fake_tourist_model(text: str, lang: str, dish: str) -> dict:
+            calls.append((text, lang, dish))
+            return {
+                "detected_intent": "meat_type",
+                "merchant_korean": "사장님, 이 음식에 어떤 종류의 고기가 들어가나요?",
+                "merchant_jeju": "사장님, 이 음식에 어떤 고기 들엄수과?",
+                "reply_options": [
+                    {
+                        "tone": "safe",
+                        "label_ko": "고기 없음 (해물)",
+                        "label_tourist": "بحري حلال فقط",
+                        "reply_ko": "해물만 들어가요",
+                    },
+                    {
+                        "tone": "opt",
+                        "label_ko": "소고기예요",
+                        "label_tourist": "لحم بقر",
+                        "reply_ko": "소고기가 들어가요",
+                    },
+                    {
+                        "tone": "risk",
+                        "label_ko": "돼지고기예요",
+                        "label_tourist": "لحم خنزير",
+                        "reply_ko": "돼지고기가 들어가요",
+                    },
+                ],
+            }
+
+        # Must invoke model FIRST even though 'خنزير' / 'لحم' are present in text
+        res = translate_dialogue_turn(
+            speaker="tourist",
+            text="أي نوع من اللحم فيه؟ هل هو لحم خنزير؟",
+            target_lang="ar_gulf",
+            dish_name="고사리육개장",
+            tourist_model_fn=fake_tourist_model,
+        )
+        self.assertEqual(len(calls), 1)
+        self.assertTrue(res["free_translation_used"])
+        self.assertEqual(res["translation_source"], "opengateway_deepseek")
+        self.assertEqual(res["reply_options_source"], "model")
+        self.assertIn("어떤 종류의 고기", res["merchant_korean"])
+        self.assertEqual(len(res["reply_options"]), 3)
+        self.assertNotIn("حلال", res["reply_options"][0]["label_tourist"])
+
+        # Free translator fallback also runs for inputs containing pork keywords
+        ft_calls: list[str] = []
+
+        def fake_free_tr(txt: str, _src: str, _tgt: str) -> str:
+            ft_calls.append(txt)
+            return "이 국물에 돼지 말고 소고기가 들어가나요?"
+
+        res_ft = translate_dialogue_turn(
+            speaker="tourist",
+            text="فيه لحم خنزير ولا بقر؟",
+            target_lang="ar_gulf",
+            free_translator_fn=fake_free_tr,
+        )
+        self.assertEqual(len(ft_calls), 1)
+        self.assertEqual(res_ft["translation_source"], "free_translator")
+        self.assertEqual(res_ft["merchant_korean"], "이 국물에 돼지 말고 소고기가 들어가나요?")
+
+    def test_two_model_merchant_turn_guardrails_and_context(self) -> None:
+        from jejuhufs.domain.dialogue_engine import translate_dialogue_turn
+
+        # 1) Beef answer -> yellow even if model says green
+        beef = translate_dialogue_turn(
+            speaker="merchant",
+            text="소고기가 들어가요",
+            target_lang="ar_gulf",
+            model_translation="소고기가 들어가요",
+            question_context="어떤 종류의 고기가 들어가나요?",
+            merchant_model_fn=lambda *_a: {
+                "tourist_reply": "يحتوي على لحم بقر حلال",
+                "literal_translation": "فيه لحم بقر",
+                "traffic_light": "green",
+            },
+        )
+        self.assertEqual(beef["updated_traffic_light"], "yellow")
+        self.assertEqual(beef["reply_generation_source"], "opengateway_deepseek")
+        self.assertNotIn("حلال", beef["tourist_reply"])
+
+        # 2) Seafood answer -> green
+        seafood = translate_dialogue_turn(
+            speaker="merchant",
+            text="해물만 들어가요",
+            target_lang="ar_gulf",
+            model_translation="해물만 들어가요",
+            question_context="어떤 종류의 고기가 들어가나요?",
+            merchant_model_fn=lambda *_a: {
+                "tourist_reply": "مأكولات بحرية فقط بدون لحم",
+                "literal_translation": "بحري فقط",
+                "traffic_light": "green",
+            },
+        )
+        self.assertEqual(seafood["updated_traffic_light"], "green")
+
+        # 3) Pork answer where model wrongly claims green -> hard guardrail forces red!
+        pork_override = translate_dialogue_turn(
+            speaker="merchant",
+            text="돗고기 들엄수다",
+            target_lang="ar_gulf",
+            model_translation="돼지고기가 들어갑니다",
+            merchant_model_fn=lambda *_a: {
+                "tourist_reply": "آمن تماماً",
+                "literal_translation": "في لحم",
+                "traffic_light": "green",
+            },
+        )
+        self.assertEqual(pork_override["updated_traffic_light"], "red")
+
+        # 4) Contextual spicy answer -> green (not mislabeled as no-pork)
+        spicy = translate_dialogue_turn(
+            speaker="merchant",
+            text="아니요, 안 매워요",
+            target_lang="en",
+            model_translation="아니요, 안 매워요",
+            question_context="매운 편인가요?",
+            merchant_model_fn=lambda *_a: {
+                "tourist_reply": "No, it is not spicy.",
+                "literal_translation": "No, not spicy.",
+                "traffic_light": "green",
+            },
+        )
+        self.assertEqual(spicy["updated_traffic_light"], "green")
+        self.assertIn("spicy", spicy["tourist_reply"].lower())
+
+        # 5) Extra plate request -> green
+        plate = translate_dialogue_turn(
+            speaker="merchant",
+            text="네, 바로 드릴게요",
+            target_lang="en",
+            model_translation="네, 바로 드릴게요",
+            question_context="앞접시 하나 주실 수 있나요?",
+            merchant_model_fn=lambda *_a: {
+                "tourist_reply": "Sure, I will bring a small plate right away.",
+                "literal_translation": "Yes, I will give it right away.",
+                "traffic_light": "green",
+            },
+        )
+        self.assertEqual(plate["updated_traffic_light"], "green")
+        self.assertIn("plate", plate["tourist_reply"].lower())
+
+    def test_opengateway_json_helpers_and_scan_vendor_reply_options(self) -> None:
+        import json
+        from unittest.mock import MagicMock, patch
+
+        from jejuhufs.domain.rafiq_guide import get_vendor_menu_guide
+        from jejuhufs.web.demo_server import (
+            _parse_json_object,
+            generate_merchant_reply_opengateway,
+            generate_tourist_turn_opengateway,
+        )
+
+        self.assertEqual(_parse_json_object('```json\n{"a": 1}\n```'), {"a": 1})
+        self.assertIsNone(_parse_json_object("not json at all"))
+
+        fake_resp_body = json.dumps(
+            {
+                "choices": [
+                    {
+                        "message": {
+                            "content": '```json\n{"detected_intent":"meat_type","merchant_korean":"어떤 고기인가요?","merchant_jeju":"어떤 고기우과?","reply_options":[{"tone":"safe","label_ko":"해물만","label_tourist":"بحري","reply_ko":"해물만 들어가요"},{"tone":"risk","label_ko":"돼지고기","label_tourist":"خنزير","reply_ko":"돼지고기예요"}]}\n```'
+                        }
+                    }
+                ]
+            }
+        ).encode("utf-8")
+        mock_cm = MagicMock()
+        mock_cm.__enter__.return_value.status = 200
+        mock_cm.__enter__.return_value.read.return_value = fake_resp_body
+        with patch("jejuhufs.web.demo_server.urlopen", return_value=mock_cm):
+            out = generate_tourist_turn_opengateway("أي نوع من اللحم فيه؟", "ar_gulf", "멸치국수", api_key="test-key")
+        self.assertIsNotNone(out)
+        self.assertEqual(out["detected_intent"], "meat_type")
+
+        bad_cm = MagicMock()
+        bad_cm.__enter__.return_value.status = 200
+        bad_cm.__enter__.return_value.read.return_value = json.dumps(
+            {"choices": [{"message": {"content": "oops broken"}}]}
+        ).encode("utf-8")
+        with patch("jejuhufs.web.demo_server.urlopen", return_value=bad_cm):
+            out_bad = generate_merchant_reply_opengateway("소고기예요", "ar_gulf", api_key="test-key")
+        self.assertIsNone(out_bad)
+
+        # Scan menu board & vendor guide attach reply_options
+        scan = scan_menu_board("멸치국수 8,000", target_lang="ar_gulf")
+        self.assertTrue(len(scan["items"][0]["suggested_questions"][0]["reply_options"]) >= 3)
+        guide = get_vendor_menu_guide("bagdad_jeju", target_lang="ar_gulf")
+        if guide and guide.get("dishes"):
+            first_q = guide["dishes"][0].get("questions", [])
+            if first_q:
+                self.assertTrue(len(first_q[0]["reply_options"]) >= 3)
+
 
 if __name__ == "__main__":
     unittest.main()

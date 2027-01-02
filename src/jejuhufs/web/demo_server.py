@@ -405,6 +405,166 @@ _LANG_NAMES_FOR_TRANSLATION: dict[str, str] = {
 }
 
 
+def _parse_json_object(raw: str) -> dict[str, Any] | None:
+    """Safely extract and parse a JSON object from an LLM response."""
+    text = (raw or "").strip()
+    if not text:
+        return None
+    if text.startswith("```"):
+        text = re.sub(r"^```[a-zA-Z0-9_-]*\n?", "", text)
+        text = re.sub(r"\n?```$", "", text).strip()
+    try:
+        parsed = json.loads(text)
+        return parsed if isinstance(parsed, dict) else None
+    except json.JSONDecodeError:
+        pass
+    match = re.search(r"\{.*\}", text, flags=re.DOTALL)
+    if not match:
+        return None
+    try:
+        parsed = json.loads(match.group(0))
+        return parsed if isinstance(parsed, dict) else None
+    except json.JSONDecodeError:
+        return None
+
+
+def generate_tourist_turn_opengateway(
+    text: str,
+    source_lang: str,
+    dish_name: str = "",
+    *,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model: str | None = None,
+    timeout_sec: float = 12.0,
+) -> dict[str, Any] | None:
+    """Translate a tourist question faithfully and generate tailored Korean quick-reply options."""
+    key = (api_key or os.environ.get("OPENGATEWAY_API_KEY") or os.environ.get("VISION_API_KEY") or "").strip()
+    if not key or not (text or "").strip():
+        return None
+    endpoint_base = (base_url or os.environ.get("OPENGATEWAY_BASE_URL") or DEFAULT_OPENGATEWAY_BASE_URL).rstrip("/")
+    target_model = (
+        model
+        or os.environ.get("OPENGATEWAY_TRANSLATE_MODEL")
+        or os.environ.get("OPENGATEWAY_OCR_MODEL")
+        or DEFAULT_OPENGATEWAY_OCR_MODEL
+    ).strip()
+    src_label = _LANG_NAMES_FOR_TRANSLATION.get(source_lang, source_lang)
+    dish_ctx = f"Dish being asked about: {dish_name.strip()}" if dish_name and dish_name.strip() else "Dish: general order"
+    system_prompt = (
+        "You translate restaurant questions from a tourist in Jeju Island into polite Korean and natural respectful Jeju dialect, "
+        "and create 3 to 4 quick-tap reply buttons tailored strictly to THAT exact question for the Korean merchant.\n"
+        f"Tourist language: {src_label}\n"
+        f"{dish_ctx}\n"
+        "Rules:\n"
+        "1. Translate FAITHFULLY. Preserve every interrogative, nuance, and scope "
+        "(e.g. 'أي نوع من اللحم فيه؟' -> '어떤 종류의 고기가 들어가나요?', NEVER rewrite an open question into a pork-only yes/no question).\n"
+        "2. Generate 3 or 4 realistic, concise merchant reply_options directly answering the translated question.\n"
+        "3. Each option MUST have: tone ('safe', 'opt', or 'risk'), label_ko (short Korean button text <= 18 chars), "
+        "label_tourist (short translation in the tourist's language <= 28 chars), reply_ko (full polite Korean sentence sent when tapped).\n"
+        "4. Use 'risk' for pork, lard, cooking alcohol (mirin/soju), pork cross-contamination, or severe allergens; "
+        "'opt' for beef/chicken/other unverified land meat, customization, or neutral info; 'safe' for clearly free/harmless answers.\n"
+        "5. Never use or claim 'halal', 'حلال', or '할랄' anywhere in your JSON.\n"
+        "6. Output ONLY a single valid JSON object with keys: "
+        "detected_intent, merchant_korean, merchant_jeju, reply_options."
+    )
+    payload = {
+        "model": target_model,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": text.strip()},
+        ],
+        "temperature": 0.0,
+        "max_tokens": 512,
+    }
+    req = Request(
+        f"{endpoint_base}/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+        method="POST",
+    )
+    try:
+        with urlopen(req, timeout=timeout_sec) as resp:
+            if resp.status != 200:
+                return None
+            data = json.loads(resp.read().decode("utf-8"))
+        choices = data.get("choices") or []
+        if choices and isinstance(choices[0], dict):
+            content = str((choices[0].get("message") or {}).get("content") or "").strip()
+            return _parse_json_object(content)
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
+
+def generate_merchant_reply_opengateway(
+    merchant_korean: str,
+    target_lang: str,
+    question_korean: str = "",
+    dish_name: str = "",
+    *,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model: str | None = None,
+    timeout_sec: float = 12.0,
+) -> dict[str, Any] | None:
+    """Turn a decoded Korean merchant reply into a contextual tourist-language answer JSON."""
+    key = (api_key or os.environ.get("OPENGATEWAY_API_KEY") or os.environ.get("VISION_API_KEY") or "").strip()
+    if not key or not (merchant_korean or "").strip():
+        return None
+    endpoint_base = (base_url or os.environ.get("OPENGATEWAY_BASE_URL") or DEFAULT_OPENGATEWAY_BASE_URL).rstrip("/")
+    target_model = (
+        model
+        or os.environ.get("OPENGATEWAY_TRANSLATE_MODEL")
+        or os.environ.get("OPENGATEWAY_OCR_MODEL")
+        or DEFAULT_OPENGATEWAY_OCR_MODEL
+    ).strip()
+    tgt_label = _LANG_NAMES_FOR_TRANSLATION.get(target_lang, target_lang)
+    ctx_parts = []
+    if dish_name and dish_name.strip():
+        ctx_parts.append(f"Dish: {dish_name.strip()}")
+    if question_korean and question_korean.strip():
+        ctx_parts.append(f"Tourist asked (Korean): {question_korean.strip()}")
+    ctx_parts.append(f"Merchant replied (Korean): {merchant_korean.strip()}")
+    system_prompt = (
+        f"You are interpreting a Jeju restaurant merchant's reply into natural {tgt_label} for a tourist.\n"
+        "Rules:\n"
+        "1. Answer the tourist's ACTUAL question directly and faithfully based on the merchant's reply.\n"
+        "2. Set traffic_light to: 'red' if pork, lard, cooking alcohol (mirin/soju), or pork cross-contamination is confirmed; "
+        "'yellow' if beef/chicken/other land meat is mentioned (note slaughter certification is unverified), or conditional/unclear; "
+        "'green' if clearly safe for the question (e.g. seafood/veg only, not spicy, no pork/alcohol, request happily accepted).\n"
+        "3. Never claim or output the words 'halal', 'حلال', or '할랄' anywhere.\n"
+        "4. Output ONLY a single valid JSON object with keys: tourist_reply, literal_translation, traffic_light."
+    )
+    payload = {
+        "model": target_model,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": "\n".join(ctx_parts)},
+        ],
+        "temperature": 0.0,
+        "max_tokens": 384,
+    }
+    req = Request(
+        f"{endpoint_base}/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+        method="POST",
+    )
+    try:
+        with urlopen(req, timeout=timeout_sec) as resp:
+            if resp.status != 200:
+                return None
+            data = json.loads(resp.read().decode("utf-8"))
+        choices = data.get("choices") or []
+        if choices and isinstance(choices[0], dict):
+            content = str((choices[0].get("message") or {}).get("content") or "").strip()
+            return _parse_json_object(content)
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
+
 def translate_text_opengateway(
     text: str,
     source_lang: str,
@@ -708,6 +868,9 @@ def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
                     model_translation=model_translation,
                     translation_source=model_source,
                     free_translator_fn=translate_text_opengateway,
+                    question_context=str(data.get("question_text", "")).strip(),
+                    tourist_model_fn=generate_tourist_turn_opengateway,
+                    merchant_model_fn=generate_merchant_reply_opengateway,
                 )
                 self._send_json(res)
                 return
