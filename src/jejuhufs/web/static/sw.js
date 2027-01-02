@@ -1,7 +1,7 @@
-const CACHE_NAME = "rafiq-jeju-v5";
+const CACHE_NAME = "rafiq-jeju-v6";
 const APP_SHELL = [
   "/",
-  "/tokens.css?v=4",
+  "/tokens.css?v=5",
   "/assets/rafiq-icon.webp",
   "/assets/hareubang.svg",
   "/manifest.webmanifest",

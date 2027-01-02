@@ -28,5 +28,6 @@
 - 2027-01-01~02 완료: 시장 실사·지옥 QA·스플래시/AI 로딩창·서버 우선 자동 라우팅·아랍어 폰트/자간 수정(`661336d` 배포 완료).
 - 2027-01-02 완료: 맥북 4B MLX 서버(`v2.1-food` + 단일 스레드 `ThreadPoolExecutor` 수정 + `caffeinate` + `cloudflared`) 라이브 기동(`1.87~2.20s` cold / `0ms` 캐시), HalalNavi 제주 33곳(신규 22곳, 폐업 4곳 제외)+WhereHalal `Tammora` 추가(DB 46곳/실노출 45곳), 문화장소 8곳(`성산일출봉`·`중문 주상절리` 추가 + 8장 WebP) Haversine 거리 매칭, 둘러보기 2단 아코디언+포토 카드뷰+GPS 현재 위치 거리순 정렬 반영 및 `verify.sh` 37/37·시각 검수 통과.
 - 2027-01-02 완료: 2-모델 대화 파이프라인 경량화(순 -545줄) — 폴백 선택지 `default`/`meat_type` 2세트로 축소, `네, 들어가요` 문맥 판정 존중 및 명시 위험 4종 강제 `red` 가드레일 축소, OpenGateway `response_format: json_object`·`model_error` 관측성 추가.
-- 다음: 사용자 재확인 후 `git push origin main` + Vercel `JEJU_MODEL_API_URL` 연결 + `vercel --prod --yes` 배포 및 실서버 E2E 검증.
+- 2027-01-02 완료: 상태 색상(빨강/연한 주황/파랑)·도형 아이콘(×/△/○), 식당 상단 바 정리, `tokens.css?v=5`/`sw.js` `v6` 및 바로 묻기 `reply_options` 반영(`verify.sh` 38/38·시각 검수 통과).
+- 다음: Vercel 실서버 E2E 검증 및 필요 시 `JEJU_MODEL_API_URL` 갱신.
 - 참고: HF Docker Space(`cpu-basic`)는 유료(`402`)로 미배포 — 맥북 MLX 4B 서버(시연·테스트용) + 무료 브라우저 ONNX(`0.6B`) 자동 폴백 구조로 `$0` 운영.
