@@ -27,5 +27,6 @@
 ## 추후 해야 할 것 (우선순위 순)
 - 2027-01-01~02 완료: 시장 실사·지옥 QA·스플래시/AI 로딩창·서버 우선 자동 라우팅·아랍어 폰트/자간 수정(`661336d` 배포 완료).
 - 2027-01-02 완료: 맥북 4B MLX 서버(`v2.1-food` + 단일 스레드 `ThreadPoolExecutor` 수정 + `caffeinate` + `cloudflared`) 라이브 기동(`1.87~2.20s` cold / `0ms` 캐시), HalalNavi+WhereHalal 3계층 교차 검증 반영, 둘러보기 6개 문화 장소(`aewol_coast`·`yongduam_sinjeju` 추가) 및 실점포 23곳(신규 7곳) DB·앱 통합 및 `verify.sh` 33/33·시각 검수 통과.
+- 2027-01-02 완료: 2-모델 대화 파이프라인 경량화(순 -545줄) — 폴백 선택지 `default`/`meat_type` 2세트로 축소, `네, 들어가요` 문맥 판정 존중 및 명시 위험 4종 강제 `red` 가드레일 축소, OpenGateway `response_format: json_object`·`model_error` 관측성 추가.
 - 다음: 사용자 재확인 후 `git push origin main` + Vercel `JEJU_MODEL_API_URL` 연결 + `vercel --prod --yes` 배포 및 실서버 E2E 검증.
 - 참고: HF Docker Space(`cpu-basic`)는 유료(`402`)로 미배포 — 맥북 MLX 4B 서버(시연·테스트용) + 무료 브라우저 ONNX(`0.6B`) 자동 폴백 구조로 `$0` 운영.

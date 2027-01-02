@@ -726,6 +726,47 @@ class TestHalalGuardrail(unittest.TestCase):
         self.assertEqual(plate["updated_traffic_light"], "green")
         self.assertIn("plate", plate["tourist_reply"].lower())
 
+        # 6) Generic yes ("네, 들어가요") for garlic/scallion question follows model when active
+        garlic_model = translate_dialogue_turn(
+            speaker="merchant",
+            text="네, 들어가요",
+            target_lang="en",
+            model_translation="네, 들어가요",
+            question_context="마늘이 들어가나요?",
+            merchant_model_fn=lambda *_a: {
+                "tourist_reply": "Yes, garlic is included.",
+                "literal_translation": "Yes, it goes in.",
+                "traffic_light": "green",
+            },
+        )
+        self.assertEqual(garlic_model["updated_traffic_light"], "green")
+        self.assertEqual(garlic_model["reason_code"], "confirmed_generic_yes")
+
+        # 7) Explicit alcohol/lard/cross ALWAYS force red even if model claims green
+        for bad_reply in ("맛술 조금 들어가요", "돼지기름으로 구워요", "돼지고기 불판 같이 써요"):
+            forced = translate_dialogue_turn(
+                speaker="merchant",
+                text=bad_reply,
+                target_lang="en",
+                model_translation=bad_reply,
+                merchant_model_fn=lambda *_a: {
+                    "tourist_reply": "Looks fine",
+                    "literal_translation": "Fine",
+                    "traffic_light": "green",
+                },
+            )
+            self.assertEqual(forced["updated_traffic_light"], "red", bad_reply)
+
+        # 8) Model error observability
+        errored = translate_dialogue_turn(
+            speaker="merchant",
+            text="네, 바로 드릴게요",
+            target_lang="en",
+            merchant_model_fn=lambda *_a: {"_error": "HTTP_502"},
+        )
+        self.assertEqual(errored["model_error"], "HTTP_502")
+        self.assertEqual(errored["reply_generation_source"], "rule_template_fallback")
+
     def test_opengateway_json_helpers_and_scan_vendor_reply_options(self) -> None:
         import json
         from unittest.mock import MagicMock, patch
@@ -754,10 +795,17 @@ class TestHalalGuardrail(unittest.TestCase):
         mock_cm = MagicMock()
         mock_cm.__enter__.return_value.status = 200
         mock_cm.__enter__.return_value.read.return_value = fake_resp_body
-        with patch("jejuhufs.web.demo_server.urlopen", return_value=mock_cm):
+        captured_reqs: list[dict] = []
+
+        def fake_urlopen(req, timeout=12.0):
+            captured_reqs.append(json.loads(req.data.decode("utf-8")))
+            return mock_cm
+
+        with patch("jejuhufs.web.demo_server.urlopen", side_effect=fake_urlopen):
             out = generate_tourist_turn_opengateway("أي نوع من اللحم فيه؟", "ar_gulf", "멸치국수", api_key="test-key")
         self.assertIsNotNone(out)
         self.assertEqual(out["detected_intent"], "meat_type")
+        self.assertEqual(captured_reqs[0].get("response_format"), {"type": "json_object"})
 
         bad_cm = MagicMock()
         bad_cm.__enter__.return_value.status = 200

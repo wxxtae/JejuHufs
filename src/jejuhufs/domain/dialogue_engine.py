@@ -166,8 +166,55 @@ QUESTION_AMMIYA_MAP: dict[str, dict[str, str]] = {
     },
 }
 
-# Default dynamic merchant quick-reply options per intent (fallback when DeepSeek is unavailable)
-DEFAULT_REPLY_OPTIONS_BY_INTENT: dict[str, tuple[dict[str, Any], ...]] = {
+# Lightweight fallback reply options (used only when DeepSeek is unavailable)
+FALLBACK_REPLY_OPTIONS: dict[str, tuple[dict[str, Any], ...]] = {
+    "default": (
+        {
+            "tone": "safe",
+            "label_ko": "아니요, 안 들어가요",
+            "reply_ko": "아니요, 안 들어가요",
+            "label_tourist": {
+                "ar_msa": "لا، غير موجود",
+                "ar_gulf": "لا، مو موجود",
+                "ar_egypt": "لا، مش موجود",
+                "ar_levant": "لا، مو موجود",
+                "id": "Tidak dipakai",
+                "ms": "Tiada",
+                "en": "No, not used",
+                "ko": "아니요, 안 들어가요",
+            },
+        },
+        {
+            "tone": "risk",
+            "label_ko": "네, 들어가요",
+            "reply_ko": "네, 들어가요",
+            "label_tourist": {
+                "ar_msa": "نعم، موجود",
+                "ar_gulf": "إيه، موجود",
+                "ar_egypt": "أيوة، موجود",
+                "ar_levant": "إيه، موجود",
+                "id": "Ya, dipakai",
+                "ms": "Ya, ada",
+                "en": "Yes, included",
+                "ko": "네, 들어가요",
+            },
+        },
+        {
+            "tone": "opt",
+            "label_ko": "빼고 해줄 수 있어요",
+            "reply_ko": "빼고 해줄 수 있어요",
+            "label_tourist": {
+                "ar_msa": "يمكن إزالته",
+                "ar_gulf": "يقدرون يشيلونه",
+                "ar_egypt": "ممكن يتشال",
+                "ar_levant": "بيقدر يشيله",
+                "id": "Bisa tanpa ini",
+                "ms": "Boleh buang",
+                "en": "Can leave it out",
+                "ko": "빼고 해줄 수 있어요",
+            },
+        },
+    ),
     "meat_type": (
         {
             "tone": "safe",
@@ -230,511 +277,7 @@ DEFAULT_REPLY_OPTIONS_BY_INTENT: dict[str, tuple[dict[str, Any], ...]] = {
             },
         },
     ),
-    "pork_broth": (
-        {
-            "tone": "safe",
-            "label_ko": "아니요, 돼지 안 들어가요",
-            "reply_ko": "아니요, 돼지고기나 돼지 육수는 안 들어가요",
-            "label_tourist": {
-                "ar_msa": "لا، بلا خنزير",
-                "ar_gulf": "لا، بدون خنزير",
-                "ar_egypt": "لا، من غير خنزير",
-                "ar_levant": "لا، بلا خنزير",
-                "id": "Tidak ada babi",
-                "ms": "Tiada babi",
-                "en": "No pork or pork broth",
-                "ko": "아니요, 돼지 안 들어가요",
-            },
-        },
-        {
-            "tone": "risk",
-            "label_ko": "네, 돼지 육수 들어가요",
-            "reply_ko": "네, 돼지 육수가 들어가요",
-            "label_tourist": {
-                "ar_msa": "نعم، فيه مرق خنزير",
-                "ar_gulf": "إيه، فيه مرقة خنزير",
-                "ar_egypt": "أيوة، فيه شوربة خنزير",
-                "ar_levant": "إيه، فيه مرقة خنزير",
-                "id": "Ya, pakai kaldu babi",
-                "ms": "Ya, guna stok babi",
-                "en": "Yes, pork broth used",
-                "ko": "네, 돼지 육수 들어가요",
-            },
-        },
-        {
-            "tone": "opt",
-            "label_ko": "다른 육수로 가능해요",
-            "reply_ko": "돼지 육수 빼고 멸치 육수로 해드릴 수 있어요",
-            "label_tourist": {
-                "ar_msa": "يمكن استبدال المرق",
-                "ar_gulf": "ممكن بمرقة ثانية",
-                "ar_egypt": "ممكن بشوربة تانية",
-                "ar_levant": "ممكن بمرقة تانية",
-                "id": "Bisa ganti kuah",
-                "ms": "Boleh tukar stok",
-                "en": "Can swap broth",
-                "ko": "다른 육수로 가능해요",
-            },
-        },
-    ),
-    "pork_topping": (
-        {
-            "tone": "safe",
-            "label_ko": "아니요, 고명 없어요",
-            "reply_ko": "아니요, 돼지고기 고명이나 다짐육은 안 들어가요",
-            "label_tourist": {
-                "ar_msa": "لا، بلا لحم خنزير",
-                "ar_gulf": "لا، بدون لحم خنزير",
-                "ar_egypt": "لا، من غير خنزير",
-                "ar_levant": "لا، بلا خنزير",
-                "id": "Tidak ada topping babi",
-                "ms": "Tiada hirisan babi",
-                "en": "No pork topping",
-                "ko": "아니요, 고명 없어요",
-            },
-        },
-        {
-            "tone": "risk",
-            "label_ko": "네, 돼지고기 들어가요",
-            "reply_ko": "네, 돼지고기가 들어가요",
-            "label_tourist": {
-                "ar_msa": "نعم، يحتوي على خنزير",
-                "ar_gulf": "إيه، فيه لحم خنزير",
-                "ar_egypt": "أيوة، فيه خنزير",
-                "ar_levant": "إيه، فيه خنزير",
-                "id": "Ya, ada daging babi",
-                "ms": "Ya, ada daging babi",
-                "en": "Yes, contains pork",
-                "ko": "네, 돼지고기 들어가요",
-            },
-        },
-        {
-            "tone": "opt",
-            "label_ko": "고명 빼고 가능해요",
-            "reply_ko": "돼지고기 고명은 빼고 해드릴 수 있어요",
-            "label_tourist": {
-                "ar_msa": "يمكن إزالته",
-                "ar_gulf": "نقدر نشيله",
-                "ar_egypt": "ممكن يتشال",
-                "ar_levant": "منقدر نشيله",
-                "id": "Bisa tanpa topping",
-                "ms": "Boleh tanpa inti",
-                "en": "Can omit pork",
-                "ko": "고명 빼고 가능해요",
-            },
-        },
-    ),
-    "lard": (
-        {
-            "tone": "safe",
-            "label_ko": "식용유만 써요",
-            "reply_ko": "아니요, 돼지기름 안 쓰고 식용유만 써요",
-            "label_tourist": {
-                "ar_msa": "زيت نباتي فقط",
-                "ar_gulf": "زيت نباتي بس",
-                "ar_egypt": "زيت نباتي بس",
-                "ar_levant": "زيت نباتي بس",
-                "id": "Hanya minyak nabati",
-                "ms": "Minyak sayuran sahaja",
-                "en": "Vegetable oil only",
-                "ko": "식용유만 써요",
-            },
-        },
-        {
-            "tone": "risk",
-            "label_ko": "돼지기름(라드) 써요",
-            "reply_ko": "네, 돼지기름(라드)을 써요",
-            "label_tourist": {
-                "ar_msa": "نعم، شحم خنزير",
-                "ar_gulf": "إيه، شحم خنزير",
-                "ar_egypt": "أيوة، دهن خنزير",
-                "ar_levant": "إيه، دهن خنزير",
-                "id": "Pakai lemak babi",
-                "ms": "Guna lemak babi",
-                "en": "Pork lard used",
-                "ko": "돼지기름(라드) 써요",
-            },
-        },
-        {
-            "tone": "opt",
-            "label_ko": "식용유로 따로 가능",
-            "reply_ko": "식용유로만 따로 구워드릴 수 있어요",
-            "label_tourist": {
-                "ar_msa": "يمكن بزيت نباتي",
-                "ar_gulf": "نقدر بزيت نباتي",
-                "ar_egypt": "ممكن بزيت عادي",
-                "ar_levant": "ممكن بزيت نباتي",
-                "id": "Bisa pakai minyak nabati",
-                "ms": "Boleh guna minyak sayur",
-                "en": "Can cook in veg oil",
-                "ko": "식용유로 따로 가능",
-            },
-        },
-    ),
-    "mirin": (
-        {
-            "tone": "safe",
-            "label_ko": "아니요, 술 안 넣어요",
-            "reply_ko": "아니요, 맛술이나 술은 안 들어가요",
-            "label_tourist": {
-                "ar_msa": "لا، بلا كحول طبخ",
-                "ar_gulf": "لا، بدون كحول طبخ",
-                "ar_egypt": "لا، من غير كحول",
-                "ar_levant": "لا، بلا كحول طبخ",
-                "id": "Tanpa alkohol masak",
-                "ms": "Tiada alkohol masakan",
-                "en": "No cooking alcohol",
-                "ko": "아니요, 술 안 넣어요",
-            },
-        },
-        {
-            "tone": "risk",
-            "label_ko": "네, 맛술 들어가요",
-            "reply_ko": "네, 양념에 맛술이 들어가요",
-            "label_tourist": {
-                "ar_msa": "نعم، فيه ميرين",
-                "ar_gulf": "إيه، فيه ميرين",
-                "ar_egypt": "أيوة، فيه ميرين",
-                "ar_levant": "إيه، فيه ميرين",
-                "id": "Ya, pakai mirin",
-                "ms": "Ya, guna mirin",
-                "en": "Yes, mirin used",
-                "ko": "네, 맛술 들어가요",
-            },
-        },
-        {
-            "tone": "opt",
-            "label_ko": "술 빼고 가능해요",
-            "reply_ko": "맛술 빼고 조리해드릴 수 있어요",
-            "label_tourist": {
-                "ar_msa": "يمكن بلا ميرين",
-                "ar_gulf": "نقدر نشيل الميرين",
-                "ar_egypt": "ممكن من غير ميرين",
-                "ar_levant": "ممكن بلا ميرين",
-                "id": "Bisa tanpa mirin",
-                "ms": "Boleh tanpa mirin",
-                "en": "Can omit mirin",
-                "ko": "술 빼고 가능해요",
-            },
-        },
-    ),
-    "cross_contamination": (
-        {
-            "tone": "safe",
-            "label_ko": "아니요, 따로 써요",
-            "reply_ko": "아니요, 돼지고기 조리 도구와 따로 써요",
-            "label_tourist": {
-                "ar_msa": "أدوات منفصلة",
-                "ar_gulf": "أدوات منفصلة",
-                "ar_egypt": "أدوات منفصلة",
-                "ar_levant": "أدوات منفصلة",
-                "id": "Alat terpisah",
-                "ms": "Alat berasingan",
-                "en": "Separate cookware",
-                "ko": "아니요, 따로 써요",
-            },
-        },
-        {
-            "tone": "risk",
-            "label_ko": "네, 같이 써요",
-            "reply_ko": "네, 돼지고기 조리하던 불판과 솥을 같이 써요",
-            "label_tourist": {
-                "ar_msa": "نعم، مشتركة",
-                "ar_gulf": "إيه، مشتركة",
-                "ar_egypt": "أيوة، مشتركة",
-                "ar_levant": "إيه، مشتركة",
-                "id": "Ya, dipakai bersama",
-                "ms": "Ya, dikongsi",
-                "en": "Yes, shared with pork",
-                "ko": "네, 같이 써요",
-            },
-        },
-        {
-            "tone": "opt",
-            "label_ko": "새 팬·따로 조리 가능",
-            "reply_ko": "요청하시면 따로 조리해드릴 수 있어요",
-            "label_tourist": {
-                "ar_msa": "يمكن طهيه منفصلاً",
-                "ar_gulf": "نقدر نطبخه لحاله",
-                "ar_egypt": "ممكن يتعمل لوحده",
-                "ar_levant": "ممكن ينطبخ لحاله",
-                "id": "Bisa dimasak terpisah",
-                "ms": "Boleh dimasak asing",
-                "en": "Can cook separately",
-                "ko": "새 팬·따로 조리 가능",
-            },
-        },
-    ),
-    "beef_dashida": (
-        {
-            "tone": "safe",
-            "label_ko": "아니요, 해물 육수만",
-            "reply_ko": "아니요, 소고기 다시다 안 쓰고 해물 육수만 써요",
-            "label_tourist": {
-                "ar_msa": "لا، مرق بحري فقط",
-                "ar_gulf": "لا، مرقة بحرية بس",
-                "ar_egypt": "لا، شوربة سمك بس",
-                "ar_levant": "لا، مرقة بحرية بس",
-                "id": "Tanpa dashida sapi",
-                "ms": "Tiada dashida lembu",
-                "en": "No beef seasoning",
-                "ko": "아니요, 해물 육수만",
-            },
-        },
-        {
-            "tone": "opt",
-            "label_ko": "네, 소고기 다시다",
-            "reply_ko": "네, 소고기 다시다가 들어가요",
-            "label_tourist": {
-                "ar_msa": "نعم، توابل بقر",
-                "ar_gulf": "إيه، بهارات بقر",
-                "ar_egypt": "أيوة، بهارات لحمة",
-                "ar_levant": "إيه، بهارات بقر",
-                "id": "Ya, pakai dashida sapi",
-                "ms": "Ya, guna dashida lembu",
-                "en": "Yes, beef dashida",
-                "ko": "네, 소고기 다시다",
-            },
-        },
-        {
-            "tone": "opt",
-            "label_ko": "빼고 해드릴 수 있어요",
-            "reply_ko": "다시다 빼고 해드릴 수 있어요",
-            "label_tourist": {
-                "ar_msa": "يمكن بدونه",
-                "ar_gulf": "نقدر بدونه",
-                "ar_egypt": "ممكن من غيره",
-                "ar_levant": "ممكن بدونه",
-                "id": "Bisa tanpa dashida",
-                "ms": "Boleh tanpa dashida",
-                "en": "Can omit seasoning",
-                "ko": "빼고 해드릴 수 있어요",
-            },
-        },
-    ),
-    "spicy": (
-        {
-            "tone": "safe",
-            "label_ko": "안 매워요",
-            "reply_ko": "아니요, 안 매워요",
-            "label_tourist": {
-                "ar_msa": "غير حار",
-                "ar_gulf": "مو حار",
-                "ar_egypt": "مش حراق",
-                "ar_levant": "مو حار",
-                "id": "Tidak pedas",
-                "ms": "Tidak pedas",
-                "en": "Not spicy",
-                "ko": "안 매워요",
-            },
-        },
-        {
-            "tone": "opt",
-            "label_ko": "조금 매워요",
-            "reply_ko": "조금 매운 편이에요",
-            "label_tourist": {
-                "ar_msa": "حار قليلاً",
-                "ar_gulf": "حار شوي",
-                "ar_egypt": "حراق شوية",
-                "ar_levant": "حار شوي",
-                "id": "Agak pedas",
-                "ms": "Agak pedas",
-                "en": "Mildly spicy",
-                "ko": "조금 매워요",
-            },
-        },
-        {
-            "tone": "risk",
-            "label_ko": "많이 매워요",
-            "reply_ko": "많이 매운 편이에요",
-            "label_tourist": {
-                "ar_msa": "حار جداً",
-                "ar_gulf": "حار وايد",
-                "ar_egypt": "حراق أوي",
-                "ar_levant": "حار كتير",
-                "id": "Sangat pedas",
-                "ms": "Sangat pedas",
-                "en": "Very spicy",
-                "ko": "많이 매워요",
-            },
-        },
-        {
-            "tone": "opt",
-            "label_ko": "안 맵게 가능해요",
-            "reply_ko": "안 맵게 해드릴 수 있어요",
-            "label_tourist": {
-                "ar_msa": "يمكن بلا فلفل",
-                "ar_gulf": "نقدر نخليه مو حار",
-                "ar_egypt": "ممكن مش حراق",
-                "ar_levant": "ممكن بدون حد",
-                "id": "Bisa tidak pedas",
-                "ms": "Boleh kurang pedas",
-                "en": "Can make mild",
-                "ko": "안 맵게 가능해요",
-            },
-        },
-    ),
-    "seafood_allergy": (
-        {
-            "tone": "safe",
-            "label_ko": "갑각류 안 들어가요",
-            "reply_ko": "아니요, 새우나 게 같은 갑각류는 안 들어가요",
-            "label_tourist": {
-                "ar_msa": "بلا قشريات",
-                "ar_gulf": "بدون قشريات",
-                "ar_egypt": "من غير جمبري أو كابوريا",
-                "ar_levant": "بلا قشريات",
-                "id": "Tanpa kerang/udang",
-                "ms": "Tiada kerang/udang",
-                "en": "No shellfish",
-                "ko": "갑각류 안 들어가요",
-            },
-        },
-        {
-            "tone": "risk",
-            "label_ko": "네, 새우·게 들어가요",
-            "reply_ko": "네, 새우나 게 같은 갑각류가 들어가요",
-            "label_tourist": {
-                "ar_msa": "نعم، فيه قشريات",
-                "ar_gulf": "إيه، فيه قشريات",
-                "ar_egypt": "أيوة، فيه قشريات",
-                "ar_levant": "إيه، فيه قشريات",
-                "id": "Ya, ada kerang/udang",
-                "ms": "Ya, ada kerang/udang",
-                "en": "Yes, has shellfish",
-                "ko": "네, 새우·게 들어가요",
-            },
-        },
-        {
-            "tone": "opt",
-            "label_ko": "빼고 해드릴 수 있어요",
-            "reply_ko": "갑각류는 빼고 해드릴 수 있어요",
-            "label_tourist": {
-                "ar_msa": "يمكن إزالتها",
-                "ar_gulf": "نقدر نشيلها",
-                "ar_egypt": "ممكن يتشال",
-                "ar_levant": "منقدر نشيلها",
-                "id": "Bisa tanpa itu",
-                "ms": "Boleh buang",
-                "en": "Can leave it out",
-                "ko": "빼고 해드릴 수 있어요",
-            },
-        },
-    ),
-    "remove_risk": (
-        {
-            "tone": "safe",
-            "label_ko": "네, 빼고 가능해요",
-            "reply_ko": "네, 빼고 해드릴 수 있어요",
-            "label_tourist": {
-                "ar_msa": "نعم، ممكن إزالته",
-                "ar_gulf": "إيه، نقدر نشيله",
-                "ar_egypt": "أيوة، ممكن نشيله",
-                "ar_levant": "إيه، منقدر نشيله",
-                "id": "Ya, bisa dihilangkan",
-                "ms": "Ya, boleh buang",
-                "en": "Yes, can leave out",
-                "ko": "네, 빼고 가능해요",
-            },
-        },
-        {
-            "tone": "risk",
-            "label_ko": "죄송해요, 못 빼요",
-            "reply_ko": "이미 양념에 섞여 있어서 못 빼드려요",
-            "label_tourist": {
-                "ar_msa": "لا يمكن إزالته",
-                "ar_gulf": "للأسف ما نقدر نشيله",
-                "ar_egypt": "للأسف ما ينفعش",
-                "ar_levant": "للأسف ما منقدر",
-                "id": "Tidak bisa dihilangkan",
-                "ms": "Tidak boleh buang",
-                "en": "Cannot remove",
-                "ko": "죄송해요, 못 빼요",
-            },
-        },
-        {
-            "tone": "opt",
-            "label_ko": "원래 안 들어가요",
-            "reply_ko": "아니요, 원래 안 들어가요",
-            "label_tourist": {
-                "ar_msa": "غير موجود أصلاً",
-                "ar_gulf": "أصلاً مو موجود",
-                "ar_egypt": "أصلاً مش موجود",
-                "ar_levant": "أصلاً مو موجود",
-                "id": "Memang tidak dipakai",
-                "ms": "Memang tiada",
-                "en": "Not used anyway",
-                "ko": "원래 안 들어가요",
-            },
-        },
-    ),
-    "general_ingredients": (
-        {
-            "tone": "safe",
-            "label_ko": "해물·채소만 들어가요",
-            "reply_ko": "해산물과 채소만 들어가고 돼지고기와 술은 안 써요",
-            "label_tourist": {
-                "ar_msa": "بحري وخضار فقط",
-                "ar_gulf": "بحري وخضار بس",
-                "ar_egypt": "بحري وخضار بس",
-                "ar_levant": "بحري وخضار بس",
-                "id": "Hanya seafood & sayur",
-                "ms": "Makanan laut & sayur sahaja",
-                "en": "Seafood & veg only",
-                "ko": "해물·채소만 들어가요",
-            },
-        },
-        {
-            "tone": "opt",
-            "label_ko": "소고기·닭고기 포함",
-            "reply_ko": "돼지고기는 아니고 소고기나 닭고기가 들어가요",
-            "label_tourist": {
-                "ar_msa": "يحتوي على بقر/دجاج",
-                "ar_gulf": "فيه لحم بقر أو دجاج",
-                "ar_egypt": "فيه لحمة أو فراخ",
-                "ar_levant": "فيه بقر أو دجاج",
-                "id": "Ada sapi/ayam",
-                "ms": "Ada lembu/ayam",
-                "en": "Contains beef/chicken",
-                "ko": "소고기·닭고기 포함",
-            },
-        },
-        {
-            "tone": "risk",
-            "label_ko": "돼지고기·맛술 포함",
-            "reply_ko": "네, 돼지고기나 맛술이 들어가요",
-            "label_tourist": {
-                "ar_msa": "فيه خنزير أو كحول طبخ",
-                "ar_gulf": "فيه خنزير أو ميرين",
-                "ar_egypt": "فيه خنزير أو ميرين",
-                "ar_levant": "فيه خنزير أو ميرين",
-                "id": "Ada babi/mirin",
-                "ms": "Ada babi/mirin",
-                "en": "Has pork or mirin",
-                "ko": "돼지고기·맛술 포함",
-            },
-        },
-        {
-            "tone": "opt",
-            "label_ko": "빼고 조절 가능해요",
-            "reply_ko": "의심 재료는 빼고 해드릴 수 있어요",
-            "label_tourist": {
-                "ar_msa": "يمكن تعديل المكوّنات",
-                "ar_gulf": "نقدر نعدّل المكونات",
-                "ar_egypt": "ممكن نعدّل المكونات",
-                "ar_levant": "منقدر نعدّل المكونات",
-                "id": "Bisa disesuaikan",
-                "ms": "Boleh diubah suai",
-                "en": "Can customize",
-                "ko": "빼고 조절 가능해요",
-            },
-        },
-    ),
 }
-DEFAULT_REPLY_OPTIONS_BY_INTENT["cooking_oil"] = DEFAULT_REPLY_OPTIONS_BY_INTENT["lard"]
-DEFAULT_REPLY_OPTIONS_BY_INTENT["vinegar_alcohol"] = DEFAULT_REPLY_OPTIONS_BY_INTENT["mirin"]
-DEFAULT_REPLY_OPTIONS_BY_INTENT["ferment_alcohol"] = DEFAULT_REPLY_OPTIONS_BY_INTENT["mirin"]
-
 
 def _scrub_halal_claim(text: str) -> str:
     return re.sub(r"(حلال|halal|할랄)", "—", (text or "").strip(), flags=re.IGNORECASE)
@@ -744,7 +287,7 @@ def default_reply_options_for_intent(intent: str, target_lang: str = "ar_gulf") 
     """Return tailored fallback merchant quick-reply options for a question intent."""
     if target_lang not in LANG_PROFILES:
         target_lang = "ar_gulf"
-    raw_opts = DEFAULT_REPLY_OPTIONS_BY_INTENT.get(intent) or DEFAULT_REPLY_OPTIONS_BY_INTENT["general_ingredients"]
+    raw_opts = FALLBACK_REPLY_OPTIONS["meat_type"] if intent == "meat_type" else FALLBACK_REPLY_OPTIONS["default"]
     out: list[dict[str, str]] = []
     for opt in raw_opts:
         labels = opt["label_tourist"]
@@ -1181,7 +724,7 @@ def _analyze_merchant_reply(standard_ko: str, raw_jeju: str) -> tuple[str, str]:
     if saw_non_pork_meat:
         return ("yellow", "confirmed_non_pork_meat")
     if saw_generic_yes:
-        return ("red", "confirmed_pork")
+        return ("red", "confirmed_generic_yes")
     if saw_explicit_safe:
         return ("green", "confirmed_free")
     return ("yellow", "needs_followup")
@@ -1269,6 +812,7 @@ MERCHANT_REPLY_TEMPLATES: dict[str, dict[str, str]] = {
         "ko": "답변이 명확하지 않습니다. 돼지고기·돼지 육수·맛술 사용 여부를 다시 한 번 확인해 주세요.",
     },
 }
+MERCHANT_REPLY_TEMPLATES["confirmed_generic_yes"] = MERCHANT_REPLY_TEMPLATES["confirmed_pork"]
 
 
 def translate_dialogue_turn(
@@ -1292,11 +836,14 @@ def translate_dialogue_turn(
 
     if speaker == "tourist":
         fallback_intent = _detect_tourist_intent(cleaned)
+        model_error: str | None = None
         # 1) Model-first structured tourist turn (DeepSeek via OpenGateway)
         if tourist_model_fn is not None and cleaned:
             try:
                 model_out = tourist_model_fn(cleaned, target_lang, dish_name)
-                if isinstance(model_out, dict):
+                if isinstance(model_out, dict) and model_out.get("_error"):
+                    model_error = str(model_out["_error"])
+                elif isinstance(model_out, dict):
                     ko_m = str(model_out.get("merchant_korean") or "").strip()
                     if ko_m:
                         jeju_m = str(model_out.get("merchant_jeju") or ko_m).strip() or ko_m
@@ -1317,6 +864,7 @@ def translate_dialogue_turn(
                             "reply_options_source": opts_src,
                             "free_translation_used": True,
                             "translation_source": "opengateway_deepseek",
+                            "model_error": None,
                             "target_lang": {
                                 "code": lang["code"],
                                 "dir": lang["dir"],
@@ -1324,8 +872,8 @@ def translate_dialogue_turn(
                             },
                             "halal_claim_blocked": True,
                         }
-            except Exception:
-                pass
+            except Exception as exc:
+                model_error = type(exc).__name__
 
         # 2) Free-text translator fallback for ALL tourist inputs (not only general_ingredients)
         if free_translator_fn is not None and cleaned:
@@ -1345,6 +893,7 @@ def translate_dialogue_turn(
                         "reply_options_source": "fallback",
                         "free_translation_used": True,
                         "translation_source": "free_translator",
+                        "model_error": model_error,
                         "target_lang": {
                             "code": lang["code"],
                             "dir": lang["dir"],
@@ -1395,6 +944,7 @@ def translate_dialogue_turn(
             "reply_options_source": "fallback",
             "free_translation_used": False,
             "translation_source": "rule_fallback",
+            "model_error": model_error,
             "target_lang": {
                 "code": lang["code"],
                 "dir": lang["dir"],
@@ -1403,18 +953,21 @@ def translate_dialogue_turn(
             "halal_claim_blocked": True,
         }
 
-    # speaker == "merchant": Qwen3 decode (or rule) -> hard safety guardrail + DeepSeek contextual reply
+    # speaker == "merchant": Qwen3 decode (or rule) -> narrow critical safety guardrail + DeepSeek contextual reply
     decoded_ko = model_translation or normalize_jeju_text_rule(cleaned)
     guard_verdict, reason_code = _analyze_merchant_reply(decoded_ko, cleaned)
     verdict = guard_verdict
     ammiya_reply: str | None = None
     literal_translation: str | None = None
     reply_generation_source = "rule_template_fallback"
+    merchant_model_error: str | None = None
 
     if merchant_model_fn is not None and decoded_ko:
         try:
             model_reply = merchant_model_fn(decoded_ko, target_lang, question_context, dish_name)
-            if isinstance(model_reply, dict):
+            if isinstance(model_reply, dict) and model_reply.get("_error"):
+                merchant_model_error = str(model_reply["_error"])
+            elif isinstance(model_reply, dict):
                 cand_reply = str(model_reply.get("tourist_reply") or "").strip()
                 if cand_reply:
                     ammiya_reply = _scrub_halal_claim(cand_reply)
@@ -1423,16 +976,20 @@ def translate_dialogue_turn(
                         literal_translation = _scrub_halal_claim(cand_lit)
                     cand_light = str(model_reply.get("traffic_light") or "").strip().lower()
                     valid_lights = {"green", "yellow", "red"}
-                    if guard_verdict == "red":
+                    critical_red_reasons = {"confirmed_pork", "confirmed_lard", "confirmed_alcohol", "confirmed_cross"}
+                    if reason_code in critical_red_reasons:
                         verdict = "red"
                     elif reason_code in ("can_customize", "confirmed_non_pork_meat"):
                         verdict = "red" if cand_light == "red" else "yellow"
-                    elif guard_verdict == "yellow" and reason_code == "needs_followup":
-                        verdict = cand_light if cand_light in valid_lights else "yellow"
+                    elif reason_code in ("confirmed_generic_yes", "needs_followup"):
+                        # Contextual replies (e.g. "마늘 들어가요?" -> "네, 들어가요") follow the model
+                        verdict = cand_light if cand_light in valid_lights else ("yellow" if reason_code == "needs_followup" else guard_verdict)
                     elif guard_verdict == "green":
                         verdict = cand_light if cand_light in ("yellow", "red") else "green"
                     reply_generation_source = "opengateway_deepseek"
-        except Exception:
+                    merchant_model_error = None
+        except Exception as exc:
+            merchant_model_error = type(exc).__name__
             ammiya_reply = None
 
     if ammiya_reply is None:
@@ -1453,6 +1010,7 @@ def translate_dialogue_turn(
             translation_source or "mlx_qwen3_0.6b" if model_translation else "jeju_food_kb_rule"
         ),
         "reply_generation_source": reply_generation_source,
+        "model_error": merchant_model_error,
         "updated_traffic_light": verdict,
         "reason_code": reason_code,
         "tourist_reply": ammiya_reply,

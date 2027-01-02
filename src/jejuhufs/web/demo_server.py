@@ -474,6 +474,7 @@ def generate_tourist_turn_opengateway(
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": text.strip()},
         ],
+        "response_format": {"type": "json_object"},
         "temperature": 0.0,
         "max_tokens": 512,
     }
@@ -486,13 +487,18 @@ def generate_tourist_turn_opengateway(
     try:
         with urlopen(req, timeout=timeout_sec) as resp:
             if resp.status != 200:
+                print(f"[opengateway tourist] HTTP_{resp.status}", flush=True)
                 return None
             data = json.loads(resp.read().decode("utf-8"))
         choices = data.get("choices") or []
         if choices and isinstance(choices[0], dict):
             content = str((choices[0].get("message") or {}).get("content") or "").strip()
-            return _parse_json_object(content)
-    except Exception:  # noqa: BLE001
+            parsed = _parse_json_object(content)
+            if parsed is None:
+                print("[opengateway tourist] INVALID_JSON", flush=True)
+            return parsed
+    except Exception as exc:  # noqa: BLE001
+        print(f"[opengateway tourist] {type(exc).__name__}", flush=True)
         return None
     return None
 
@@ -542,6 +548,7 @@ def generate_merchant_reply_opengateway(
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": "\n".join(ctx_parts)},
         ],
+        "response_format": {"type": "json_object"},
         "temperature": 0.0,
         "max_tokens": 384,
     }
@@ -554,13 +561,18 @@ def generate_merchant_reply_opengateway(
     try:
         with urlopen(req, timeout=timeout_sec) as resp:
             if resp.status != 200:
+                print(f"[opengateway merchant] HTTP_{resp.status}", flush=True)
                 return None
             data = json.loads(resp.read().decode("utf-8"))
         choices = data.get("choices") or []
         if choices and isinstance(choices[0], dict):
             content = str((choices[0].get("message") or {}).get("content") or "").strip()
-            return _parse_json_object(content)
-    except Exception:  # noqa: BLE001
+            parsed = _parse_json_object(content)
+            if parsed is None:
+                print("[opengateway merchant] INVALID_JSON", flush=True)
+            return parsed
+    except Exception as exc:  # noqa: BLE001
+        print(f"[opengateway merchant] {type(exc).__name__}", flush=True)
         return None
     return None
 
@@ -859,6 +871,29 @@ def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
                     if tr.source != "rule_fallback":
                         model_translation = tr.standard
                         model_source = tr.source
+                has_og_key = bool(
+                    (os.environ.get("OPENGATEWAY_API_KEY") or os.environ.get("VISION_API_KEY") or "").strip()
+                )
+                diag_error: list[str | None] = [None]
+
+                def _tracked_tourist_fn(t: str, lang_c: str, d_name: str) -> dict[str, Any] | None:
+                    if not has_og_key:
+                        diag_error[0] = "NO_API_KEY"
+                        return None
+                    out = generate_tourist_turn_opengateway(t, lang_c, d_name)
+                    if out is None:
+                        diag_error[0] = "MODEL_FAILED"
+                    return out
+
+                def _tracked_merchant_fn(m_ko: str, lang_c: str, q_ko: str, d_name: str) -> dict[str, Any] | None:
+                    if not has_og_key:
+                        diag_error[0] = "NO_API_KEY"
+                        return None
+                    out = generate_merchant_reply_opengateway(m_ko, lang_c, q_ko, d_name)
+                    if out is None:
+                        diag_error[0] = "MODEL_FAILED"
+                    return out
+
                 res = translate_dialogue_turn(
                     speaker=speaker,
                     text=text,
@@ -867,11 +902,13 @@ def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
                     tone=str(data.get("tone", "jeju")),
                     model_translation=model_translation,
                     translation_source=model_source,
-                    free_translator_fn=translate_text_opengateway,
+                    free_translator_fn=translate_text_opengateway if has_og_key else None,
                     question_context=str(data.get("question_text", "")).strip(),
-                    tourist_model_fn=generate_tourist_turn_opengateway,
-                    merchant_model_fn=generate_merchant_reply_opengateway,
+                    tourist_model_fn=_tracked_tourist_fn,
+                    merchant_model_fn=_tracked_merchant_fn,
                 )
+                if res.get("model_error") is None and diag_error[0] is not None:
+                    res["model_error"] = diag_error[0]
                 self._send_json(res)
                 return
 

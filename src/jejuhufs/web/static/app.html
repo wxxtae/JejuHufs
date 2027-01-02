@@ -1366,85 +1366,288 @@
     .recent-section-title:first-child {
       margin-top: 0;
     }
-    /* Explore Level 1: Flat Grouped Spots List */
-    .explore-spot-list {
+    /* Explore Level 1: Two Accordions + Photo Card Views */
+    .explore-accordions {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .explore-accordion {
+      display: block;
+    }
+    .explore-accordion-summary {
+      list-style: none;
       background: var(--glass-surface, var(--surface));
       backdrop-filter: blur(18px) saturate(170%);
       -webkit-backdrop-filter: blur(18px) saturate(170%);
       border: 1px solid var(--glass-border);
-      border-radius: var(--radius-xl);
+      border-radius: var(--radius-lg);
       box-shadow: var(--glass-card-shadow);
-      overflow: hidden;
-    }
-    .explore-spot-row {
-      width: 100%;
-      border: none;
-      border-bottom: 1px solid var(--glass-border);
-      background: transparent;
-      color: var(--text);
-      min-block-size: 72px;
-      padding: 15px 16px;
+      min-block-size: 54px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: background var(--motion-fast), border-color var(--motion-fast);
+    }
+    .explore-accordion-summary::-webkit-details-marker {
+      display: none;
+    }
+    .explore-accordion-summary:hover {
+      background: var(--glass-row-hover);
+    }
+    .explore-accordion-summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .explore-accordion-lead {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .explore-accordion-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .explore-accordion-chev {
+      flex-shrink: 0;
+      color: var(--text-secondary);
+      transition: transform var(--motion-fast);
+    }
+    .explore-accordion[open] > .explore-accordion-summary .explore-accordion-chev {
+      transform: rotate(180deg);
+    }
+    .explore-accordion-body {
+      margin-top: 12px;
+    }
+    .explore-spot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .explore-spot-card {
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      background: var(--glass-surface, var(--surface));
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      box-shadow: var(--glass-card-shadow);
+      color: var(--text);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: start;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform var(--motion-fast), border-color var(--motion-fast), background var(--motion-fast);
+    }
+    .explore-spot-card:hover {
+      transform: translateY(-2px);
+      background: var(--glass-row-hover);
+    }
+    .explore-spot-card:active {
+      transform: scale(0.985);
+    }
+    .explore-spot-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .explore-spot-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-subtle);
+    }
+    .explore-spot-card-body {
+      padding: 10px 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 0;
+    }
+    .explore-spot-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .explore-spot-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .explore-spot-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .explore-count-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border-radius: var(--radius-pill);
+      padding: 2px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .explore-geo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .explore-geo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-block-size: 36px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-surface, var(--surface));
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--motion-fast), border-color var(--motion-fast), transform var(--motion-fast);
+    }
+    .explore-geo-btn:hover {
+      background: var(--glass-row-hover);
+    }
+    .explore-geo-btn:active {
+      transform: scale(0.97);
+    }
+    .explore-geo-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .explore-geo-btn[aria-pressed="true"] {
+      background: var(--accent-tint);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .explore-geo-status {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .explore-vendor-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .explore-vendor-card {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      background: var(--glass-surface, var(--surface));
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      box-shadow: var(--glass-card-shadow);
+      color: var(--text);
+      display: flex;
+      align-items: center;
       gap: 12px;
       text-align: start;
       font-family: inherit;
       cursor: pointer;
-      transition: background var(--motion-fast);
+      transition: transform var(--motion-fast), background var(--motion-fast), border-color var(--motion-fast);
     }
-    .explore-spot-row:last-child {
-      border-bottom: none;
-    }
-    .explore-spot-row:hover {
+    .explore-vendor-card:hover {
       background: var(--glass-row-hover);
+      transform: translateY(-1px);
     }
-    .explore-spot-row:active {
-      background: var(--glass-row-active);
+    .explore-vendor-card:active {
+      transform: scale(0.99);
     }
-    .explore-spot-copy {
+    .explore-vendor-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .explore-vendor-thumb {
+      width: 62px;
+      height: 62px;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      flex-shrink: 0;
+      display: block;
+      background: var(--surface-subtle);
+    }
+    .explore-vendor-meta {
       min-width: 0;
       flex: 1;
       display: flex;
       flex-direction: column;
       gap: 3px;
     }
-    .explore-spot-name {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.3;
-      color: var(--text);
-    }
-    .explore-spot-sub {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.4;
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .explore-spot-trail {
+    .explore-vendor-foot {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
+      flex-wrap: wrap;
+      margin-top: 2px;
     }
-    .explore-count-pill {
-      font-size: 12px;
+    .explore-dist-pill {
+      font-size: 11px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
-      color: var(--text-secondary);
-      background: var(--surface-subtle);
+      color: var(--accent);
+      background: var(--accent-tint);
       border-radius: var(--radius-pill);
-      padding: 3px 9px;
+      padding: 2px 7px;
       white-space: nowrap;
+    }
+    .explore-spot-ref {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     /* Explore Level 2: Dedicated Spot Detail View */
     .spot-hero {
       padding: 2px 2px 16px;
+    }
+    .spot-hero-media {
+      margin-bottom: 14px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      background: var(--surface-subtle);
+    }
+    .spot-hero-media img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
     }
     .spot-hero h1 {
       margin: 0;
@@ -1595,6 +1798,16 @@
     }
     .spot-vendor-row:active {
       background: var(--glass-row-active);
+    }
+    .spot-vendor-thumb {
+      width: 52px;
+      height: 52px;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      flex-shrink: 0;
+      display: block;
+      background: var(--surface-subtle);
     }
     .spot-vendor-info {
       min-width: 0;
@@ -2585,53 +2798,6 @@
         jeju: "사장님, 여기 돗고기나 돗 육수(돼지 뼈 국물) 들엄수과?",
         ko: "사장님, 이 음식에 돼지고기나 돼지 육수가 들어가나요?",
         riskReply: "네, 돼지 육수가 들어가요",
-        reply_options: [
-          {
-            tone: "safe",
-            label_ko: "아니요, 돼지 안 들어가요",
-            reply_ko: "아니요, 돼지고기나 돼지 육수는 안 들어가요",
-            label_tourist: {
-              ar_msa: "لا، بلا خنزير",
-              ar_gulf: "لا، بدون خنزير",
-              ar_egypt: "لا، من غير خنزير",
-              ar_levant: "لا، بلا خنزير",
-              id: "Tidak ada babi",
-              ms: "Tiada babi",
-              en: "No pork or pork broth",
-              ko: "아니요, 돼지 안 들어가요",
-            },
-          },
-          {
-            tone: "risk",
-            label_ko: "네, 돼지 육수 들어가요",
-            reply_ko: "네, 돼지 육수가 들어가요",
-            label_tourist: {
-              ar_msa: "نعم، فيه مرق خنزير",
-              ar_gulf: "إيه، فيه مرقة خنزير",
-              ar_egypt: "أيوة، فيه شوربة خنزير",
-              ar_levant: "إيه، فيه مرقة خنزير",
-              id: "Ya, pakai kaldu babi",
-              ms: "Ya, guna stok babi",
-              en: "Yes, pork broth used",
-              ko: "네, 돼지 육수 들어가요",
-            },
-          },
-          {
-            tone: "opt",
-            label_ko: "다른 육수로 가능해요",
-            reply_ko: "돼지 육수 빼고 멸치 육수로 해드릴 수 있어요",
-            label_tourist: {
-              ar_msa: "يمكن استبدال المرق",
-              ar_gulf: "ممكن بمرقة ثانية",
-              ar_egypt: "ممكن بشوربة تانية",
-              ar_levant: "ممكن بمرقة تانية",
-              id: "Bisa ganti kuah",
-              ms: "Boleh tukar stok",
-              en: "Can swap broth",
-              ko: "다른 육수로 가능해요",
-            },
-          },
-        ],
         label: {
           ar_msa: "هل يحتوي على لحم خنزير أو مرق خنزير؟",
           ar_gulf: "لحم خنزير أو مرقة خنزير؟",
@@ -2658,53 +2824,6 @@
         jeju: "사장님, 지질 때 돗지름(돼지기름) 써신가요?",
         ko: "사장님, 부치거나 볶을 때 돼지기름(라드)을 쓰시나요?",
         riskReply: "네, 돼지기름(라드)을 써요",
-        reply_options: [
-          {
-            tone: "safe",
-            label_ko: "식용유만 써요",
-            reply_ko: "아니요, 돼지기름 안 쓰고 식용유만 써요",
-            label_tourist: {
-              ar_msa: "زيت نباتي فقط",
-              ar_gulf: "زيت نباتي بس",
-              ar_egypt: "زيت نباتي بس",
-              ar_levant: "زيت نباتي بس",
-              id: "Hanya minyak nabati",
-              ms: "Minyak sayuran sahaja",
-              en: "Vegetable oil only",
-              ko: "식용유만 써요",
-            },
-          },
-          {
-            tone: "risk",
-            label_ko: "돼지기름(라드) 써요",
-            reply_ko: "네, 돼지기름(라드)을 써요",
-            label_tourist: {
-              ar_msa: "نعم، شحم خنزير",
-              ar_gulf: "إيه، شحم خنزير",
-              ar_egypt: "أيوة، دهن خنزير",
-              ar_levant: "إيه، دهن خنزير",
-              id: "Pakai lemak babi",
-              ms: "Guna lemak babi",
-              en: "Pork lard used",
-              ko: "돼지기름(라드) 써요",
-            },
-          },
-          {
-            tone: "opt",
-            label_ko: "식용유로 따로 가능",
-            reply_ko: "식용유로만 따로 구워드릴 수 있어요",
-            label_tourist: {
-              ar_msa: "يمكن بزيت نباتي",
-              ar_gulf: "نقدر بزيت نباتي",
-              ar_egypt: "ممكن بزيت عادي",
-              ar_levant: "ممكن بزيت نباتي",
-              id: "Bisa pakai minyak nabati",
-              ms: "Boleh guna minyak sayur",
-              en: "Can cook in veg oil",
-              ko: "식용유로 따로 가능",
-            },
-          },
-        ],
         label: {
           ar_msa: "هل يُستخدم شحم الخنزير في الطهي؟",
           ar_gulf: "يستخدمون شحم خنزير للطبخ؟",
@@ -2731,53 +2850,6 @@
         jeju: "사장님, 요리에 술이나 맛술(미림) 들엄수과?",
         ko: "사장님, 요리할 때 술이나 맛술(미림)이 들어가나요?",
         riskReply: "네, 맛술이 들어가요",
-        reply_options: [
-          {
-            tone: "safe",
-            label_ko: "아니요, 술 안 넣어요",
-            reply_ko: "아니요, 맛술이나 술은 안 들어가요",
-            label_tourist: {
-              ar_msa: "لا، بلا كحول طبخ",
-              ar_gulf: "لا، بدون كحول طبخ",
-              ar_egypt: "لا، من غير كحول",
-              ar_levant: "لا، بلا كحول طبخ",
-              id: "Tanpa alkohol masak",
-              ms: "Tiada alkohol masakan",
-              en: "No cooking alcohol",
-              ko: "아니요, 술 안 넣어요",
-            },
-          },
-          {
-            tone: "risk",
-            label_ko: "네, 맛술 들어가요",
-            reply_ko: "네, 양념에 맛술이 들어가요",
-            label_tourist: {
-              ar_msa: "نعم، فيه ميرين",
-              ar_gulf: "إيه، فيه ميرين",
-              ar_egypt: "أيوة، فيه ميرين",
-              ar_levant: "إيه، فيه ميرين",
-              id: "Ya, pakai mirin",
-              ms: "Ya, guna mirin",
-              en: "Yes, mirin used",
-              ko: "네, 맛술 들어가요",
-            },
-          },
-          {
-            tone: "opt",
-            label_ko: "술 빼고 가능해요",
-            reply_ko: "맛술 빼고 조리해드릴 수 있어요",
-            label_tourist: {
-              ar_msa: "يمكن بلا ميرين",
-              ar_gulf: "نقدر نشيل الميرين",
-              ar_egypt: "ممكن من غير ميرين",
-              ar_levant: "ممكن بلا ميرين",
-              id: "Bisa tanpa mirin",
-              ms: "Boleh tanpa mirin",
-              en: "Can omit mirin",
-              ko: "술 빼고 가능해요",
-            },
-          },
-        ],
         label: {
           ar_msa: "هل يحتوي على كحول الطبخ (الميرين أو السوجو)؟",
           ar_gulf: "فيه كحول طبخ (ميرين أو سوجو)؟",
@@ -2804,53 +2876,6 @@
         jeju: "사장님, 돗고기 굽던 불판이나 지름 같이 씀수과?",
         ko: "사장님, 돼지고기를 굽던 불판이나 기름을 같이 쓰시나요?",
         riskReply: "네, 돼지고기 불판과 기름을 같이 써요",
-        reply_options: [
-          {
-            tone: "safe",
-            label_ko: "아니요, 따로 써요",
-            reply_ko: "아니요, 돼지고기 조리 도구와 따로 써요",
-            label_tourist: {
-              ar_msa: "أدوات منفصلة",
-              ar_gulf: "أدوات منفصلة",
-              ar_egypt: "أدوات منفصلة",
-              ar_levant: "أدوات منفصلة",
-              id: "Alat terpisah",
-              ms: "Alat berasingan",
-              en: "Separate cookware",
-              ko: "아니요, 따로 써요",
-            },
-          },
-          {
-            tone: "risk",
-            label_ko: "네, 같이 써요",
-            reply_ko: "네, 돼지고기 조리하던 불판과 솥을 같이 써요",
-            label_tourist: {
-              ar_msa: "نعم، مشتركة",
-              ar_gulf: "إيه، مشتركة",
-              ar_egypt: "أيوة، مشتركة",
-              ar_levant: "إيه، مشتركة",
-              id: "Ya, dipakai bersama",
-              ms: "Ya, dikongsi",
-              en: "Yes, shared with pork",
-              ko: "네, 같이 써요",
-            },
-          },
-          {
-            tone: "opt",
-            label_ko: "새 팬·따로 조리 가능",
-            reply_ko: "요청하시면 따로 조리해드릴 수 있어요",
-            label_tourist: {
-              ar_msa: "يمكن طهيه منفصلاً",
-              ar_gulf: "نقدر نطبخه لحاله",
-              ar_egypt: "ممكن يتعمل لوحده",
-              ar_levant: "ممكن ينطبخ لحاله",
-              id: "Bisa dimasak terpisah",
-              ms: "Boleh dimasak asing",
-              en: "Can cook separately",
-              ko: "새 팬·따로 조리 가능",
-            },
-          },
-        ],
         label: {
           ar_msa: "هل تُستخدم الشواية أو الزيت نفسه لطهي لحم الخنزير؟",
           ar_gulf: "تستخدمون نفس الشواية أو الزيت للخنزير؟",
@@ -3389,6 +3414,11 @@
       exploreSubView: "spots",
       exploreSpotId: null,
       exploreVendorId: null,
+      exploreSpotsOpen: true,
+      exploreVendorsOpen: true,
+      userGeo: null,
+      userGeoStatus: "idle",
+      userGeoCheckedPerm: false,
       exploreVendorGuide: null,
       exploreVendorDishIdx: 0,
       exploreVendorResultByIdx: {},
@@ -4659,7 +4689,16 @@
 
     const EXPLORE_COPY = {
       ko: {
-        placesHeading: "추천 점포",
+        spotsToggleTitle: "제주 둘러보기",
+        vendorsToggleTitle: "추천 무슬림 친화 식당",
+        geoSortIdle: "내 위치 가까운 순",
+        geoSortLoading: "위치 확인 중...",
+        geoSortActive: "현재 위치 기준 거리순",
+        geoStatusReady: "현재 위치에서 가까운 순",
+        geoStatusDenied: "위치 권한을 허용하면 거리순 정렬됩니다",
+        geoStatusUnsupported: "브라우저에서 위치를 지원하지 않습니다",
+        geoStatusHint: "전체 검증 식당 거리순 정렬 가능",
+        placesHeading: "근처 추천 점포 (거리순)",
         placeCount: (n) => `${n}곳`,
         menuHeading: "메뉴",
         dishCount: (n) => `${n}개`,
@@ -4681,7 +4720,16 @@
         },
       },
       en: {
-        placesHeading: "Places to check",
+        spotsToggleTitle: "Explore Jeju",
+        vendorsToggleTitle: "Recommended Muslim-Friendly Dining",
+        geoSortIdle: "Sort by my location",
+        geoSortLoading: "Locating...",
+        geoSortActive: "Nearest to me",
+        geoStatusReady: "Sorted nearest to your location",
+        geoStatusDenied: "Allow location access to sort by distance",
+        geoStatusUnsupported: "Location unavailable in this browser",
+        geoStatusHint: "Tap to sort all places by distance",
+        placesHeading: "Nearby places (by distance)",
         placeCount: (n) => `${n}`,
         menuHeading: "Menu",
         dishCount: (n) => `${n} items`,
@@ -4703,7 +4751,16 @@
         },
       },
       ar: {
-        placesHeading: "أماكن مقترحة",
+        spotsToggleTitle: "استكشف جيجو",
+        vendorsToggleTitle: "مطاعم مقترحة صديقة للمسلمين",
+        geoSortIdle: "الأقرب لموقعي",
+        geoSortLoading: "جارٍ تحديد الموقع...",
+        geoSortActive: "مرتبة من الأقرب لموقعي",
+        geoStatusReady: "مرتبة حسب المسافة من موقعك الحالي",
+        geoStatusDenied: "اسمح بالوصول للموقع للترتيب حسب المسافة",
+        geoStatusUnsupported: "تحديد الموقع غير مدعوم في هذا المتصفح",
+        geoStatusHint: "اضغط لترتيب جميع المطاعم من الأقرب",
+        placesHeading: "أماكن قريبة حسب المسافة",
         placeCount: (n) => `${n}`,
         menuHeading: "القائمة",
         dishCount: (n) => `${n} أطباق`,
@@ -4725,7 +4782,16 @@
         },
       },
       id: {
-        placesHeading: "Tempat pilihan",
+        spotsToggleTitle: "Jelajah Jeju",
+        vendorsToggleTitle: "Restoran Ramah Muslim Pilihan",
+        geoSortIdle: "Urutkan dari lokasiku",
+        geoSortLoading: "Mencari lokasi...",
+        geoSortActive: "Terdekat dari lokasiku",
+        geoStatusReady: "Diurutkan dari lokasi Anda saat ini",
+        geoStatusDenied: "Izinkan akses lokasi untuk urutkan jarak",
+        geoStatusUnsupported: "Lokasi tidak didukung di browser ini",
+        geoStatusHint: "Ketuk untuk urutkan dari jarak terdekat",
+        placesHeading: "Tempat terdekat (sesuai jarak)",
         placeCount: (n) => `${n}`,
         menuHeading: "Menu",
         dishCount: (n) => `${n} menu`,
@@ -4747,7 +4813,16 @@
         },
       },
       ms: {
-        placesHeading: "Tempat pilihan",
+        spotsToggleTitle: "Teroka Jeju",
+        vendorsToggleTitle: "Restoran Mesra Muslim Pilihan",
+        geoSortIdle: "Susun ikut lokasi saya",
+        geoSortLoading: "Mengesan lokasi...",
+        geoSortActive: "Terdekat dari lokasi saya",
+        geoStatusReady: "Disusun dari lokasi semasa anda",
+        geoStatusDenied: "Benarkan akses lokasi untuk susunan jarak",
+        geoStatusUnsupported: "Lokasi tidak disokong pelayar ini",
+        geoStatusHint: "Ketik untuk susun ikut jarak terdekat",
+        placesHeading: "Tempat terdekat (ikut jarak)",
         placeCount: (n) => `${n}`,
         menuHeading: "Menu",
         dishCount: (n) => `${n} menu`,
@@ -4779,6 +4854,8 @@
       chevRight: `<svg class="chev chev-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`,
       chevBack: `<svg class="chev-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>`,
       chevDown: `<svg class="spot-disclosure-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`,
+      accChev: `<svg class="explore-accordion-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`,
+      locate: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>`,
       alert: `<svg class="spot-notice-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
       mapPin: `<svg class="vendor-meta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
       clock: `<svg class="vendor-meta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
@@ -4787,6 +4864,71 @@
 
     function isSafeHttpUrl(url) {
       return typeof url === "string" && /^https?:\/\//i.test(url.trim());
+    }
+
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const r = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return 2 * r * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
+
+    function formatDistanceKm(km) {
+      if (typeof km !== "number" || !Number.isFinite(km)) return "";
+      if (km < 0.1) return "100m";
+      if (km < 1) return `${Math.round((km * 1000) / 50) * 50}m`;
+      if (km >= 100) return `${Math.round(km)} km`;
+      return `${km.toFixed(1)} km`;
+    }
+
+    function requestUserLocation(silent = false) {
+      if (!navigator.geolocation) {
+        if (!silent) {
+          state.userGeoStatus = "unsupported";
+          renderExploreView();
+        }
+        return;
+      }
+      if (!silent) {
+        state.userGeoStatus = "loading";
+        renderExploreView();
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.userGeo = {
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+          };
+          state.userGeoStatus = "ready";
+          if (state.mode === "explore" && state.exploreSubView === "spots") {
+            renderExploreView();
+          }
+        },
+        () => {
+          if (!silent) {
+            state.userGeoStatus = "denied";
+            renderExploreView();
+          }
+        },
+        { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+      );
+    }
+
+    function maybeAutoResolveLocation() {
+      if (state.userGeoCheckedPerm || state.userGeo || !navigator.geolocation) return;
+      state.userGeoCheckedPerm = true;
+      if (navigator.permissions && typeof navigator.permissions.query === "function") {
+        navigator.permissions
+          .query({ name: "geolocation" })
+          .then((perm) => {
+            if (perm && perm.state === "granted") requestUserLocation(true);
+          })
+          .catch(() => {});
+      }
     }
 
     function extractFirstSentence(text) {
@@ -4896,6 +5038,19 @@
       const { main, sub } = splitSpotTitle(sp.title);
       const hero = document.createElement("header");
       hero.className = "spot-hero";
+
+      if (sp.image_url) {
+        const media = document.createElement("div");
+        media.className = "spot-hero-media";
+        const img = document.createElement("img");
+        img.src = sp.image_url;
+        img.alt = main;
+        img.width = 800;
+        img.height = 450;
+        img.setAttribute("fetchpriority", "high");
+        media.appendChild(img);
+        hero.appendChild(media);
+      }
 
       const h1 = document.createElement("h1");
       h1.tabIndex = -1;
@@ -5010,6 +5165,17 @@
           const targetVendorId = v.vendor_id || v.board_id;
           row.dataset.boardId = targetVendorId;
 
+          if (v.hero_image_url) {
+            const thumb = document.createElement("img");
+            thumb.className = "spot-vendor-thumb";
+            thumb.src = v.hero_image_url;
+            thumb.alt = v.shop_name || "";
+            thumb.width = 52;
+            thumb.height = 52;
+            thumb.loading = "lazy";
+            row.appendChild(thumb);
+          }
+
           const info = document.createElement("span");
           info.className = "spot-vendor-info";
 
@@ -5023,6 +5189,13 @@
           nameBdi.textContent = v.shop_name;
           nameEl.appendChild(nameBdi);
           titleRow.appendChild(nameEl);
+
+          if (typeof v.distance_km === "number") {
+            const dPill = document.createElement("span");
+            dPill.className = "explore-dist-pill";
+            dPill.textContent = formatDistanceKm(v.distance_km);
+            titleRow.appendChild(dPill);
+          }
 
           if (v.prayer_room) {
             const pPill = document.createElement("span");
@@ -5151,7 +5324,7 @@
       state.mode = "explore";
       state.exploreSubView = "vendor";
       state.exploreVendorId = vendorId;
-      state.exploreSpotId = (sp && sp.id) || state.exploreSpotId || null;
+      state.exploreSpotId = sp ? sp.id : null;
       state.exploreVendorGuide = null;
       state.exploreVendorResultByIdx = {};
       loadExploreVendorGuide(vendorId, true);
@@ -5416,6 +5589,12 @@
       const ex = exploreCopy();
       const isAr = state.targetLang.startsWith("ar_");
       const spots = state.extResult ? state.extResult.explore : [];
+      const rawVendors =
+        state.extResult && Array.isArray(state.extResult.all_vendors)
+          ? state.extResult.all_vendors
+          : [];
+      maybeAutoResolveLocation();
+
       view.innerHTML = `
         <section class="section-head">
           <h1 class="${isAr ? "ar" : ""}">${c.exploreTitle}</h1>
@@ -5432,50 +5611,257 @@
         renderExploreErrorState(view, ex.loadErrorSpots, ex.retryBtn, () => loadExtensions(), isAr);
         return;
       }
-      const stack = document.createElement("div");
-      stack.className = "explore-spot-list";
-      stack.id = "exploreStack";
-      view.appendChild(stack);
-      spots.forEach((sp) => {
+
+      const accordions = document.createElement("div");
+      accordions.className = "explore-accordions";
+      accordions.id = "exploreStack";
+      view.appendChild(accordions);
+
+      // Accordion 1: 제주 둘러보기 (Cultural Heritage Spots — Photo Card Grid)
+      const spotsAcc = document.createElement("details");
+      spotsAcc.className = "explore-accordion";
+      spotsAcc.id = "exploreSpotsAccordion";
+      spotsAcc.open = state.exploreSpotsOpen;
+      spotsAcc.addEventListener("toggle", () => {
+        state.exploreSpotsOpen = spotsAcc.open;
+      });
+
+      const spotsSum = document.createElement("summary");
+      spotsSum.className = "explore-accordion-summary";
+      const spotsLead = document.createElement("span");
+      spotsLead.className = "explore-accordion-lead";
+      const spotsTitle = document.createElement("span");
+      spotsTitle.className = isAr ? "explore-accordion-title ar" : "explore-accordion-title";
+      spotsTitle.textContent = ex.spotsToggleTitle;
+      const spotsPill = document.createElement("span");
+      spotsPill.className = isAr ? "explore-count-pill ar" : "explore-count-pill";
+      spotsPill.textContent = ex.placeCount(spots.length);
+      spotsLead.appendChild(spotsTitle);
+      spotsLead.appendChild(spotsPill);
+      spotsSum.appendChild(spotsLead);
+      spotsSum.insertAdjacentHTML("beforeend", EXPLORE_ICONS.accChev);
+      spotsAcc.appendChild(spotsSum);
+
+      const spotsBody = document.createElement("div");
+      spotsBody.className = "explore-accordion-body";
+      const spotGrid = document.createElement("div");
+      spotGrid.className = "explore-spot-grid";
+
+      spots.forEach((sp, idx) => {
         const { main, sub } = splitSpotTitle(sp.title);
         const vendorCount = getSpotVendors(sp).length;
 
-        const row = document.createElement("button");
-        row.type = "button";
-        row.className = "explore-spot-row";
-        row.dataset.spotId = sp.id;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "explore-spot-card";
+        card.dataset.spotId = sp.id;
 
-        const copy = document.createElement("span");
-        copy.className = "explore-spot-copy";
+        if (sp.image_url) {
+          const img = document.createElement("img");
+          img.className = "explore-spot-thumb";
+          img.src = sp.image_url;
+          img.alt = main;
+          img.width = 800;
+          img.height = 450;
+          if (idx >= 2) img.loading = "lazy";
+          card.appendChild(img);
+        }
+
+        const body = document.createElement("span");
+        body.className = "explore-spot-card-body";
+
+        const head = document.createElement("span");
+        head.className = "explore-spot-card-head";
 
         const nameEl = document.createElement("span");
         nameEl.className = isAr ? "explore-spot-name ar" : "explore-spot-name";
         nameEl.textContent = main;
-        copy.appendChild(nameEl);
+        head.appendChild(nameEl);
+
+        if (vendorCount) {
+          const pill = document.createElement("span");
+          pill.className = isAr ? "explore-count-pill ar" : "explore-count-pill";
+          pill.textContent = ex.placeCount(vendorCount);
+          head.appendChild(pill);
+        }
+        body.appendChild(head);
 
         const subText = sub || extractFirstSentence(sp.story);
         if (subText) {
           const subEl = document.createElement("span");
           subEl.className = isAr ? "explore-spot-sub ar" : "explore-spot-sub";
           subEl.textContent = subText;
-          copy.appendChild(subEl);
+          body.appendChild(subEl);
         }
-        row.appendChild(copy);
 
-        const trail = document.createElement("span");
-        trail.className = "explore-spot-trail";
-        if (vendorCount) {
-          const pill = document.createElement("span");
-          pill.className = isAr ? "explore-count-pill ar" : "explore-count-pill";
-          pill.textContent = ex.placeCount(vendorCount);
-          trail.appendChild(pill);
-        }
-        trail.insertAdjacentHTML("beforeend", EXPLORE_ICONS.chevRight);
-        row.appendChild(trail);
-
-        row.addEventListener("click", () => openExploreSpotPage(sp.id));
-        stack.appendChild(row);
+        card.appendChild(body);
+        card.addEventListener("click", () => openExploreSpotPage(sp.id));
+        spotGrid.appendChild(card);
       });
+
+      spotsBody.appendChild(spotGrid);
+      spotsAcc.appendChild(spotsBody);
+      accordions.appendChild(spotsAcc);
+
+      // Accordion 2: 추천 무슬림 친화 식당 (All Vetted & Reference Restaurants — GPS Distance Sort + Card View)
+      if (rawVendors.length) {
+        const vendorsAcc = document.createElement("details");
+        vendorsAcc.className = "explore-accordion";
+        vendorsAcc.id = "exploreVendorsAccordion";
+        vendorsAcc.open = state.exploreVendorsOpen;
+        vendorsAcc.addEventListener("toggle", () => {
+          state.exploreVendorsOpen = vendorsAcc.open;
+        });
+
+        const vendorsSum = document.createElement("summary");
+        vendorsSum.className = "explore-accordion-summary";
+        const vendorsLead = document.createElement("span");
+        vendorsLead.className = "explore-accordion-lead";
+        const vendorsTitle = document.createElement("span");
+        vendorsTitle.className = isAr ? "explore-accordion-title ar" : "explore-accordion-title";
+        vendorsTitle.textContent = ex.vendorsToggleTitle;
+        const vendorsPill = document.createElement("span");
+        vendorsPill.className = isAr ? "explore-count-pill ar" : "explore-count-pill";
+        vendorsPill.textContent = ex.placeCount(rawVendors.length);
+        vendorsLead.appendChild(vendorsTitle);
+        vendorsLead.appendChild(vendorsPill);
+        vendorsSum.appendChild(vendorsLead);
+        vendorsSum.insertAdjacentHTML("beforeend", EXPLORE_ICONS.accChev);
+        vendorsAcc.appendChild(vendorsSum);
+
+        const vendorsBody = document.createElement("div");
+        vendorsBody.className = "explore-accordion-body";
+
+        const geoBar = document.createElement("div");
+        geoBar.className = "explore-geo-bar";
+
+        const geoBtn = document.createElement("button");
+        geoBtn.type = "button";
+        geoBtn.className = isAr ? "explore-geo-btn ar" : "explore-geo-btn";
+        geoBtn.id = "exploreGeoSortBtn";
+        geoBtn.setAttribute("aria-pressed", state.userGeoStatus === "ready" ? "true" : "false");
+        const geoLabel =
+          state.userGeoStatus === "loading"
+            ? ex.geoSortLoading
+            : state.userGeoStatus === "ready"
+              ? ex.geoSortActive
+              : ex.geoSortIdle;
+        geoBtn.innerHTML = `${EXPLORE_ICONS.locate}<span></span>`;
+        geoBtn.querySelector("span").textContent = geoLabel;
+        geoBtn.addEventListener("click", () => requestUserLocation(false));
+        geoBar.appendChild(geoBtn);
+
+        const geoStatus = document.createElement("span");
+        geoStatus.className = isAr ? "explore-geo-status ar" : "explore-geo-status";
+        geoStatus.textContent =
+          state.userGeoStatus === "ready"
+            ? ex.geoStatusReady
+            : state.userGeoStatus === "denied"
+              ? ex.geoStatusDenied
+              : state.userGeoStatus === "unsupported"
+                ? ex.geoStatusUnsupported
+                : ex.geoStatusHint;
+        geoBar.appendChild(geoStatus);
+        vendorsBody.appendChild(geoBar);
+
+        const vendorList = rawVendors.map((v) => {
+          const userDistKm =
+            state.userGeo && typeof v.lat === "number" && typeof v.lng === "number"
+              ? haversineKm(state.userGeo.lat, state.userGeo.lng, v.lat, v.lng)
+              : null;
+          return { ...v, _userDistKm: userDistKm };
+        });
+
+        if (state.userGeo) {
+          vendorList.sort((a, b) => {
+            const da = typeof a._userDistKm === "number" ? a._userDistKm : Number.POSITIVE_INFINITY;
+            const db = typeof b._userDistKm === "number" ? b._userDistKm : Number.POSITIVE_INFINITY;
+            return da - db;
+          });
+        }
+
+        const cardsWrap = document.createElement("div");
+        cardsWrap.className = "explore-vendor-cards";
+        cardsWrap.id = "exploreAllVendorsList";
+
+        vendorList.forEach((v) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "explore-vendor-card";
+          const targetVendorId = v.vendor_id || v.board_id;
+          card.dataset.boardId = targetVendorId;
+
+          if (v.hero_image_url) {
+            const thumb = document.createElement("img");
+            thumb.className = "explore-vendor-thumb";
+            thumb.src = v.hero_image_url;
+            thumb.alt = v.shop_name || "";
+            thumb.width = 62;
+            thumb.height = 62;
+            thumb.loading = "lazy";
+            card.appendChild(thumb);
+          }
+
+          const meta = document.createElement("span");
+          meta.className = "explore-vendor-meta";
+
+          const titleRow = document.createElement("span");
+          titleRow.className = "spot-vendor-title-row";
+          const nameEl = document.createElement("span");
+          nameEl.className = "spot-vendor-name";
+          const nameBdi = document.createElement("bdi");
+          nameBdi.dir = "ltr";
+          nameBdi.lang = "ko";
+          nameBdi.textContent = v.shop_name;
+          nameEl.appendChild(nameBdi);
+          titleRow.appendChild(nameEl);
+
+          if (v.prayer_room) {
+            const pPill = document.createElement("span");
+            pPill.className = isAr ? "spot-prayer-pill ar" : "spot-prayer-pill";
+            pPill.textContent = ex.prayerBadge;
+            titleRow.appendChild(pPill);
+          }
+          meta.appendChild(titleRow);
+
+          if (v.tag) {
+            const tagEl = document.createElement("span");
+            tagEl.className = isAr ? "spot-vendor-tag ar" : "spot-vendor-tag";
+            tagEl.textContent = v.tag;
+            meta.appendChild(tagEl);
+          }
+
+          const foot = document.createElement("span");
+          foot.className = "explore-vendor-foot";
+          if (typeof v._userDistKm === "number") {
+            const dPill = document.createElement("span");
+            dPill.className = "explore-dist-pill";
+            dPill.textContent = formatDistanceKm(v._userDistKm);
+            foot.appendChild(dPill);
+          } else if (typeof v.nearest_distance_km === "number") {
+            const dPill = document.createElement("span");
+            dPill.className = "explore-dist-pill";
+            dPill.textContent = formatDistanceKm(v.nearest_distance_km);
+            foot.appendChild(dPill);
+          }
+          if (v.nearest_spot_name) {
+            const sRef = document.createElement("span");
+            sRef.className = isAr ? "explore-spot-ref ar" : "explore-spot-ref";
+            sRef.textContent = splitSpotTitle(v.nearest_spot_name).main;
+            foot.appendChild(sRef);
+          }
+          if (foot.children.length) meta.appendChild(foot);
+
+          card.appendChild(meta);
+          card.insertAdjacentHTML("beforeend", EXPLORE_ICONS.chevRight);
+          card.addEventListener("click", () => openExploreVendorPage(targetVendorId, null));
+          cardsWrap.appendChild(card);
+        });
+
+        vendorsBody.appendChild(cardsWrap);
+        vendorsAcc.appendChild(vendorsBody);
+        accordions.appendChild(vendorsAcc);
+      }
     }
 
     async function askCustomQuestion(text) {
