@@ -3554,6 +3554,7 @@
       exploreVendorsOpen: true,
       exploreSpotsPage: 0,
       exploreVendorsPage: 0,
+      exploreSpotVendorsPage: 0,
       userGeo: null,
       userGeoStatus: "idle",
       userGeoCheckedPerm: false,
@@ -5146,10 +5147,52 @@
       return Array.isArray(sp.recommended_vendors) ? sp.recommended_vendors : [];
     }
 
+    const EXPLORE_SPOTS_PER_PAGE = 4;
+    const EXPLORE_VENDORS_PER_PAGE = 6;
+
+    function buildExplorePager({ page, totalPages, idPrefix, isAr, ex, onChange }) {
+      const nav = document.createElement("div");
+      nav.className = "explore-pager";
+      nav.id = idPrefix;
+
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = isAr ? "explore-page-btn ar" : "explore-page-btn";
+      prevBtn.id = `${idPrefix}Prev`;
+      prevBtn.disabled = page <= 0;
+      prevBtn.innerHTML = `${EXPLORE_ICONS.chevBack}<span></span>`;
+      prevBtn.querySelector("span").textContent = ex.prevPage || "이전";
+      prevBtn.addEventListener("click", () => {
+        if (page > 0) onChange(page - 1);
+      });
+
+      const ind = document.createElement("span");
+      ind.className = "explore-page-indicator";
+      ind.id = `${idPrefix}Indicator`;
+      ind.textContent = `${page + 1} / ${totalPages}`;
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = isAr ? "explore-page-btn ar" : "explore-page-btn";
+      nextBtn.id = `${idPrefix}Next`;
+      nextBtn.disabled = page >= totalPages - 1;
+      nextBtn.innerHTML = `<span></span>${EXPLORE_ICONS.chevRight}`;
+      nextBtn.querySelector("span").textContent = ex.nextPage || "다음";
+      nextBtn.addEventListener("click", () => {
+        if (page < totalPages - 1) onChange(page + 1);
+      });
+
+      nav.appendChild(prevBtn);
+      nav.appendChild(ind);
+      nav.appendChild(nextBtn);
+      return nav;
+    }
+
     function openExploreSpotPage(spotId) {
       state.mode = "explore";
       state.exploreSubView = "spot";
       state.exploreSpotId = spotId;
+      state.exploreSpotVendorsPage = 0;
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
       const heading = $("exploreSpotView").querySelector("h1");
@@ -5331,10 +5374,19 @@
         secHead.appendChild(secCount);
         sec.appendChild(secHead);
 
+        const totalSpotVendorPages = Math.max(1, Math.ceil(vendors.length / EXPLORE_VENDORS_PER_PAGE));
+        state.exploreSpotVendorsPage = Math.min(
+          Math.max(0, state.exploreSpotVendorsPage || 0),
+          totalSpotVendorPages - 1
+        );
+        const spotVendorStart = state.exploreSpotVendorsPage * EXPLORE_VENDORS_PER_PAGE;
+        const pageVendors = vendors.slice(spotVendorStart, spotVendorStart + EXPLORE_VENDORS_PER_PAGE);
+
         const list = document.createElement("div");
         list.className = "spot-vendor-list";
+        list.id = "exploreSpotVendorsList";
 
-        vendors.forEach((v) => {
+        pageVendors.forEach((v) => {
           const row = document.createElement("button");
           row.type = "button";
           row.className = "spot-vendor-row";
@@ -5397,6 +5449,21 @@
         });
 
         sec.appendChild(list);
+        if (totalSpotVendorPages > 1) {
+          sec.appendChild(
+            buildExplorePager({
+              page: state.exploreSpotVendorsPage,
+              totalPages: totalSpotVendorPages,
+              idPrefix: "exploreSpotVendorsPager",
+              isAr,
+              ex,
+              onChange: (nextPage) => {
+                state.exploreSpotVendorsPage = nextPage;
+                renderExploreSpotView();
+              },
+            })
+          );
+        }
         view.appendChild(sec);
       }
 
@@ -5757,47 +5824,6 @@
         disc.textContent = guide.disclaimer;
         view.appendChild(disc);
       }
-    }
-
-    const EXPLORE_SPOTS_PER_PAGE = 4;
-    const EXPLORE_VENDORS_PER_PAGE = 6;
-
-    function buildExplorePager({ page, totalPages, idPrefix, isAr, ex, onChange }) {
-      const nav = document.createElement("div");
-      nav.className = "explore-pager";
-      nav.id = idPrefix;
-
-      const prevBtn = document.createElement("button");
-      prevBtn.type = "button";
-      prevBtn.className = isAr ? "explore-page-btn ar" : "explore-page-btn";
-      prevBtn.id = `${idPrefix}Prev`;
-      prevBtn.disabled = page <= 0;
-      prevBtn.innerHTML = `${EXPLORE_ICONS.chevBack}<span></span>`;
-      prevBtn.querySelector("span").textContent = ex.prevPage || "이전";
-      prevBtn.addEventListener("click", () => {
-        if (page > 0) onChange(page - 1);
-      });
-
-      const ind = document.createElement("span");
-      ind.className = "explore-page-indicator";
-      ind.id = `${idPrefix}Indicator`;
-      ind.textContent = `${page + 1} / ${totalPages}`;
-
-      const nextBtn = document.createElement("button");
-      nextBtn.type = "button";
-      nextBtn.className = isAr ? "explore-page-btn ar" : "explore-page-btn";
-      nextBtn.id = `${idPrefix}Next`;
-      nextBtn.disabled = page >= totalPages - 1;
-      nextBtn.innerHTML = `<span></span>${EXPLORE_ICONS.chevRight}`;
-      nextBtn.querySelector("span").textContent = ex.nextPage || "다음";
-      nextBtn.addEventListener("click", () => {
-        if (page < totalPages - 1) onChange(page + 1);
-      });
-
-      nav.appendChild(prevBtn);
-      nav.appendChild(ind);
-      nav.appendChild(nextBtn);
-      return nav;
     }
 
     function renderExploreView() {
