@@ -15,6 +15,7 @@ python3 -m py_compile \
   src/jejuhufs/domain/__init__.py \
   src/jejuhufs/domain/halal_kb.py \
   src/jejuhufs/domain/dialogue_engine.py \
+  src/jejuhufs/domain/reference_vendors.py \
   src/jejuhufs/domain/rafiq_guide.py \
   src/jejuhufs/web/__init__.py \
   src/jejuhufs/web/demo_server.py \

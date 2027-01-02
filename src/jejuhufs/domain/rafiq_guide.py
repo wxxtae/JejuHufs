@@ -14,6 +14,13 @@ from typing import Any
 
 from .dialogue_engine import default_reply_options_for_intent
 from .halal_kb import LANG_PROFILES
+from .reference_vendors import (
+    EXISTING_VENDOR_COORDS,
+    EXTRA_CULTURE_SPOTS,
+    EXTRA_REFERENCE_VENDORS,
+    SPOT_GEO_METADATA,
+    haversine_km,
+)
 
 
 SHOPPING_JCC_ITEMS: tuple[dict[str, Any], ...] = (
@@ -1508,11 +1515,72 @@ CULTURE_SPOTS: tuple[dict[str, Any], ...] = (
             },
         },
     },
-)
+) + EXTRA_CULTURE_SPOTS
+
+
+_BOARD_HERO_FALLBACKS: dict[str, str] = {
+    "dongmun_snack": "/assets/foods/bingtteok.webp",
+    "sunok": "/assets/foods/jeonbok_mulhoe.webp",
+    "olle_galchi": "/assets/foods/galchi_jorim.webp",
+}
+
+_EXCLUDED_ACTIVE_EXPLORE_IDS = frozenset({"dongmun_snack"})
+
+
+def _get_vendor_coords(vendor_id: str) -> tuple[float, float]:
+    raw = CURATED_EXPLORE_VENDORS[vendor_id]
+    if "lat" in raw and "lng" in raw:
+        return float(raw["lat"]), float(raw["lng"])
+    return EXISTING_VENDOR_COORDS[vendor_id]
+
+
+def _get_vendor_hero_image(vendor_id: str) -> str:
+    raw = CURATED_EXPLORE_VENDORS[vendor_id]
+    for dish in raw.get("custom_dishes", ()):
+        img = dish.get("image_url")
+        if img:
+            return str(img)
+    board_id = raw.get("board_id")
+    if board_id and board_id in _BOARD_HERO_FALLBACKS:
+        return _BOARD_HERO_FALLBACKS[board_id]
+    return "/assets/foods/uribong_bibimbap.webp"
+
+
+def _compute_spot_vendor_matches() -> tuple[
+    dict[str, list[tuple[float, str]]],
+    dict[str, tuple[str, float]],
+]:
+    """Match every active vendor to cultural spots via Haversine distance.
+
+    Each vendor matches every cultural spot within that spot's `radius_km`, and is
+    guaranteed to match at least its nearest cultural spot so no DB entry is hidden.
+    """
+    by_spot: dict[str, list[tuple[float, str]]] = {sp["id"]: [] for sp in CULTURE_SPOTS}
+    nearest_by_vendor: dict[str, tuple[str, float]] = {}
+
+    for vid in CURATED_EXPLORE_VENDORS:
+        if vid in _EXCLUDED_ACTIVE_EXPLORE_IDS:
+            continue
+        v_lat, v_lng = _get_vendor_coords(vid)
+        dists: list[tuple[float, str, float]] = []
+        for sp in CULTURE_SPOTS:
+            geo = SPOT_GEO_METADATA[sp["id"]]
+            d = haversine_km(geo["lat"], geo["lng"], v_lat, v_lng)
+            dists.append((d, sp["id"], float(geo["radius_km"])))
+        dists.sort(key=lambda item: item[0])
+        nearest_d, nearest_sid, _ = dists[0]
+        nearest_by_vendor[vid] = (nearest_sid, round(nearest_d, 1))
+        for d, sid, rad in dists:
+            if d <= rad or sid == nearest_sid:
+                by_spot[sid].append((round(d, 1), vid))
+
+    for sid in by_spot:
+        by_spot[sid].sort(key=lambda item: (item[0], CURATED_EXPLORE_VENDORS[item[1]]["shop_name"]))
+    return by_spot, nearest_by_vendor
 
 
 def get_rafiq_extensions(target_lang: str = "ar_gulf") -> dict[str, Any]:
-    """Return localized JCC shopping items and cultural story cards."""
+    """Return localized JCC shopping items, distance-matched cultural spots, and all vendors."""
     if target_lang not in LANG_PROFILES:
         target_lang = "ar_gulf"
     lang = LANG_PROFILES[target_lang]
@@ -1535,9 +1603,15 @@ def get_rafiq_extensions(target_lang: str = "ar_gulf") -> dict[str, Any]:
             }
         )
 
+    by_spot, nearest_by_vendor = _compute_spot_vendor_matches()
+    spot_title_map = {
+        sp["id"]: sp["localized"][target_lang]["title"] for sp in CULTURE_SPOTS
+    }
+
     explore = []
     for spot in CULTURE_SPOTS:
         loc = spot["localized"][target_lang]
+        geo = SPOT_GEO_METADATA[spot["id"]]
         vendors = []
         for v in spot.get("recommended_vendors", ()):
             vloc = v["localized"][target_lang]
@@ -1551,9 +1625,8 @@ def get_rafiq_extensions(target_lang: str = "ar_gulf") -> dict[str, Any]:
                 }
             )
         curated = [
-            _serialize_curated_vendor(vid, target_lang)
-            for vid in spot.get("curated_vendor_ids", ())
-            if vid in CURATED_EXPLORE_VENDORS
+            _serialize_curated_vendor(vid, target_lang, distance_km=dist_km)
+            for dist_km, vid in by_spot[spot["id"]]
         ]
         details_map = spot.get("market_details")
         details = _pick_localized(details_map, target_lang) if details_map else None
@@ -1575,6 +1648,10 @@ def get_rafiq_extensions(target_lang: str = "ar_gulf") -> dict[str, Any]:
                 "id": spot["id"],
                 "name_ko": spot["name_ko"],
                 "bridge_tag": spot["bridge_tag"],
+                "lat": geo["lat"],
+                "lng": geo["lng"],
+                "radius_km": geo["radius_km"],
+                "image_url": geo["image_url"],
                 "title": loc["title"],
                 "story": loc["story"],
                 "tip": loc["tip"],
@@ -1584,6 +1661,28 @@ def get_rafiq_extensions(target_lang: str = "ar_gulf") -> dict[str, Any]:
                 "curated_vendors": curated,
             }
         )
+
+    all_vendors = []
+    for vid in CURATED_EXPLORE_VENDORS:
+        if vid in _EXCLUDED_ACTIVE_EXPLORE_IDS:
+            continue
+        nearest_sid, nearest_d = nearest_by_vendor[vid]
+        item = _serialize_curated_vendor(
+            vid,
+            target_lang,
+            nearest_spot_id=nearest_sid,
+            nearest_spot_name=spot_title_map[nearest_sid],
+            nearest_distance_km=nearest_d,
+        )
+        all_vendors.append(item)
+
+    all_vendors.sort(
+        key=lambda v: (
+            0 if v["tier"] == "muslim_friendly" else 1,
+            0 if v["prayer_room"] else 1,
+            v["shop_name"],
+        )
+    )
 
     return {
         "target_lang": {
@@ -1596,6 +1695,7 @@ def get_rafiq_extensions(target_lang: str = "ar_gulf") -> dict[str, Any]:
         "disclaimer": lang["disclaimer"],
         "shopping": shopping,
         "explore": explore,
+        "all_vendors": all_vendors,
     }
 
 
@@ -3402,6 +3502,12 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
     },
 }
 
+CURATED_EXPLORE_VENDORS.update(EXTRA_REFERENCE_VENDORS)
+for _vid, (_lat, _lng) in EXISTING_VENDOR_COORDS.items():
+    if _vid in CURATED_EXPLORE_VENDORS:
+        CURATED_EXPLORE_VENDORS[_vid].setdefault("lat", _lat)
+        CURATED_EXPLORE_VENDORS[_vid].setdefault("lng", _lng)
+
 
 def _pick_localized(mapping: dict[str, Any], target_lang: str) -> Any:
     if target_lang in mapping:
@@ -3411,10 +3517,19 @@ def _pick_localized(mapping: dict[str, Any], target_lang: str) -> Any:
     return mapping.get("en") or mapping.get("ko")
 
 
-def _serialize_curated_vendor(vendor_id: str, target_lang: str) -> dict[str, Any]:
+def _serialize_curated_vendor(
+    vendor_id: str,
+    target_lang: str,
+    *,
+    distance_km: float | None = None,
+    nearest_spot_id: str | None = None,
+    nearest_spot_name: str | None = None,
+    nearest_distance_km: float | None = None,
+) -> dict[str, Any]:
     raw = CURATED_EXPLORE_VENDORS[vendor_id]
     loc = _pick_localized(raw["localized"], target_lang)
-    return {
+    v_lat, v_lng = _get_vendor_coords(vendor_id)
+    payload: dict[str, Any] = {
         "vendor_id": raw["vendor_id"],
         "board_id": raw["board_id"],
         "shop_name": raw["shop_name"],
@@ -3422,11 +3537,23 @@ def _serialize_curated_vendor(vendor_id: str, target_lang: str) -> dict[str, Any
         "hours": raw.get("hours", ""),
         "tier": raw["tier"],
         "prayer_room": bool(raw.get("prayer_room")),
+        "lat": v_lat,
+        "lng": v_lng,
+        "hero_image_url": _get_vendor_hero_image(vendor_id),
         "reference_label": loc["reference_label"],
         "reference_url": raw.get("reference_url", ""),
         "tag": loc["tag"],
         "pitch": loc["pitch"],
     }
+    if distance_km is not None:
+        payload["distance_km"] = distance_km
+    if nearest_spot_id is not None:
+        payload["nearest_spot_id"] = nearest_spot_id
+    if nearest_spot_name is not None:
+        payload["nearest_spot_name"] = nearest_spot_name
+    if nearest_distance_km is not None:
+        payload["nearest_distance_km"] = nearest_distance_km
+    return payload
 
 # Culinary introductions (taste, ingredients, Jeju heritage) — never uses uncertified 'حلال'
 FOOD_CULINARY_INTROS: dict[str, dict[str, str]] = {
@@ -3659,17 +3786,34 @@ def get_vendor_menu_guide(
     lang = LANG_PROFILES[target_lang]
 
     spot_info: dict[str, Any] | None = None
-    for sp in CULTURE_SPOTS:
-        curated_ids = sp.get("curated_vendor_ids", ())
-        rec_ids = tuple(v["board_id"] for v in sp.get("recommended_vendors", ()))
-        if board_id in curated_ids or board_id in rec_ids:
-            sloc = sp["localized"][target_lang]
-            spot_info = {
-                "id": sp["id"],
-                "title": sloc["title"],
-                "tip": sloc["tip"],
-            }
-            break
+    if board_id in CURATED_EXPLORE_VENDORS:
+        v_lat, v_lng = _get_vendor_coords(board_id)
+        nearest_sp = min(
+            CULTURE_SPOTS,
+            key=lambda sp: haversine_km(
+                SPOT_GEO_METADATA[sp["id"]]["lat"],
+                SPOT_GEO_METADATA[sp["id"]]["lng"],
+                v_lat,
+                v_lng,
+            ),
+        )
+        sloc = nearest_sp["localized"][target_lang]
+        spot_info = {
+            "id": nearest_sp["id"],
+            "title": sloc["title"],
+            "tip": sloc["tip"],
+        }
+    else:
+        for sp in CULTURE_SPOTS:
+            rec_ids = tuple(v["board_id"] for v in sp.get("recommended_vendors", ()))
+            if board_id in rec_ids:
+                sloc = sp["localized"][target_lang]
+                spot_info = {
+                    "id": sp["id"],
+                    "title": sloc["title"],
+                    "tip": sloc["tip"],
+                }
+                break
 
     curated = CURATED_EXPLORE_VENDORS.get(board_id)
     if curated and curated.get("custom_dishes"):

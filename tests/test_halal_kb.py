@@ -231,7 +231,8 @@ class TestHalalGuardrail(unittest.TestCase):
         for lang in ("ar_gulf", "ar_egypt", "ar_levant", "id", "ms", "en", "ko"):
             ext = get_rafiq_extensions(lang)
             self.assertEqual(len(ext["shopping"]), 4)
-            self.assertEqual(len(ext["explore"]), 6)
+            self.assertEqual(len(ext["explore"]), 8)
+            self.assertEqual(len(ext["all_vendors"]), 45)
             self.assertTrue(ext["halal_claim_blocked"])
             for s in ext["shopping"]:
                 self.assertNotIn("حلال", s["summary"])
@@ -244,7 +245,7 @@ class TestHalalGuardrail(unittest.TestCase):
 
         for lang in ("ar_msa", "ar_gulf", "ar_egypt", "ar_levant", "id", "ms", "en", "ko"):
             ext = get_rafiq_extensions(lang)
-            self.assertEqual(len(ext["explore"]), 6)
+            self.assertEqual(len(ext["explore"]), 8)
             for sp in ext["explore"]:
                 heritage = sp.get("heritage")
                 self.assertIsNotNone(heritage, f"{sp['id']} missing heritage in {lang}")
@@ -324,7 +325,8 @@ class TestHalalGuardrail(unittest.TestCase):
         ext = get_rafiq_extensions("ar_msa")
         self.assertEqual(ext["target_lang"]["code"], "ar_msa")
         self.assertEqual(len(ext["shopping"]), 4)
-        self.assertEqual(len(ext["explore"]), 6)
+        self.assertEqual(len(ext["explore"]), 8)
+        self.assertEqual(len(ext["all_vendors"]), 45)
         for s in ext["shopping"]:
             self.assertNotIn("حلال", s["summary"])
         for sp in ext["explore"]:
@@ -419,15 +421,46 @@ class TestHalalGuardrail(unittest.TestCase):
             "rajmahal",
             "yatri",
             "lamb_jeju",
+            "royal_india",
+            "pelangi_jeju",
+            "jakarta_jeju",
+            "selera_indonesia",
+            "tammora",
+            "daewonga",
+            "dasoni",
+            "cafe_901",
+            "jeju_ttukbaegi",
+            "willala",
+            "haechon",
+            "cocomama_seongsan",
+            "seongsan_bomjuk",
+            "local_crab",
+            "tomtom_curry",
+            "chaesik_jageun_bueok",
+            "nusantara",
+            "and_yu_cafe",
+            "kimmyeongja_gul",
+            "loving_hut",
+            "narnia_jeju",
+            "chunshim",
+            "cheesy_octopus_snack",
         }
         expected_active_explore_ids = expected_ids - {"dongmun_snack"}
         self.assertEqual(set(CURATED_EXPLORE_VENDORS.keys()), expected_ids)
 
         for lang in ("ar_msa", "ar_gulf", "ar_egypt", "ar_levant", "id", "ms", "en", "ko"):
-            explore = get_rafiq_extensions(lang)["explore"]
+            ext = get_rafiq_extensions(lang)
+            explore = ext["explore"]
+            all_vendors = ext["all_vendors"]
             self.assertEqual([sp["id"] for sp in explore[:2]], ["dongmun_market", "olle_market"])
+            self.assertEqual({v["vendor_id"] for v in all_vendors}, expected_active_explore_ids)
             seen_ids: set[str] = set()
             for sp in explore:
+                self.assertTrue(sp.get("image_url"), f"Missing image_url for {sp['id']}")
+                self.assertTrue(
+                    (static_dir / sp["image_url"].lstrip("/")).exists(),
+                    f"Missing spot image on disk: {sp['image_url']}",
+                )
                 if sp["id"] in ("dongmun_market", "olle_market"):
                     details = sp.get("details")
                     self.assertIsInstance(details, dict, f"Missing market details for {sp['id']} ({lang})")
@@ -436,8 +469,13 @@ class TestHalalGuardrail(unittest.TestCase):
                         self.assertNotIn("حلال", details[field])
                 curated = sp.get("curated_vendors", [])
                 self.assertTrue(curated, f"Missing curated_vendors for {sp['id']} ({lang})")
+                dists = [v["distance_km"] for v in curated]
+                self.assertEqual(dists, sorted(dists), f"Unsorted distance_km for {sp['id']} ({lang})")
                 for v in curated:
                     seen_ids.add(v["vendor_id"])
+                    self.assertIsInstance(v.get("lat"), float)
+                    self.assertIsInstance(v.get("lng"), float)
+                    self.assertTrue(v.get("hero_image_url"))
                     self.assertNotIn("حلال", v["tag"])
                     self.assertNotIn("حلال", v["pitch"])
                     self.assertNotIn("حلال", v["reference_label"])
