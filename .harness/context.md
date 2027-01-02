@@ -28,4 +28,5 @@
 - 2027-01-01 완료: 동문시장·서귀포 매일올레시장 Aside 실사 반영(실점포 9곳·땅콩만두 `red`), 첫 화면 액션 허브, 지옥 QA(XSS·모달 잔류·`"빼고는 못"` `red` 차단), 성능(SW v2·gzip -79.7%), 브라우저 ONNX 재방문 자동 로드 반영.
 - 2027-01-02 완료: '둘러보기' 3단계 정보 구조 개편 + PAG 편파 분리 QA(Steelman/Red-Team) 결함 수정(Eat 답변 가로채기, `sunok`/`olle_galchi` 질문 버튼 누락, 로딩/오류/레이스 가드, `vendor.pitch` 원문 유지, RTL `<bdi>`·아이콘 미러링, `isSafeHttpUrl`), `verify.sh` 32/32·E2E·시각 검수 통과.
 - 2027-01-02 완료: 첫 진입 브랜드 스플래시(하르방 로고+`RAFIQ`, 초기 API 3종 병렬 프리로드) + 음성/텍스트/스캔 단계별 AI 분석 로딩창(`#aiLoadingOverlay`, 5언어권·RTL) + `/api/metrics` 기반 서버 우선/온디바이스 자동 라우팅 구현 및 시각·E2E 검수 통과.
+- 2027-01-02 완료: 둘러보기 4개 장소(동문·올레·해녀·만장굴)에 공식 사이트 기반 정제 역사·이야기(`heritage` 3항목+출처) 및 전 장소 공식 방문 정보(`details`) 반영, `verify.sh` 33/33·시각 검수 통과.
 - 참고: HF Docker Space(`cpu-basic`)는 `402 Payment Required`(PRO 필요)로 `$0` 규칙상 미배포 — 무료 브라우저 ONNX(`wxxtae/jejuhufs-qwen3-0.6b-onnx`) + OpenGateway 조합으로 라이브 운영.
