@@ -867,6 +867,39 @@ class TestHalalGuardrail(unittest.TestCase):
             if first_q:
                 self.assertTrue(len(first_q[0]["reply_options"]) >= 3)
 
+    def test_quick_card_and_preset_reply_options_classification(self) -> None:
+        from jejuhufs.domain.dialogue_engine import default_reply_options_for_intent, translate_dialogue_turn
+
+        cases = [
+            # (reply_ko, expected_light, expected_reason)
+            ("아니요, 돼지고기나 돼지 육수는 안 들어가요", "green", "confirmed_free"),
+            ("네, 돼지 육수가 들어가요", "red", "confirmed_pork"),
+            ("돼지 육수 빼고 멸치 육수로 해드릴 수 있어요", "yellow", "can_customize"),
+            ("아니요, 돼지기름 안 쓰고 식용유만 써요", "green", "confirmed_free"),
+            ("네, 돼지기름(라드)을 써요", "red", "confirmed_lard"),
+            ("돼지기름 빼고 식용유로만 따로 해줄 수 있어요", "yellow", "can_customize"),
+            ("아니요, 맛술이나 술은 안 들어가요", "green", "confirmed_free"),
+            ("네, 맛술이 들어가요", "red", "confirmed_alcohol"),
+            ("맛술 빼고 조리해드릴 수 있어요", "yellow", "can_customize"),
+            ("아니요, 돼지고기 불판과 기름은 안 쓰고 따로 써요", "green", "confirmed_free"),
+            ("네, 돼지고기 불판과 기름을 같이 써요", "red", "confirmed_cross"),
+            ("새 팬에 따로 해줄 수 있어요", "yellow", "can_customize"),
+        ]
+        for reply_ko, exp_light, exp_reason in cases:
+            res = translate_dialogue_turn("merchant", reply_ko, target_lang="ar_gulf")
+            self.assertEqual(res["updated_traffic_light"], exp_light, reply_ko)
+            self.assertEqual(res["reason_code"], exp_reason, reply_ko)
+            self.assertNotIn("حلال", res["tourist_reply"])
+
+        for intent, expected_ko in (
+            ("lard", "식용유만 써요"),
+            ("cooking_oil", "식용유만 써요"),
+            ("mirin", "술 안 넣어요"),
+            ("cross_contamination", "따로 써요"),
+        ):
+            opts = default_reply_options_for_intent(intent, "ar_gulf")
+            self.assertTrue(any(expected_ko in o["label_ko"] for o in opts), intent)
+
 
 if __name__ == "__main__":
     unittest.main()

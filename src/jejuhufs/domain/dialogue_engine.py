@@ -277,6 +277,147 @@ FALLBACK_REPLY_OPTIONS: dict[str, tuple[dict[str, Any], ...]] = {
             },
         },
     ),
+    "lard": (
+        {
+            "tone": "safe",
+            "label_ko": "아니요, 식용유만 써요",
+            "reply_ko": "아니요, 돼지기름 안 쓰고 식용유만 써요",
+            "label_tourist": {
+                "ar_msa": "زيت نباتي فقط",
+                "ar_gulf": "زيت نباتي بس",
+                "ar_egypt": "زيت نباتي بس",
+                "ar_levant": "زيت نباتي بس",
+                "id": "Minyak nabati saja",
+                "ms": "Minyak sayuran sahaja",
+                "en": "Vegetable oil only",
+                "ko": "아니요, 식용유만 써요",
+            },
+        },
+        {
+            "tone": "risk",
+            "label_ko": "네, 돼지기름(라드) 써요",
+            "reply_ko": "네, 돼지기름(라드)을 써요",
+            "label_tourist": {
+                "ar_msa": "نعم، شحم خنزير",
+                "ar_gulf": "إيه، شحم خنزير",
+                "ar_egypt": "أيوة، دهن خنزير",
+                "ar_levant": "إيه، دهن خنزير",
+                "id": "Pakai lemak babi",
+                "ms": "Guna lemak babi",
+                "en": "Yes, pork lard used",
+                "ko": "네, 돼지기름(라드) 써요",
+            },
+        },
+        {
+            "tone": "opt",
+            "label_ko": "식용유로 따로 가능해요",
+            "reply_ko": "돼지기름 빼고 식용유로만 따로 해줄 수 있어요",
+            "label_tourist": {
+                "ar_msa": "يمكن بزيت نباتي",
+                "ar_gulf": "نقدر بزيت نباتي",
+                "ar_egypt": "ممكن بزيت نباتي",
+                "ar_levant": "ممكن بزيت نباتي",
+                "id": "Bisa pakai minyak nabati",
+                "ms": "Boleh guna minyak sayur",
+                "en": "Can cook in veg oil",
+                "ko": "식용유로 따로 가능해요",
+            },
+        },
+    ),
+    "mirin": (
+        {
+            "tone": "safe",
+            "label_ko": "아니요, 술 안 넣어요",
+            "reply_ko": "아니요, 맛술이나 술은 안 들어가요",
+            "label_tourist": {
+                "ar_msa": "لا، بلا كحول طبخ",
+                "ar_gulf": "لا، بدون كحول طبخ",
+                "ar_egypt": "لا، من غير كحول",
+                "ar_levant": "لا، بلا كحول طبخ",
+                "id": "Tanpa alkohol masak",
+                "ms": "Tiada alkohol masakan",
+                "en": "No cooking alcohol",
+                "ko": "아니요, 술 안 넣어요",
+            },
+        },
+        {
+            "tone": "risk",
+            "label_ko": "네, 맛술이 들어가요",
+            "reply_ko": "네, 맛술이 들어가요",
+            "label_tourist": {
+                "ar_msa": "نعم، فيه ميرين",
+                "ar_gulf": "إيه، فيه ميرين",
+                "ar_egypt": "أيوة، فيه ميرين",
+                "ar_levant": "إيه، فيه ميرين",
+                "id": "Ya, pakai mirin",
+                "ms": "Ya, guna mirin",
+                "en": "Yes, mirin used",
+                "ko": "네, 맛술이 들어가요",
+            },
+        },
+        {
+            "tone": "opt",
+            "label_ko": "맛술 빼고 해줄 수 있어요",
+            "reply_ko": "맛술 빼고 조리해드릴 수 있어요",
+            "label_tourist": {
+                "ar_msa": "يمكن بلا ميرين",
+                "ar_gulf": "نقدر نشيل الميرين",
+                "ar_egypt": "ممكن من غير ميرين",
+                "ar_levant": "ممكن بلا ميرين",
+                "id": "Bisa tanpa mirin",
+                "ms": "Boleh tanpa mirin",
+                "en": "Can omit mirin",
+                "ko": "맛술 빼고 해줄 수 있어요",
+            },
+        },
+    ),
+    "cross_contamination": (
+        {
+            "tone": "safe",
+            "label_ko": "아니요, 따로 써요",
+            "reply_ko": "아니요, 돼지고기 불판과 기름은 안 쓰고 따로 써요",
+            "label_tourist": {
+                "ar_msa": "أدوات منفصلة",
+                "ar_gulf": "أدوات منفصلة",
+                "ar_egypt": "أدوات منفصلة",
+                "ar_levant": "أدوات منفصلة",
+                "id": "Alat terpisah",
+                "ms": "Alat berasingan",
+                "en": "Separate cookware",
+                "ko": "아니요, 따로 써요",
+            },
+        },
+        {
+            "tone": "risk",
+            "label_ko": "네, 불판·기름 같이 써요",
+            "reply_ko": "네, 돼지고기 불판과 기름을 같이 써요",
+            "label_tourist": {
+                "ar_msa": "نعم، مشتركة",
+                "ar_gulf": "إيه، مشتركة",
+                "ar_egypt": "أيوة، مشتركة",
+                "ar_levant": "إيه، مشتركة",
+                "id": "Ya, dipakai bersama",
+                "ms": "Ya, dikongsi",
+                "en": "Yes, shared with pork",
+                "ko": "네, 불판·기름 같이 써요",
+            },
+        },
+        {
+            "tone": "opt",
+            "label_ko": "새 팬에 따로 가능해요",
+            "reply_ko": "새 팬에 따로 해줄 수 있어요",
+            "label_tourist": {
+                "ar_msa": "يمكن طهيه منفصلاً",
+                "ar_gulf": "نقدر نطبخه لحاله",
+                "ar_egypt": "ممكن يتعمل لوحده",
+                "ar_levant": "ممكن ينطبخ لحاله",
+                "id": "Bisa dimasak terpisah",
+                "ms": "Boleh dimasak asing",
+                "en": "Can cook separately",
+                "ko": "새 팬에 따로 가능해요",
+            },
+        },
+    ),
 }
 
 def _scrub_halal_claim(text: str) -> str:
@@ -287,7 +428,16 @@ def default_reply_options_for_intent(intent: str, target_lang: str = "ar_gulf") 
     """Return tailored fallback merchant quick-reply options for a question intent."""
     if target_lang not in LANG_PROFILES:
         target_lang = "ar_gulf"
-    raw_opts = FALLBACK_REPLY_OPTIONS["meat_type"] if intent == "meat_type" else FALLBACK_REPLY_OPTIONS["default"]
+    key = {
+        "meat_type": "meat_type",
+        "lard": "lard",
+        "cooking_oil": "lard",
+        "mirin": "mirin",
+        "vinegar_alcohol": "mirin",
+        "ferment_alcohol": "mirin",
+        "cross_contamination": "cross_contamination",
+    }.get(intent, "default")
+    raw_opts = FALLBACK_REPLY_OPTIONS[key]
     out: list[dict[str, str]] = []
     for opt in raw_opts:
         labels = opt["label_tourist"]
