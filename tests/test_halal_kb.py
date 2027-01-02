@@ -581,7 +581,11 @@ class TestHalalGuardrail(unittest.TestCase):
                 self.assertIsNone(resp.headers.get("Content-Encoding"))
                 self.assertIn("RAFIQ", resp.read().decode("utf-8"))
 
-            for asset_path in ("/tokens.css", "/assets/foods/bingtteok.webp"):
+            for asset_path in (
+                "/tokens.css",
+                "/assets/foods/bingtteok.webp",
+                "/assets/spots/dongmun_market.webp",
+            ):
                 with urlopen(f"http://127.0.0.1:{port}{asset_path}", timeout=5) as resp:
                     self.assertIn("public, max-age=86400", resp.headers.get("Cache-Control", ""))
         finally:

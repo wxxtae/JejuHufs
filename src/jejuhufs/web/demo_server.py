@@ -725,8 +725,8 @@ def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
             if parsed.path == "/assets/rafiq-icon.png":
                 self._send_file(STATIC_DIR / "assets" / "rafiq-icon.png", "image/png", asset_cache)
                 return
-            if parsed.path.startswith("/assets/foods/"):
-                fname = parsed.path.removeprefix("/assets/foods/")
+            if parsed.path.startswith("/assets/foods/") or parsed.path.startswith("/assets/spots/"):
+                subdir, fname = parsed.path.removeprefix("/assets/").split("/", 1)
                 if re.fullmatch(r"[a-z0-9_-]+\.(webp|png|jpg|jpeg)", fname):
                     ext = fname.rsplit(".", 1)[1].lower()
                     ctype = {
@@ -735,7 +735,7 @@ def make_handler(translator: Any) -> type[BaseHTTPRequestHandler]:
                         "jpg": "image/jpeg",
                         "jpeg": "image/jpeg",
                     }[ext]
-                    self._send_file(STATIC_DIR / "assets" / "foods" / fname, ctype, asset_cache)
+                    self._send_file(STATIC_DIR / "assets" / subdir / fname, ctype, asset_cache)
                     return
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return
