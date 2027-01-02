@@ -10,7 +10,9 @@ Jeju dialect interpreter) flow:
 
 from __future__ import annotations
 
+import re
 from typing import Any
+from urllib.parse import quote_plus
 
 from .dialogue_engine import default_reply_options_for_intent
 from .halal_kb import LANG_PROFILES
@@ -1520,11 +1522,35 @@ CULTURE_SPOTS: tuple[dict[str, Any], ...] = (
 
 _BOARD_HERO_FALLBACKS: dict[str, str] = {
     "dongmun_snack": "/assets/foods/bingtteok.webp",
-    "sunok": "/assets/foods/jeonbok_mulhoe.webp",
-    "olle_galchi": "/assets/foods/galchi_jorim.webp",
+    "sunok": "/assets/foods/sunok.webp",
+    "olle_galchi": "/assets/foods/olle_galchi.webp",
 }
 
 _EXCLUDED_ACTIVE_EXPLORE_IDS = frozenset({"dongmun_snack"})
+
+_VENDOR_GOOGLE_MAPS_QUERY_OVERRIDES: dict[str, str] = {
+    "bagdad": "Bagdad Cafe Restaurant Jeju",
+    "wardah": "Wardah Restaurant Jeju",
+    "sunok": "순옥이네명가 제주시 도두항서길",
+    "olle_galchi": "서귀포 매일올레시장 갈치조림",
+    "dongmun_bingtteok": "제주 동문재래시장 빙떡",
+    "dongmun_snack": "제주 동문재래시장",
+}
+
+
+def _build_google_maps_url(query: str) -> str:
+    cleaned = " ".join(query.split()).strip()
+    return f"https://www.google.com/maps/search/?api=1&query={quote_plus(cleaned)}"
+
+
+def _get_vendor_google_maps_url(vendor_id: str, shop_name: str, area: str) -> str:
+    if vendor_id in _VENDOR_GOOGLE_MAPS_QUERY_OVERRIDES:
+        return _build_google_maps_url(_VENDOR_GOOGLE_MAPS_QUERY_OVERRIDES[vendor_id])
+    clean_area = re.sub(r"\([^)]*\)", "", area or "").strip()
+    query = f"{shop_name} {clean_area}".strip()
+    if "제주" not in query and "서귀포" not in query and "Jeju" not in query:
+        query = f"{query} Jeju"
+    return _build_google_maps_url(query)
 
 
 def _get_vendor_coords(vendor_id: str) -> tuple[float, float]:
@@ -1652,6 +1678,7 @@ def get_rafiq_extensions(target_lang: str = "ar_gulf") -> dict[str, Any]:
                 "lng": geo["lng"],
                 "radius_km": geo["radius_km"],
                 "image_url": geo["image_url"],
+                "map_url": _build_google_maps_url(geo["google_maps_query"]),
                 "title": loc["title"],
                 "story": loc["story"],
                 "tip": loc["tip"],
@@ -1756,7 +1783,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "16,000원",
                 "standard_ko": "중동식 닭고기 꼬치 구이와 샤프란 라이스",
                 "traffic_light": "green",
-                "image_url": "/assets/foods/asalam_kebab.webp",
+                "image_url": "/assets/foods/asalam.webp",
                 "food_intro": {
                     "ko": "향긋한 중동 향신료에 재워 숯불에 구운 닭고기 케밥과 샤프란 바스마티 라이스, 구운 토마토를 함께 내는 대표 메뉴입니다.",
                     "en": "Char-grilled spiced chicken kebab skewers served over fragrant saffron basmati rice with roasted tomatoes and warm flatbread.",
@@ -1861,7 +1888,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "12,000원",
                 "standard_ko": "차조·쑥 반죽에 팥소와 통팥을 입힌 제주 전통 오메기떡",
                 "traffic_light": "green",
-                "image_url": "/assets/foods/bingtteok.webp",
+                "image_url": "/assets/foods/dongmun_jerahon.webp",
                 "food_intro": {
                     "ko": "제주 차조와 쑥을 빚어 달콤한 팥소를 채우고 통팥·흑임자 등을 입힌 동문시장 대표 오메기떡입니다.",
                     "en": "Chewy Jeju millet and mugwort rice cakes filled with sweet red bean paste and rolled in whole red beans.",
@@ -1966,7 +1993,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "약 1,200원",
                 "standard_ko": "메밀 반죽 전병에 짭조름한 무채를 말아낸 제주 주전부리",
                 "traffic_light": "yellow",
-                "image_url": "/assets/foods/bingtteok.webp",
+                "image_url": "/assets/foods/dongmun_bingtteok.webp",
                 "food_intro": {
                     "ko": "얇게 부친 메밀전병 안에 소금·참기름·참깨로 무친 무채를 돌돌 말아낸 동문시장 대표 토속 간식입니다.",
                     "en": "Thin Jeju buckwheat crepe rolled around crunchy radish strips seasoned with salt, sesame oil, and toasted sesame.",
@@ -2027,7 +2054,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "10,000원",
                 "standard_ko": "신선한 제주 전복과 내장을 끓여낸 영양죽",
                 "traffic_light": "yellow",
-                "image_url": "/assets/foods/jeonbok_mulhoe.webp",
+                "image_url": "/assets/foods/dongmun_woori.webp",
                 "food_intro": {
                     "ko": "동문시장 8번 게이트 수산 코너에서 바로 손질한 전복으로 끓여낸 담백하고 고소한 전복죽입니다.",
                     "en": "Creamy, savory rice porridge cooked with freshly prepped Jeju abalone right by Gate 8.",
@@ -2132,7 +2159,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "7,000원",
                 "standard_ko": "노릇하게 구운 제주 고등어와 밥·국·밑반찬 정식",
                 "traffic_light": "yellow",
-                "image_url": "/assets/foods/galchi_jorim.webp",
+                "image_url": "/assets/foods/dongmun_chakan.webp",
                 "food_intro": {
                     "ko": "합리적인 가격에 바삭하게 구운 제주 고등어와 따뜻한 한식 반상을 즐길 수 있는 대표 메뉴입니다.",
                     "en": "Crisp grilled Jeju mackerel served with steamed rice, soup, and seasonal Korean side dishes at a local-friendly price.",
@@ -2237,7 +2264,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "7,000원",
                 "standard_ko": "제주 감귤·한라봉·천혜향 등 품종별 100% 생착즙 주스",
                 "traffic_light": "green",
-                "image_url": "/assets/foods/uribong_bibimbap.webp",
+                "image_url": "/assets/foods/dongmun_gyulmedal.webp",
                 "food_intro": {
                     "ko": "제주에서 자란 다양한 시트러스 품종 중 원하는 맛을 골라 마시는 100% 착즙 주스입니다.",
                     "en": "Choose your favorite Jeju citrus cultivar pressed 100% fresh with no added pork or alcohol.",
@@ -2320,7 +2347,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "5,000원",
                 "standard_ko": "차조 익반죽에 팥소를 넣고 통팥·콩고물을 묻힌 오메기떡",
                 "traffic_light": "green",
-                "image_url": "/assets/foods/bingtteok.webp",
+                "image_url": "/assets/foods/olle_halmeoni.webp",
                 "food_intro": {
                     "ko": "서귀포 매일올레시장 1번 출입구 명물로 꼽히는 쫀득한 차조 오메기떡 6개 세트입니다.",
                     "en": "Six chewy Jeju millet rice cakes filled with sweet red bean paste and dusted with red beans or roasted soy powder.",
@@ -2403,7 +2430,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "12,000원",
                 "standard_ko": "제주 보말과 미역을 넣은 맑은 해산물 칼국수",
                 "traffic_light": "yellow",
-                "image_url": "/assets/foods/bomal_kalguksu.webp",
+                "image_url": "/assets/foods/olle_guksu.webp",
                 "food_intro": {
                     "ko": "국산 보말과 미역으로 깔끔하게 끓여낸 서귀포 현지인 아침·점심 인기 칼국수입니다.",
                     "en": "Clean, savory hand-cut noodle soup with Jeju sea snails (bomal) and seaweed—a morning favorite near Olle Market.",
@@ -2486,7 +2513,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "20,000원",
                 "standard_ko": "신선한 제주 딱새우 활어회 포장·식사",
                 "traffic_light": "yellow",
-                "image_url": "/assets/foods/jeonbok_mulhoe.webp",
+                "image_url": "/assets/foods/olle_woojung.webp",
                 "food_intro": {
                     "ko": "달큰하고 탱글한 제주 딱새우 15미를 신선하게 손질해 내는 올레시장 대표 회 메뉴입니다.",
                     "en": "15 pieces of sweet, chilled Jeju red-banded shrimp sashimi prepped fresh at Gate 4.",
@@ -2591,7 +2618,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "시세 (10,000원~)",
                 "standard_ko": "현장 시식 후 구매하는 제주 제철 만감류 생과일",
                 "traffic_light": "green",
-                "image_url": "/assets/foods/uribong_bibimbap.webp",
+                "image_url": "/assets/foods/olle_hoseong.webp",
                 "food_intro": {
                     "ko": "서귀포 따뜻한 햇살을 받고 자란 한라봉·천혜향·레드향·카라향을 직접 시식해 보고 고를 수 있습니다.",
                     "en": "Sun-ripened Seogwipo citrus varieties—Hallabong, Cheonhyehyang, Redhyang—available to sample before buying.",
@@ -2759,7 +2786,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "13,000원",
                 "standard_ko": "병아리콩 딥과 바삭한 병아리콩 크로켓",
                 "traffic_light": "green",
-                "image_url": "/assets/foods/wardah_hummus.webp",
+                "image_url": "/assets/foods/wardah.webp",
                 "food_intro": {
                     "ko": "부드러운 홈무스에 올리브유·파프리카를 뿌리고 겉바속촉 팔라펠과 따뜻한 피타 브레드를 함께 즐기는 인기 플래터입니다.",
                     "en": "Creamy hummus drizzled with olive oil alongside crisp golden chickpea falafel and warm pita bread.",
@@ -2863,7 +2890,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "16,500원",
                 "standard_ko": "크리미 토마토 커리와 화덕 마늘 난",
                 "traffic_light": "green",
-                "image_url": "/assets/foods/bagdad_curry.webp",
+                "image_url": "/assets/foods/bagdad.webp",
                 "food_intro": {
                     "ko": "토마토와 향신료를 부드럽게 끓여낸 진한 버터 치킨 커리에 화덕에서 갓 구운 고소한 갈릭 난을 찍어 먹는 대표 메뉴입니다.",
                     "en": "Rich, velvety spiced tomato butter-chicken curry paired with blistered, freshly baked garlic naan.",
@@ -2967,7 +2994,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "11,000원",
                 "standard_ko": "제철 채소 나물과 고소한 참기름 비빔밥",
                 "traffic_light": "yellow",
-                "image_url": "/assets/foods/uribong_bibimbap.webp",
+                "image_url": "/assets/foods/uribong.webp",
                 "food_intro": {
                     "ko": "따뜻한 밥 위에 제주 제철 채소 나물과 달걀을 정갈하게 올리고 참기름을 더해 비벼 먹는 건강한 한식 한 그릇입니다.",
                     "en": "Warm rice topped with colorful seasonal Jeju vegetables, egg, and fragrant sesame oil—a wholesome Korean classic.",
@@ -3050,7 +3077,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "15,000원",
                 "standard_ko": "향신료 토마토 크림 소스의 인도식 닭고기 커리와 갓 구운 난",
                 "traffic_light": "green",
-                "image_url": "/assets/foods/bagdad_curry.webp",
+                "image_url": "/assets/foods/mt_everest.webp",
                 "food_intro": {
                     "ko": "탄두리 오븐에 구운 닭고기를 진한 토마토·향신료 커리 소스에 끓여 따뜻한 난과 함께 먹는 대표 메뉴입니다.",
                     "en": "Tandoor-roasted chicken simmered in a rich spiced tomato-cream gravy served with warm flatbread.",
@@ -3133,7 +3160,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "18,000원",
                 "standard_ko": "제주 은갈치와 무를 매콤하게 졸여낸 향토 생선조림",
                 "traffic_light": "yellow",
-                "image_url": "/assets/foods/galchi_jorim.webp",
+                "image_url": "/assets/foods/badajanchi.webp",
                 "food_intro": {
                     "ko": "탑동 바다 전망과 함께 즐기는 제주 은갈치조림으로, 부드러운 갈치살과 달큰한 무가 어우러집니다.",
                     "en": "Jeju silver hairtail braised with sweet white radish in a savory chili sauce along Tapdong's coast.",
@@ -3216,7 +3243,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "20,000원",
                 "standard_ko": "활전복·조개·문어를 듬뿍 넣어 끓여내는 제주 해물탕",
                 "traffic_light": "yellow",
-                "image_url": "/assets/foods/jeonbok_mulhoe.webp",
+                "image_url": "/assets/foods/badapunggyeong.webp",
                 "food_intro": {
                     "ko": "제주 활전복과 각종 조개·해산물을 맑고 얼큰한 바다 육수에 푸짐하게 끓여내는 대표 전골 요리입니다.",
                     "en": "Generous Jeju seafood hot pot loaded with fresh abalone, clams, and local catch in a coastal broth.",
@@ -3277,7 +3304,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "17,000원",
                 "standard_ko": "향신료 바스마티 라이스 양고기 비리야니와 숯불 탄두리 치킨",
                 "traffic_light": "green",
-                "image_url": "/assets/foods/bagdad_curry.webp",
+                "image_url": "/assets/foods/indian_kitchen.webp",
                 "food_intro": {
                     "ko": "향긋한 바스마티 쌀에 부드러운 양고기와 인도 향신료를 쪄낸 비리야니와 화덕 탄두리 치킨 대표 메뉴입니다.",
                     "en": "Fragrant spiced basmati rice layered with tender lamb alongside smoky tandoor-roasted chicken.",
@@ -3360,7 +3387,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "18,000원",
                 "standard_ko": "요거트와 향신료에 재워 탄두르 화덕에 구운 닭고기·양고기",
                 "traffic_light": "green",
-                "image_url": "/assets/foods/asalam_kebab.webp",
+                "image_url": "/assets/foods/rajmahal.webp",
                 "food_intro": {
                     "ko": "향신료와 요거트로 숙성한 닭고기·양고기를 화덕에서 담백하게 구워낸 연동 대표 무슬림 친화 메뉴입니다.",
                     "en": "Yogurt-and-spice marinated chicken and lamb roasted smoky in a clay tandoor oven in Yeon-dong.",
@@ -3421,7 +3448,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "14,000원",
                 "standard_ko": "제철 채소와 인도 향신료로 끓여낸 채식 커리와 난",
                 "traffic_light": "yellow",
-                "image_url": "/assets/foods/bagdad_curry.webp",
+                "image_url": "/assets/foods/yatri.webp",
                 "food_intro": {
                     "ko": "서귀포 시내에서 즐길 수 있는 담백한 인도식 채소 커리와 화덕 난 메뉴입니다.",
                     "en": "Fragrant mixed-vegetable Indian curry paired with oven-baked garlic naan in central Seogwipo.",
@@ -3482,7 +3509,7 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                 "price": "24,000원",
                 "standard_ko": "담백하고 부드러운 양갈비·양고기 숯불구이",
                 "traffic_light": "yellow",
-                "image_url": "/assets/foods/asalam_kebab.webp",
+                "image_url": "/assets/foods/lamb_jeju.webp",
                 "food_intro": {
                     "ko": "잡내 없이 부드럽게 손질한 양갈비와 양고기를 숯불에 구워 먹는 제주시 양고기 전문 메뉴입니다.",
                     "en": "Tender charcoal-grilled lamb ribs and cuts served Korean BBQ style in Jeju City.",
@@ -3540,6 +3567,7 @@ def _serialize_curated_vendor(
         "lat": v_lat,
         "lng": v_lng,
         "hero_image_url": _get_vendor_hero_image(vendor_id),
+        "map_url": _get_vendor_google_maps_url(vendor_id, raw["shop_name"], raw["area"]),
         "reference_label": loc["reference_label"],
         "reference_url": raw.get("reference_url", ""),
         "tag": loc["tag"],
@@ -3889,6 +3917,7 @@ def get_vendor_menu_guide(
             "area": board.get("area", ""),
             "tier": "pork_free_candidate",
             "prayer_room": False,
+            "map_url": _get_vendor_google_maps_url(board["id"], board["shop_name"], board.get("area", "")),
             "reference_label": "",
             "reference_url": "",
             "tag": "",
@@ -3897,7 +3926,7 @@ def get_vendor_menu_guide(
 
     scan = scan_menu_board(board["raw_menu"], target_lang=target_lang, strictness=strictness)
     dishes = []
-    hero_image_url = None
+    hero_image_url = _get_vendor_hero_image(board_id) if curated else None
     for item in scan["items"]:
         entry_id = str(item.get("id") or "")
         img_url = FOOD_GUIDE_IMAGES.get(entry_id)

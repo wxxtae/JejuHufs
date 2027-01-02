@@ -2136,6 +2136,37 @@
     .vendor-map-icon {
       flex-shrink: 0;
     }
+    .addr-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      margin-inline-start: 6px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      vertical-align: middle;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .addr-copy-btn:hover {
+      color: var(--text);
+      border-color: var(--text-secondary);
+    }
+    .addr-copy-btn.copied {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .addr-copy-btn:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
     h1[tabindex="-1"]:focus {
       outline: none;
     }
@@ -4874,7 +4905,10 @@
         heritageHeading: "역사와 이야기",
         storyToggle: "장소 이야기",
         prayerBadge: "기도실",
-        mapLink: "지도",
+        mapLink: "구글 지도",
+        copyAddr: "복사",
+        copiedAddr: "복사됨",
+        copyAddrAria: "주소 복사",
         prevPage: "이전",
         nextPage: "다음",
         retryBtn: "다시 시도",
@@ -4907,7 +4941,10 @@
         heritageHeading: "History & story",
         storyToggle: "About this place",
         prayerBadge: "Prayer room",
-        mapLink: "Map",
+        mapLink: "Google Maps",
+        copyAddr: "Copy",
+        copiedAddr: "Copied",
+        copyAddrAria: "Copy address",
         prevPage: "Prev",
         nextPage: "Next",
         retryBtn: "Retry",
@@ -4940,7 +4977,10 @@
         heritageHeading: "تاريخ وحكايات المكان",
         storyToggle: "عن هذا المكان",
         prayerBadge: "مصلى",
-        mapLink: "الخريطة",
+        mapLink: "خرائط جوجل",
+        copyAddr: "نسخ",
+        copiedAddr: "تم النسخ",
+        copyAddrAria: "نسخ العنوان",
         prevPage: "السابق",
         nextPage: "التالي",
         retryBtn: "إعادة المحاولة",
@@ -4973,7 +5013,10 @@
         heritageHeading: "Sejarah & cerita",
         storyToggle: "Tentang tempat ini",
         prayerBadge: "Musala",
-        mapLink: "Peta",
+        mapLink: "Google Maps",
+        copyAddr: "Salin",
+        copiedAddr: "Disalin",
+        copyAddrAria: "Salin alamat",
         prevPage: "Sebelumnya",
         nextPage: "Berikutnya",
         retryBtn: "Coba lagi",
@@ -5006,7 +5049,10 @@
         heritageHeading: "Sejarah & cerita",
         storyToggle: "Tentang tempat ini",
         prayerBadge: "Ruang solat",
-        mapLink: "Peta",
+        mapLink: "Google Maps",
+        copyAddr: "Salin",
+        copiedAddr: "Disalin",
+        copyAddrAria: "Salin alamat",
         prevPage: "Sebelum",
         nextPage: "Seterusnya",
         retryBtn: "Cuba lagi",
@@ -5037,10 +5083,77 @@
       mapPin: `<svg class="vendor-meta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
       clock: `<svg class="vendor-meta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
       externalLink: `<svg class="vendor-map-icon chev-flip" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
+      copy: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+      check: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
     };
 
     function isSafeHttpUrl(url) {
       return typeof url === "string" && /^https?:\/\//i.test(url.trim());
+    }
+
+    async function copyTextToClipboard(text) {
+      const value = String(text || "").trim();
+      if (!value) return false;
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          await navigator.clipboard.writeText(value);
+          return true;
+        }
+      } catch (_err) {
+        // Fallback below for non-HTTPS or restricted contexts
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = value;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return Boolean(ok);
+      } catch (_err2) {
+        return false;
+      }
+    }
+
+    function createAddressCopyButton(addressText, ex, isAr) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = isAr ? "addr-copy-btn ar" : "addr-copy-btn";
+      btn.setAttribute("aria-label", ex.copyAddrAria);
+      btn.dataset.copyAddress = String(addressText || "").trim();
+      const setLabel = (copied) => {
+        btn.classList.toggle("copied", copied);
+        btn.innerHTML = `${copied ? EXPLORE_ICONS.check : EXPLORE_ICONS.copy}<span></span>`;
+        btn.querySelector("span").textContent = copied ? ex.copiedAddr : ex.copyAddr;
+      };
+      setLabel(false);
+      let timerId = null;
+      btn.addEventListener("click", async (ev) => {
+        ev.stopPropagation();
+        const ok = await copyTextToClipboard(addressText);
+        if (ok) {
+          setLabel(true);
+          if (timerId) clearTimeout(timerId);
+          timerId = setTimeout(() => setLabel(false), 1800);
+        }
+      });
+      return btn;
+    }
+
+    function createGoogleMapLink(url, ex, isAr) {
+      const link = document.createElement("a");
+      link.className = isAr ? "vendor-map-link ar" : "vendor-map-link";
+      link.href = url.trim();
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      const linkText = document.createElement("span");
+      linkText.textContent = ex.mapLink;
+      link.appendChild(linkText);
+      link.insertAdjacentHTML("beforeend", EXPLORE_ICONS.externalLink);
+      return link;
     }
 
     function haversineKm(lat1, lng1, lat2, lng2) {
@@ -5285,6 +5398,29 @@
         hero.appendChild(subEl);
       }
 
+      const spotAddress = sp.details && typeof sp.details === "object" ? sp.details.address : "";
+      if (spotAddress || isSafeHttpUrl(sp.map_url)) {
+        const spotMeta = document.createElement("div");
+        spotMeta.className = "vendor-meta-list";
+        const addrRow = document.createElement("div");
+        addrRow.className = "vendor-meta-row";
+        addrRow.innerHTML = EXPLORE_ICONS.mapPin;
+        const addrWrap = document.createElement("span");
+        addrWrap.className = isAr ? "vendor-meta-text ar" : "vendor-meta-text";
+        if (spotAddress) {
+          const addrSpan = document.createElement("span");
+          addrSpan.textContent = spotAddress;
+          addrWrap.appendChild(addrSpan);
+          addrWrap.appendChild(createAddressCopyButton(spotAddress, ex, isAr));
+        }
+        if (isSafeHttpUrl(sp.map_url)) {
+          addrWrap.appendChild(createGoogleMapLink(sp.map_url, ex, isAr));
+        }
+        addrRow.appendChild(addrWrap);
+        spotMeta.appendChild(addrRow);
+        hero.appendChild(spotMeta);
+      }
+
       const noticeText = extractKeyNotice(sp);
       if (noticeText) {
         const notice = document.createElement("div");
@@ -5503,7 +5639,17 @@
             dt.textContent = ex.labels[field];
             const dd = document.createElement("dd");
             dd.className = isAr ? "spot-fact-value ar" : "spot-fact-value";
-            dd.textContent = val;
+            if (field === "address") {
+              const valSpan = document.createElement("span");
+              valSpan.textContent = val;
+              dd.appendChild(valSpan);
+              dd.appendChild(createAddressCopyButton(val, ex, isAr));
+              if (isSafeHttpUrl(sp.map_url)) {
+                dd.appendChild(createGoogleMapLink(sp.map_url, ex, isAr));
+              }
+            } else {
+              dd.textContent = val;
+            }
             row.appendChild(dt);
             row.appendChild(dd);
             dl.appendChild(row);
@@ -5682,17 +5828,10 @@
           areaBdi.lang = "ko";
           areaBdi.textContent = vendor.area;
           areaWrap.appendChild(areaBdi);
-          if (isSafeHttpUrl(vendor.reference_url)) {
-            const link = document.createElement("a");
-            link.className = isAr ? "vendor-map-link ar" : "vendor-map-link";
-            link.href = vendor.reference_url.trim();
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            const linkText = document.createElement("span");
-            linkText.textContent = ex.mapLink;
-            link.appendChild(linkText);
-            link.insertAdjacentHTML("beforeend", EXPLORE_ICONS.externalLink);
-            areaWrap.appendChild(link);
+          areaWrap.appendChild(createAddressCopyButton(vendor.area, ex, isAr));
+          const mapTargetUrl = isSafeHttpUrl(vendor.map_url) ? vendor.map_url : vendor.reference_url;
+          if (isSafeHttpUrl(mapTargetUrl)) {
+            areaWrap.appendChild(createGoogleMapLink(mapTargetUrl, ex, isAr));
           }
           areaRow.appendChild(areaWrap);
           metaList.appendChild(areaRow);

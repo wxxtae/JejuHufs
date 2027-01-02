@@ -458,6 +458,10 @@ class TestHalalGuardrail(unittest.TestCase):
             for sp in explore:
                 self.assertTrue(sp.get("image_url"), f"Missing image_url for {sp['id']}")
                 self.assertTrue(
+                    str(sp.get("map_url", "")).startswith("https://www.google.com/maps/search/?api=1&query="),
+                    f"Missing Google Maps map_url for spot {sp['id']}",
+                )
+                self.assertTrue(
                     (static_dir / sp["image_url"].lstrip("/")).exists(),
                     f"Missing spot image on disk: {sp['image_url']}",
                 )
@@ -476,10 +480,20 @@ class TestHalalGuardrail(unittest.TestCase):
                     self.assertIsInstance(v.get("lat"), float)
                     self.assertIsInstance(v.get("lng"), float)
                     self.assertTrue(v.get("hero_image_url"))
+                    self.assertTrue(
+                        str(v.get("map_url", "")).startswith("https://www.google.com/maps/search/?api=1&query="),
+                        f"Missing Google Maps map_url for vendor {v['vendor_id']}",
+                    )
                     self.assertNotIn("حلال", v["tag"])
                     self.assertNotIn("حلال", v["pitch"])
                     self.assertNotIn("حلال", v["reference_label"])
             self.assertEqual(seen_ids, expected_active_explore_ids)
+            unique_vendor_images = {v["hero_image_url"] for v in all_vendors}
+            self.assertEqual(
+                len(unique_vendor_images),
+                len(all_vendors),
+                "Active vendors must not reuse duplicate food images",
+            )
 
         for vid in expected_ids:
             guide = get_vendor_menu_guide(vid, target_lang="ar_gulf")
