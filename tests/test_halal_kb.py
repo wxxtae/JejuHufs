@@ -239,6 +239,29 @@ class TestHalalGuardrail(unittest.TestCase):
             for sp in ext["explore"]:
                 self.assertNotIn("حلال", sp["story"])
 
+    def test_explore_spots_include_official_heritage_and_visit_details_all_8_langs(self) -> None:
+        from jejuhufs.domain.rafiq_guide import get_rafiq_extensions
+
+        for lang in ("ar_msa", "ar_gulf", "ar_egypt", "ar_levant", "id", "ms", "en", "ko"):
+            ext = get_rafiq_extensions(lang)
+            self.assertEqual(len(ext["explore"]), 4)
+            for sp in ext["explore"]:
+                heritage = sp.get("heritage")
+                self.assertIsNotNone(heritage, f"{sp['id']} missing heritage in {lang}")
+                self.assertTrue(heritage["source_label"])
+                self.assertTrue(heritage["source_url"].startswith("https://"))
+                self.assertEqual(len(heritage["highlights"]), 3)
+                for h in heritage["highlights"]:
+                    self.assertTrue(h["label"])
+                    self.assertTrue(h["text"])
+                    self.assertNotIn("حلال", h["label"])
+                    self.assertNotIn("حلال", h["text"])
+                details = sp.get("details")
+                self.assertIsNotNone(details, f"{sp['id']} missing details in {lang}")
+                for key in ("address", "hours", "parking_transit", "zones"):
+                    self.assertTrue(details.get(key), f"{sp['id']} missing details.{key} in {lang}")
+                    self.assertNotIn("حلال", details[key])
+
     def test_remote_jeju_translator_and_fallback(self) -> None:
         from unittest.mock import MagicMock, patch
 

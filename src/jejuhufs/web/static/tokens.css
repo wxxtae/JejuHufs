@@ -208,10 +208,19 @@ svg {
   color: var(--text);
 }
 
+:root[lang^="ar"] body {
+  font-family: var(--font-ar);
+}
+
+:root[lang^="ar"] :is(h1, h2, h3, h4, p, span, a, button, dt, dd, label, input, textarea):not([dir="ltr"]) {
+  letter-spacing: 0;
+}
+
 .ar {
   font-family: var(--font-ar);
   unicode-bidi: isolate;
   line-height: 1.72;
+  letter-spacing: 0;
 }
 
 :where(a, button, input, select, textarea, summary):focus-visible {

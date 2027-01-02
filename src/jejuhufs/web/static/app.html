@@ -1168,20 +1168,6 @@
     .hub-primary-cta:active {
       transform: scale(0.985);
     }
-    .hub-quick-form {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .hub-quick-form .text-input {
-      flex: 1;
-      min-block-size: 46px;
-    }
-    .hub-quick-form .action-btn {
-      min-block-size: 46px;
-      padding: 0 18px;
-      white-space: nowrap;
-    }
     .hub-samples {
       display: flex;
       flex-direction: column;
@@ -1361,6 +1347,60 @@
     }
     .spot-section {
       margin-top: 6px;
+    }
+    .spot-heritage {
+      margin-top: 4px;
+      margin-bottom: 20px;
+    }
+    .spot-heritage-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .spot-heritage-item {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .spot-heritage-item:last-child {
+      border-bottom: none;
+    }
+    .spot-heritage-label {
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.012em;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .spot-heritage-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+    .spot-heritage-foot {
+      padding: 9px 16px;
+      background: var(--surface-subtle);
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .spot-heritage-source {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .spot-heritage-source:hover {
+      color: var(--accent);
+      text-decoration: underline;
     }
     .spot-sec-head {
       display: flex;
@@ -1956,9 +1996,187 @@
       font-size: 13px;
       color: var(--text-secondary);
     }
+
+    /* Brand Launch Splash Screen */
+    .app-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .app-splash.is-leaving {
+      opacity: 0;
+      transform: scale(0.985);
+      pointer-events: none;
+    }
+    .app-splash[hidden] {
+      display: none;
+    }
+    .splash-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .splash-logo {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      display: block;
+    }
+    .splash-brand {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .splash-spinner {
+      margin-top: 8px;
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Staged AI Analysis Loading Overlay */
+    .ai-loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--backdrop-bg);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .ai-loading-overlay[hidden] {
+      display: none;
+    }
+    .ai-loading-card {
+      width: 100%;
+      max-width: 320px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-xl);
+      padding: 22px 20px 18px;
+      box-shadow: var(--shadow-dialog);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 9px;
+    }
+    .ai-loading-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .ai-loading-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: block;
+    }
+    .ai-spinner {
+      width: 24px;
+      height: 24px;
+      display: block;
+      flex-shrink: 0;
+      animation: ai-spin 0.85s linear infinite;
+    }
+    .ai-spinner-track {
+      stroke: var(--surface-subtle);
+    }
+    .ai-spinner-arc {
+      stroke: var(--accent);
+    }
+    @keyframes ai-spin {
+      to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ai-spinner {
+        animation-duration: 4s !important;
+      }
+    }
+    .ai-loading-title {
+      margin: 2px 0 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .ai-loading-engine {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .ai-steps {
+      margin-top: 6px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .ai-step {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 5px 4px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      line-height: 1.3;
+      transition: background var(--motion-fast), color var(--motion-fast);
+    }
+    .ai-step[data-state="active"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .ai-step[data-state="done"] {
+      background: var(--green-tint);
+      color: var(--green);
+    }
   </style>
 </head>
 <body>
+  <div id="appSplash" class="app-splash" aria-hidden="false">
+    <div class="splash-inner">
+      <img class="splash-logo" src="/assets/rafiq-icon.webp" alt="" width="76" height="76" fetchpriority="high" decoding="sync" />
+      <span class="splash-brand" dir="ltr">RAFIQ</span>
+      <svg class="ai-spinner splash-spinner" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle class="ai-spinner-track" cx="12" cy="12" r="9.5" stroke-width="2.25" />
+        <path class="ai-spinner-arc" d="M12 2.5a9.5 9.5 0 0 1 9.5 9.5" stroke-width="2.25" stroke-linecap="round" />
+      </svg>
+    </div>
+  </div>
+
+  <div id="aiLoadingOverlay" class="ai-loading-overlay" hidden role="status" aria-live="polite" aria-busy="true">
+    <div class="ai-loading-card">
+      <div class="ai-loading-head">
+        <img class="ai-loading-logo" src="/assets/rafiq-icon.webp" alt="" width="36" height="36" decoding="async" />
+        <svg class="ai-spinner" id="aiLoadingSpinner" viewBox="0 0 24 24" fill="none" role="progressbar" aria-label="Analyzing">
+          <circle class="ai-spinner-track" cx="12" cy="12" r="9.5" stroke-width="2.25" />
+          <path class="ai-spinner-arc" d="M12 2.5a9.5 9.5 0 0 1 9.5 9.5" stroke-width="2.25" stroke-linecap="round" />
+        </svg>
+      </div>
+      <p class="ai-loading-title" id="aiLoadingTitle"></p>
+      <p class="ai-loading-engine" id="aiLoadingEngine"></p>
+      <div class="ai-steps" id="aiLoadingSteps" aria-hidden="true">
+        <span class="ai-step" data-step="0"></span>
+        <span class="ai-step" data-step="1"></span>
+        <span class="ai-step" data-step="2"></span>
+      </div>
+    </div>
+  </div>
+
   <div class="app-frame" id="appFrame" dir="ltr" lang="ko">
     <!-- 1-Row Slim Topbar -->
     <header class="topbar" dir="ltr">
@@ -2011,11 +2229,6 @@
             </svg>
             <span id="hubScanLabel">메뉴판 사진 찍기</span>
           </button>
-
-          <form class="hub-quick-form" id="hubQuickForm">
-            <input class="text-input" id="hubDishInput" type="text" autocomplete="off" />
-            <button type="submit" class="action-btn" id="hubDishSubmit">확인</button>
-          </form>
 
           <div class="menu-group" id="hubShortcuts">
             <button type="button" class="menu-row" id="hubToQuickBtn">
@@ -2851,6 +3064,185 @@
       sttProgress: "",
       sttDevice: "",
       sttError: "",
+      serverBackendEnabled: false,
+    };
+
+    const LOADING_COPY = {
+      ko: {
+        titles: {
+          scan: "메뉴 식재료 분석 중",
+          question: "제주어 질문 변환 중",
+          reply: "제주어 답변 정밀 해독 중",
+          voice: "음성 인식 및 분석 중",
+        },
+        engines: {
+          server: "전용 Jeju-SLM 서버 · 가드레일",
+          ondevice: "온디바이스 Qwen3-0.6B · 가드레일",
+          hybrid: "제주어 식문화 DB · 가드레일",
+        },
+        steps: ["입력 정리", "제주어 해독", "식재료 판정"],
+        serverReady: "전용 Jeju-SLM 서버 연결됨",
+        serverBtn: "서버 엔진 활성",
+      },
+      en: {
+        titles: {
+          scan: "Checking menu ingredients",
+          question: "Translating to Jeju dialect",
+          reply: "Decoding Jeju dialect reply",
+          voice: "Transcribing & analyzing voice",
+        },
+        engines: {
+          server: "Dedicated Jeju-SLM Server",
+          ondevice: "On-device Qwen3-0.6B",
+          hybrid: "Jeju Culinary DB · Guardrail",
+        },
+        steps: ["Input", "Jeju SLM", "Safety check"],
+        serverReady: "Dedicated Jeju-SLM server active",
+        serverBtn: "Server active",
+      },
+      ar: {
+        titles: {
+          scan: "جارٍ فحص مكونات القائمة",
+          question: "جارٍ التحويل إلى لهجة جيجو",
+          reply: "جارٍ تحليل ردّ المطبخ بلهجة جيجو",
+          voice: "جارٍ تحويل الصوت وتحليله",
+        },
+        engines: {
+          server: "خادم Jeju-SLM المخصص",
+          ondevice: "نموذج Qwen3-0.6B على الجهاز",
+          hybrid: "قاعدة بيانات جيجو · التحقق",
+        },
+        steps: ["الإدخال", "تحليل جيجو", "فحص المكونات"],
+        serverReady: "خادم Jeju-SLM المخصص متصل",
+        serverBtn: "الخادم نشط",
+      },
+      id: {
+        titles: {
+          scan: "Menganalisis bahan menu",
+          question: "Mengubah ke dialek Jeju",
+          reply: "Menerjemahkan jawaban dialek Jeju",
+          voice: "Memproses suara & analisis",
+        },
+        engines: {
+          server: "Server Khusus Jeju-SLM",
+          ondevice: "Qwen3-0.6B di Perangkat",
+          hybrid: "DB Kuliner Jeju · Guardrail",
+        },
+        steps: ["Input", "Dialek Jeju", "Cek bahan"],
+        serverReady: "Server Jeju-SLM aktif",
+        serverBtn: "Server aktif",
+      },
+      ms: {
+        titles: {
+          scan: "Menganalisis ramuan menu",
+          question: "Menukar ke dialek Jeju",
+          reply: "Mentafsir jawapan dialek Jeju",
+          voice: "Memproses suara & analisis",
+        },
+        engines: {
+          server: "Pelayan Khusus Jeju-SLM",
+          ondevice: "Qwen3-0.6B pada Peranti",
+          hybrid: "DB Kulinari Jeju · Guardrail",
+        },
+        steps: ["Input", "Dialek Jeju", "Semak bahan"],
+        serverReady: "Pelayan Jeju-SLM aktif",
+        serverBtn: "Pelayan aktif",
+      },
+    };
+
+    function loadingCopy() {
+      if (state.targetLang.startsWith("ar_")) return LOADING_COPY.ar;
+      return LOADING_COPY[state.targetLang] || LOADING_COPY.en;
+    }
+
+    const aiLoader = {
+      seq: 0,
+      activeSeq: 0,
+      delayTimer: null,
+      shownAt: 0,
+      visible: false,
+      activeEngineTier() {
+        if (state.serverBackendEnabled) return "server";
+        if (state.onDeviceStatus === "ready") return "ondevice";
+        return "hybrid";
+      },
+      _applyStepUI(stepIdx) {
+        const steps = document.querySelectorAll("#aiLoadingSteps .ai-step");
+        steps.forEach((el, i) => {
+          el.dataset.state = i < stepIdx ? "done" : (i === stepIdx ? "active" : "pending");
+        });
+      },
+      begin({ kind = "reply", step = 0, showDelayMs = 0 } = {}) {
+        const seq = ++this.seq;
+        this.activeSeq = seq;
+        if (this.delayTimer) {
+          clearTimeout(this.delayTimer);
+          this.delayTimer = null;
+        }
+        const c = ui();
+        const lc = loadingCopy();
+        const isAr = state.targetLang.startsWith("ar_");
+        const overlay = $("aiLoadingOverlay");
+        const titleEl = $("aiLoadingTitle");
+        const engEl = $("aiLoadingEngine");
+        const spinner = $("aiLoadingSpinner");
+        const stepEls = document.querySelectorAll("#aiLoadingSteps .ai-step");
+        if (!overlay) return seq;
+
+        overlay.dir = c.dir;
+        overlay.lang = c.langAttr;
+        const titleText = (lc.titles && lc.titles[kind]) || lc.titles.reply;
+        titleEl.className = isAr ? "ai-loading-title ar" : "ai-loading-title";
+        titleEl.textContent = titleText;
+        spinner.setAttribute("aria-label", titleText);
+
+        const tier = this.activeEngineTier();
+        engEl.className = isAr ? "ai-loading-engine ar" : "ai-loading-engine";
+        engEl.textContent = (lc.engines && lc.engines[tier]) || lc.engines.hybrid;
+
+        stepEls.forEach((el, idx) => {
+          el.className = isAr ? "ai-step ar" : "ai-step";
+          el.textContent = (lc.steps && lc.steps[idx]) || "";
+        });
+        this._applyStepUI(step);
+
+        const reveal = () => {
+          if (this.activeSeq !== seq) return;
+          overlay.hidden = false;
+          this.visible = true;
+          this.shownAt = performance.now();
+        };
+        if (showDelayMs > 0) {
+          this.delayTimer = setTimeout(reveal, showDelayMs);
+        } else {
+          reveal();
+        }
+        return seq;
+      },
+      setStep(seq, stepIdx) {
+        if (this.activeSeq !== seq) return;
+        this._applyStepUI(stepIdx);
+      },
+      async end(seq) {
+        if (this.activeSeq !== seq) return;
+        if (this.delayTimer) {
+          clearTimeout(this.delayTimer);
+          this.delayTimer = null;
+        }
+        const overlay = $("aiLoadingOverlay");
+        if (this.visible && overlay) {
+          const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const minMs = reduced ? 0 : 280;
+          const elapsed = performance.now() - this.shownAt;
+          if (elapsed < minMs) {
+            await new Promise((r) => setTimeout(r, minMs - elapsed));
+          }
+        }
+        if (this.activeSeq !== seq) return;
+        if (overlay) overlay.hidden = true;
+        this.visible = false;
+        this.activeSeq = 0;
+      },
     };
 
     const HF_ONNX_MODEL_ID = "wxxtae/jejuhufs-qwen3-0.6b-onnx";
@@ -3008,6 +3400,8 @@
             state.sttStatus = "transcribing";
             state.voiceNote = "Whisper 온디바이스 음성 인식 중...";
             renderDetail();
+            const loaderToken = aiLoader.begin({ kind: "voice", step: 0, showDelayMs: 0 });
+            let recognizedText = "";
             try {
               const blob = new Blob(this.chunks);
               const buf = await blob.arrayBuffer();
@@ -3016,17 +3410,19 @@
               const decoded = await ctx.decodeAudioData(buf);
               const pcm = decoded.getChannelData(0);
               await ctx.close();
+              aiLoader.setStep(loaderToken, 1);
               const out = await this.pipe(pcm, { language: "korean", task: "transcribe" });
-              const text = (out && out.text ? out.text : "").trim();
+              recognizedText = (out && out.text ? out.text : "").trim();
               state.sttStatus = "ready";
-              state.voiceNote = text ? `Whisper 인식: ${text}` : "음성이 감지되지 않았습니다.";
-              if (text) onText(text);
-              else renderDetail();
+              state.voiceNote = recognizedText ? `Whisper 인식: ${recognizedText}` : "음성이 감지되지 않았습니다.";
             } catch (_err) {
               state.sttStatus = "ready";
               state.voiceNote = "Whisper 음성 변환 실패 — 다시 시도해주세요.";
-              renderDetail();
+            } finally {
+              await aiLoader.end(loaderToken);
             }
+            if (recognizedText) onText(recognizedText);
+            else renderDetail();
           };
           state.sttStatus = "recording";
           state.voiceNote = "녹음 중... (최대 6초, 다시 누르면 종료)";
@@ -3102,8 +3498,6 @@
     const HUB_COPY = {
       ko: {
         scanCta: "메뉴판 사진 찍기",
-        dishPlaceholder: "메뉴명 입력 (예: 몸국, 빙떡)",
-        dishBtn: "확인",
         quickRow: "사장님 3초 카드 바로 열기",
         exploreRow: "동문·올레시장 검증 점포 둘러보기",
         recentRow: "최근 스캔한 식당",
@@ -3116,8 +3510,6 @@
       },
       en: {
         scanCta: "Scan menu photo",
-        dishPlaceholder: "Check one dish (e.g. 몸국, 빙떡)",
-        dishBtn: "Check",
         quickRow: "Open 3-sec staff card",
         exploreRow: "Browse Dongmun & Olle Markets",
         recentRow: "Recent scans",
@@ -3130,8 +3522,6 @@
       },
       ar: {
         scanCta: "صوّر قائمة الطعام",
-        dishPlaceholder: "ابحث عن طبق واحد (مثل: 몸국, 빙떡)",
-        dishBtn: "فحص",
         quickRow: "بطاقة المطبخ السريعة (٣ ثوانٍ)",
         exploreRow: "تصفّح سوقي دونغمون وأولي",
         recentRow: "المطاعم التي فحصتها مؤخراً",
@@ -3144,8 +3534,6 @@
       },
       id: {
         scanCta: "Foto menu restoran",
-        dishPlaceholder: "Cek satu menu (mis. 몸국, 빙떡)",
-        dishBtn: "Cek",
         quickRow: "Buka kartu dapur 3 detik",
         exploreRow: "Jelajah Pasar Dongmun & Olle",
         recentRow: "Riwayat pindai terbaru",
@@ -3158,8 +3546,6 @@
       },
       ms: {
         scanCta: "Ambil foto menu",
-        dishPlaceholder: "Semak satu menu (cth. 몸국, 빙떡)",
-        dishBtn: "Semak",
         quickRow: "Buka kad dapur 3 saat",
         exploreRow: "Teroka Pasar Dongmun & Olle",
         recentRow: "Imbasan terkini",
@@ -3208,7 +3594,7 @@
       } catch (_e) {}
     }
 
-    function activateBoard(shopName, rawMenu, { boardIdx = -1, keepPhoto = false, recordRecent = false, area = "" } = {}) {
+    function activateBoard(shopName, rawMenu, { boardIdx = -1, keepPhoto = false, recordRecent = false, area = "", showLoader = false } = {}) {
       state.activeBoardIdx = boardIdx;
       state.activeShopName = shopName || "";
       state.rawMenu = (rawMenu || "").trim();
@@ -3224,7 +3610,7 @@
         saveRecentScan(shopName, state.rawMenu, area);
       }
       render();
-      if (state.hasActiveBoard) runScan();
+      if (state.hasActiveBoard) runScan(false, { showLoader });
     }
 
     function applyChromeLanguage() {
@@ -3249,8 +3635,6 @@
       $("hubTitle").textContent = c.heroTitle;
       $("hubTitle").className = isAr ? "ar" : "";
       $("hubScanLabel").textContent = h.scanCta;
-      $("hubDishInput").placeholder = h.dishPlaceholder;
-      $("hubDishSubmit").textContent = h.dishBtn;
       $("hubQuickTitle").textContent = h.quickRow;
       $("hubQuickTitle").className = isAr ? "row-title ar" : "row-title";
       $("hubExploreTitle").textContent = h.exploreRow;
@@ -3388,6 +3772,26 @@
       }
     }
 
+    function dismissSplash() {
+      const splash = $("appSplash");
+      if (!splash || splash.hidden) return;
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      try {
+        sessionStorage.setItem("rafiq_splash_shown", "1");
+      } catch (_e) {}
+      if (reduced) {
+        splash.hidden = true;
+        splash.setAttribute("aria-hidden", "true");
+        return;
+      }
+      splash.classList.add("is-leaving");
+      setTimeout(() => {
+        splash.hidden = true;
+        splash.setAttribute("aria-hidden", "true");
+        splash.classList.remove("is-leaving");
+      }, 220);
+    }
+
     async function init() {
       try {
         const savedSurface = localStorage.getItem("rafiq_surface");
@@ -3401,17 +3805,46 @@
         navigator.serviceWorker.register("/sw.js").catch(() => {});
       }
 
-      const res = await fetch("/api/menu-boards");
-      const data = await res.json();
-      state.boards = data.menu_boards;
-      state.sampleReplies = data.merchant_sample_replies;
-      state.recentScans = loadRecentScans();
-      renderScanSampleChips();
-      renderHubSampleChips();
-      applyChromeLanguage();
-      await loadExtensions();
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let skipHold = false;
       try {
-        if (localStorage.getItem("rafiq_ondevice_enabled") === "1") {
+        skipHold = sessionStorage.getItem("rafiq_splash_shown") === "1";
+      } catch (_e) {}
+      const holdMs = reduced || skipHold ? 0 : 550;
+      const safetyTimer = setTimeout(dismissSplash, 3500);
+
+      try {
+        const boardsPromise = fetch("/api/menu-boards")
+          .then((res) => (res.ok ? res.json() : null))
+          .catch(() => null);
+        const metricsPromise = fetch("/api/metrics")
+          .then((res) => (res.ok ? res.json() : null))
+          .catch(() => null);
+        const holdPromise = holdMs > 0 ? new Promise((r) => setTimeout(r, holdMs)) : Promise.resolve();
+
+        const [boardsData, _ext, metricsData] = await Promise.all([
+          boardsPromise,
+          loadExtensions().catch(() => {}),
+          metricsPromise,
+          holdPromise,
+        ]);
+
+        if (boardsData) {
+          state.boards = boardsData.menu_boards || [];
+          state.sampleReplies = boardsData.merchant_sample_replies || [];
+        }
+        state.serverBackendEnabled = Boolean(metricsData && metricsData.backend_enabled);
+        state.recentScans = loadRecentScans();
+        renderScanSampleChips();
+        renderHubSampleChips();
+        applyChromeLanguage();
+      } finally {
+        clearTimeout(safetyTimer);
+        dismissSplash();
+      }
+
+      try {
+        if (!state.serverBackendEnabled && localStorage.getItem("rafiq_ondevice_enabled") === "1") {
           onDeviceEngine.load();
         }
       } catch (_e) {}
@@ -3498,8 +3931,14 @@
       });
     }
 
-    async function runScan(preserveChecks = false) {
+    async function runScan(preserveChecks = false, { showLoader = false } = {}) {
+      const loaderToken = aiLoader.begin({
+        kind: "scan",
+        step: 0,
+        showDelayMs: showLoader || state.serverBackendEnabled ? 0 : 180,
+      });
       try {
+        aiLoader.setStep(loaderToken, 1);
         const res = await fetch("/api/scan-menu", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -3507,6 +3946,7 @@
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         state.scanResult = await res.json();
+        aiLoader.setStep(loaderToken, 2);
         if (!preserveChecks) {
           state.merchantResultByIdx = {};
         } else if (state.scanResult && state.scanResult.items) {
@@ -3524,6 +3964,8 @@
         if (list) {
           list.innerHTML = `<div class="empty-state">연결이 끊어졌습니다. 서버 상태를 확인하고 다시 눌러주세요.</div>`;
         }
+      } finally {
+        await aiLoader.end(loaderToken);
       }
     }
 
@@ -3786,23 +4228,34 @@
       const qInput = view.querySelector("#quickAskInput");
       const askNow = async (txt) => {
         if (!txt.trim()) return;
-        const res = await fetch("/api/dialogue", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            speaker: "tourist",
-            text: txt,
-            target_lang: apiLang(),
-            dish_name: "",
-            tone: "jeju",
-          }),
-        });
-        const data = await res.json();
-        openMerchantModal(
-          { merchant_jeju: data.merchant_jeju, merchant_korean: data.merchant_korean },
-          "사장님, 3초만 확인해주세요",
-          "quick"
-        );
+        const loaderToken = aiLoader.begin({ kind: "question", step: 0, showDelayMs: 0 });
+        try {
+          aiLoader.setStep(loaderToken, 1);
+          const res = await fetch("/api/dialogue", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              speaker: "tourist",
+              text: txt,
+              target_lang: apiLang(),
+              dish_name: "",
+              tone: "jeju",
+            }),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          aiLoader.setStep(loaderToken, 2);
+          await aiLoader.end(loaderToken);
+          openMerchantModal(
+            { merchant_jeju: data.merchant_jeju, merchant_korean: data.merchant_korean },
+            "사장님, 3초만 확인해주세요",
+            "quick"
+          );
+        } catch (_err) {
+          await aiLoader.end(loaderToken);
+          state.voiceNote = "질문 변환 중 오류가 발생했습니다. 다시 시도해 주세요.";
+          renderQuickView();
+        }
       };
       view.querySelector("#quickVoiceBtn").addEventListener("click", () => listenSpeech(speechLangCode(), askNow, "quickVoiceBtn"));
       view.querySelector("#quickAskBtn").addEventListener("click", () => askNow(qInput.value));
@@ -3841,6 +4294,7 @@
         dishCount: (n) => `${n}개`,
         visitInfoToggle: "방문 정보",
         visitInfoHint: "주소, 운영시간, 주차",
+        heritageHeading: "역사와 이야기",
         storyToggle: "장소 이야기",
         prayerBadge: "기도실",
         mapLink: "지도",
@@ -3862,6 +4316,7 @@
         dishCount: (n) => `${n} items`,
         visitInfoToggle: "Visit info",
         visitInfoHint: "Address, hours, parking",
+        heritageHeading: "History & story",
         storyToggle: "About this place",
         prayerBadge: "Prayer room",
         mapLink: "Map",
@@ -3883,6 +4338,7 @@
         dishCount: (n) => `${n} أطباق`,
         visitInfoToggle: "معلومات الزيارة",
         visitInfoHint: "العنوان، الأوقات، المواقف",
+        heritageHeading: "تاريخ وحكايات المكان",
         storyToggle: "عن هذا المكان",
         prayerBadge: "مصلى",
         mapLink: "الخريطة",
@@ -3904,6 +4360,7 @@
         dishCount: (n) => `${n} menu`,
         visitInfoToggle: "Info kunjungan",
         visitInfoHint: "Alamat, jam, parkir",
+        heritageHeading: "Sejarah & cerita",
         storyToggle: "Tentang tempat ini",
         prayerBadge: "Musala",
         mapLink: "Peta",
@@ -3925,6 +4382,7 @@
         dishCount: (n) => `${n} menu`,
         visitInfoToggle: "Info lawatan",
         visitInfoHint: "Alamat, waktu, parkir",
+        heritageHeading: "Sejarah & cerita",
         storyToggle: "Tentang tempat ini",
         prayerBadge: "Ruang solat",
         mapLink: "Peta",
@@ -4094,6 +4552,65 @@
         hero.appendChild(notice);
       }
       view.appendChild(hero);
+
+      if (sp.heritage && Array.isArray(sp.heritage.highlights) && sp.heritage.highlights.length) {
+        const hSec = document.createElement("section");
+        hSec.className = "spot-heritage";
+
+        const hHead = document.createElement("div");
+        hHead.className = "spot-sec-head";
+        const hTitle = document.createElement("h2");
+        hTitle.className = isAr ? "spot-sec-title ar" : "spot-sec-title";
+        hTitle.textContent = ex.heritageHeading;
+        hHead.appendChild(hTitle);
+        hSec.appendChild(hHead);
+
+        const card = document.createElement("div");
+        card.className = "spot-heritage-card";
+        sp.heritage.highlights.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "spot-heritage-item";
+          if (item.label) {
+            const lbl = document.createElement("h3");
+            lbl.className = isAr ? "spot-heritage-label ar" : "spot-heritage-label";
+            lbl.textContent = item.label;
+            row.appendChild(lbl);
+          }
+          if (item.text) {
+            const txt = document.createElement("p");
+            txt.className = isAr ? "spot-heritage-text ar" : "spot-heritage-text";
+            txt.textContent = item.text;
+            row.appendChild(txt);
+          }
+          card.appendChild(row);
+        });
+
+        if (sp.heritage.source_label) {
+          const foot = document.createElement("div");
+          foot.className = "spot-heritage-foot";
+          if (isSafeHttpUrl(sp.heritage.source_url)) {
+            const link = document.createElement("a");
+            link.className = isAr ? "spot-heritage-source ar" : "spot-heritage-source";
+            link.href = sp.heritage.source_url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            const labelSpan = document.createElement("span");
+            labelSpan.textContent = sp.heritage.source_label;
+            link.appendChild(labelSpan);
+            link.insertAdjacentHTML("beforeend", EXPLORE_ICONS.externalLink);
+            foot.appendChild(link);
+          } else {
+            const span = document.createElement("span");
+            span.className = isAr ? "ar" : "";
+            span.textContent = sp.heritage.source_label;
+            foot.appendChild(span);
+          }
+          card.appendChild(foot);
+        }
+
+        hSec.appendChild(card);
+        view.appendChild(hSec);
+      }
 
       const vendors = getSpotVendors(sp);
       if (vendors.length) {
@@ -4593,36 +5110,54 @@
     async function askCustomQuestion(text) {
       if (!text.trim()) return;
       const item = state.scanResult.items[state.selectedIndex];
-      const res = await fetch("/api/dialogue", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          speaker: "tourist",
-          text,
-          target_lang: apiLang(),
-          dish_name: item.menu_name,
-          tone: state.tone,
-        }),
-      });
-      const data = await res.json();
-      state.activeQObj = {
-        tourist_text: text,
-        merchant_jeju: data.merchant_jeju,
-        merchant_korean: data.merchant_korean,
-      };
-      renderDetail();
+      const loaderToken = aiLoader.begin({ kind: "question", step: 0, showDelayMs: 0 });
+      try {
+        aiLoader.setStep(loaderToken, 1);
+        const res = await fetch("/api/dialogue", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            speaker: "tourist",
+            text,
+            target_lang: apiLang(),
+            dish_name: item.menu_name,
+            tone: state.tone,
+          }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        aiLoader.setStep(loaderToken, 2);
+        state.activeQObj = {
+          tourist_text: text,
+          merchant_jeju: data.merchant_jeju,
+          merchant_korean: data.merchant_korean,
+        };
+        renderDetail();
+      } catch (_err) {
+        state.voiceNote = "질문 변환 중 오류가 발생했습니다. 다시 시도해 주세요.";
+        renderDetail();
+      } finally {
+        await aiLoader.end(loaderToken);
+      }
     }
 
-    async function sendMerchantReply(replyText, closeModal = false) {
+    async function sendMerchantReply(replyText, closeModal = false, { interactive = false } = {}) {
       if (!replyText.trim()) return;
       const modalBtns = closeModal ? Array.from($("modalTouchStack").querySelectorAll("button")) : [];
       modalBtns.forEach((b) => { b.disabled = true; });
+      const useBrowserOnDevice = !state.serverBackendEnabled && state.onDeviceStatus === "ready";
+      const useImmediateLoader = interactive || state.serverBackendEnabled || useBrowserOnDevice;
+      const loaderToken = aiLoader.begin({
+        kind: "reply",
+        step: 0,
+        showDelayMs: useImmediateLoader ? 0 : 180,
+      });
       try {
         let modelTranslation = null;
         let translationSource = null;
-        if (state.onDeviceStatus === "ready") {
+        aiLoader.setStep(loaderToken, 1);
+        if (useBrowserOnDevice) {
           state.voiceNote = "Qwen3-0.6B 온디바이스 해독 중...";
-          render();
           try {
             const decoded = await onDeviceEngine.translate(replyText);
             if (decoded) {
@@ -4647,6 +5182,7 @@
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
+        aiLoader.setStep(loaderToken, 2);
         const isExploreVendor =
           state.mode === "explore" &&
           state.exploreSubView === "vendor" &&
@@ -4681,6 +5217,7 @@
         }
       } finally {
         modalBtns.forEach((b) => { b.disabled = false; });
+        await aiLoader.end(loaderToken);
       }
     }
 
@@ -4915,7 +5452,13 @@
 
       const engText = rSec.querySelector("#engineStatusText");
       const engBtn = rSec.querySelector("#loadOnDeviceBtn");
-      if (state.onDeviceStatus === "ready") {
+      const lc = loadingCopy();
+      if (state.serverBackendEnabled) {
+        engText.innerHTML = `<strong>${escHtml(lc.serverReady)}</strong>`;
+        engBtn.textContent = lc.serverBtn;
+        engBtn.setAttribute("aria-pressed", "true");
+        engBtn.disabled = true;
+      } else if (state.onDeviceStatus === "ready") {
         engText.innerHTML = `<strong>${c.engineReady}</strong> (${state.onDeviceDevice} 4-bit)`;
         engBtn.textContent = c.engineReady;
         engBtn.setAttribute("aria-pressed", "true");
@@ -4936,7 +5479,9 @@
         engBtn.setAttribute("aria-pressed", "false");
         engBtn.disabled = false;
       }
-      engBtn.addEventListener("click", () => onDeviceEngine.load());
+      engBtn.addEventListener("click", () => {
+        if (!state.serverBackendEnabled) onDeviceEngine.load();
+      });
 
       const sttText = rSec.querySelector("#sttStatusText");
       const sttBtn = rSec.querySelector("#loadSttBtn");
@@ -4961,9 +5506,10 @@
         sttBtn.setAttribute("aria-pressed", "false");
         sttBtn.disabled = false;
       }
+      const sendInteractiveReply = (txt) => sendMerchantReply(txt, false, { interactive: true });
       sttBtn.addEventListener("click", () => {
         if (state.sttStatus === "recording") {
-          whisperEngine.toggleRecord(sendMerchantReply);
+          whisperEngine.toggleRecord(sendInteractiveReply);
         } else {
           whisperEngine.load();
         }
@@ -4983,17 +5529,17 @@
       });
       rSec.querySelector("#voiceReplyBtn").addEventListener("click", () => {
         if (state.sttStatus === "ready" || state.sttStatus === "recording") {
-          whisperEngine.toggleRecord(sendMerchantReply);
+          whisperEngine.toggleRecord(sendInteractiveReply);
         } else {
-          listenSpeech("ko-KR", sendMerchantReply, "voiceReplyBtn");
+          listenSpeech("ko-KR", sendInteractiveReply, "voiceReplyBtn");
         }
       });
       const jIn = rSec.querySelector("#jejuReplyInput");
-      rSec.querySelector("#decodeReplyBtn").addEventListener("click", () => sendMerchantReply(jIn.value));
+      rSec.querySelector("#decodeReplyBtn").addEventListener("click", () => sendInteractiveReply(jIn.value));
       jIn.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
           e.preventDefault();
-          sendMerchantReply(jIn.value);
+          sendInteractiveReply(jIn.value);
         }
       });
 
@@ -5001,9 +5547,9 @@
       if (result) {
         const slot = rSec.querySelector("#resultBannerSlot");
         const src = result.translation_source || "";
-        const srcTag = src === "browser_qwen3_0.6b"
-          ? "Qwen3-0.6B"
-          : (src.includes("qwen3") ? "Qwen3-0.6B" : c.engineFallback);
+        const srcTag = src.includes("4b")
+          ? "Qwen3-4B"
+          : (src === "browser_qwen3_0.6b" || src.includes("qwen3") ? "Qwen3-0.6B" : c.engineFallback);
         slot.innerHTML = `
           <div class="result-banner ${escHtml(result.updated_traffic_light)}">
             <p class="result-banner-main ${isAr ? "ar" : ""}" dir="${lang.dir}" lang="${lang.lang_attr}">${escHtml(result.tourist_reply)}</p>
@@ -5087,13 +5633,6 @@
     $("rawMenuInput").addEventListener("input", syncScanApplyState);
     $("openScanBtn").addEventListener("click", () => openScanDialog(true));
     $("hubScanBtn").addEventListener("click", () => openScanDialog(false));
-    $("hubQuickForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const q = $("hubDishInput").value.trim();
-      if (!q) return;
-      $("hubDishInput").value = "";
-      activateBoard(q, q, { recordRecent: true });
-    });
       $("hubToQuickBtn").addEventListener("click", () => {
         stopActiveVoice();
         state.voiceNote = "";
@@ -5141,6 +5680,7 @@
           boardIdx: -1,
           keepPhoto: Boolean(state.photoUrl),
           recordRecent: true,
+          showLoader: true,
         });
       }
     });

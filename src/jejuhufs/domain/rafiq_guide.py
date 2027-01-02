@@ -404,6 +404,96 @@ CULTURE_SPOTS: tuple[dict[str, Any], ...] = (
                 "muslim_note": "Elakkan sate babi hitam, sosej darah dan kimbap daging tin di pasar malam. Pilih gerai bebas babi di bawah atau Asalam (ada ruang solat) berdekatan.",
             },
         },
+        "heritage": {
+            "source_url": "https://www.visitjeju.net",
+            "localized": {
+                "ko": {
+                    "source_label": "출처: VisitJeju · 제주특별자치도",
+                    "highlights": (
+                        {
+                            "label": "1945년 기원",
+                            "text": "광복 직후 형성된 제주에서 가장 크고 오래된 상설 전통시장입니다. 1954년 큰 화재로 초기 시장이 소실됐지만 지금의 자리로 옮겨 재건되며 제주 상업의 중심지로 이어졌습니다.",
+                        },
+                        {
+                            "label": "제주읍성 동문과 산지천",
+                            "text": "조선시대 제주읍성의 네 성문 중 육지 물자가 드나들던 '동문(東門)' 부근에서 이름이 유래했습니다. 바로 옆 산지천은 옛 성 안팎을 가르던 하천으로 지금은 산책로와 탐라문화광장으로 이어집니다.",
+                        },
+                        {
+                            "label": "낮의 장터, 밤의 수크",
+                            "text": "낮에는 12개 게이트를 따라 감귤·오메기떡·은갈치 등 제철 특산물이 모이고, 해 질 녘이면 8번 게이트에 32개 야시장 매대가 열려 활기찬 저녁 장터가 됩니다.",
+                        },
+                    ),
+                },
+                "en": {
+                    "source_label": "Source: VisitJeju · Jeju Official Guide",
+                    "highlights": (
+                        {
+                            "label": "Since 1945",
+                            "text": "Jeju's oldest and largest permanent traditional market, formed right after liberation in August 1945. Rebuilt at its current site after a major fire in 1954, it remains the island's commercial heart.",
+                        },
+                        {
+                            "label": "East Gate & Sanjicheon",
+                            "text": "Named after the East Gate (Dongmun) of Joseon-era Jeju Fortress, where goods from the mainland entered. Next door flows Sanjicheon Stream, once the old fortress boundary and now a scenic cultural walk.",
+                        },
+                        {
+                            "label": "Day Market to Night Souq",
+                            "text": "By day, 12 gates brim with Jeju citrus, omegi-tteok, and fresh catch; after dusk, Gate 8 lights up with 32 night-market stalls echoing a lively traditional souq.",
+                        },
+                    ),
+                },
+                "ar": {
+                    "source_label": "المصدر: VisitJeju · الدليل الرسمي لجيجو",
+                    "highlights": (
+                        {
+                            "label": "تاريخ يمتد منذ ١٩٤٥",
+                            "text": "أقدم وأكبر سوق دائم في جيجو، نشأ مباشرةً بعد التحرير في أغسطس ١٩٤٥. وبعد حريق كبير عام ١٩٥٤ أُعيد بناؤه في موقعه الحالي ليظل قلب التجارة في الجزيرة.",
+                        },
+                        {
+                            "label": "البوابة الشرقية وجدول سانجيتشون",
+                            "text": "استمد اسمه من «دونغمون» أي البوابة الشرقية لقلعة جيجو في عهد جوسون حيث كانت تمر القوافل والبضائع. وبجواره يجري جدول سانجيتشون الذي تحوّل اليوم إلى ممشى ثقافي هادئ.",
+                        },
+                        {
+                            "label": "من سوق نهاري إلى سوق ليلي حيوي",
+                            "text": "نهاراً تمتد ١٢ بوابة بالحمضيات وحلوى أوميغي والأسماك الطازجة، ومع المساء تضيء بوابة ٨ بـ٣٢ كشكاً ليلياً بأجواء قريبة من الأسواق الشعبية التراثية.",
+                        },
+                    ),
+                },
+                "id": {
+                    "source_label": "Sumber: VisitJeju · Panduan Resmi Jeju",
+                    "highlights": (
+                        {
+                            "label": "Berdiri Sejak 1945",
+                            "text": "Pasar tradisional permanen tertua dan terbesar di Jeju, terbentuk segera setelah kemerdekaan Agustus 1945 dan dibangun kembali di lokasi sekarang pascakebakaran besar 1954.",
+                        },
+                        {
+                            "label": "Gerbang Timur & Sanjicheon",
+                            "text": "Namanya berasal dari Gerbang Timur (Dongmun) Benteng Jeju era Joseon. Di sebelahnya mengalir Sungai Sanjicheon yang dulu memisahkan dalam dan luar benteng, kini menjadi jalur jalan santai.",
+                        },
+                        {
+                            "label": "Pasar Siang hingga Pasar Malam",
+                            "text": "Siang hari 12 gerbang dipenuhi jeruk Jeju, omegi-tteok, dan hasil laut segar; malam hari Gate 8 hidup dengan 32 kios kuliner malam yang ramai.",
+                        },
+                    ),
+                },
+                "ms": {
+                    "source_label": "Sumber: VisitJeju · Panduan Rasmi Jeju",
+                    "highlights": (
+                        {
+                            "label": "Sejak 1945",
+                            "text": "Pasar tradisional kekal tertua dan terbesar di Jeju yang wujud selepas pembebasan Ogos 1945, lalu dibina semula di tapak kini selepas kebakaran besar 1954.",
+                        },
+                        {
+                            "label": "Pintu Timur & Sanjicheon",
+                            "text": "Dinamakan sempena Pintu Timur (Dongmun) Kota Jeju era Joseon. Di sisinya mengalir Sungai Sanjicheon yang dahulunya sempadan kota lama dan kini laluan riadah budaya.",
+                        },
+                        {
+                            "label": "Pasar Siang ke Pasar Malam",
+                            "text": "Waktu siang 12 pintu meriah dengan sitrus Jeju, omegi-tteok dan hasil laut; menjelang senja, Gate 8 dibuka dengan 32 gerai pasar malam.",
+                        },
+                    ),
+                },
+            },
+        },
         "curated_vendor_ids": (
             "asalam",
             "dongmun_jerahon",
@@ -499,6 +589,96 @@ CULTURE_SPOTS: tuple[dict[str, Any], ...] = (
                 "zones": "7 Pintu susunan 王 — Gate 1 (Kuih/Omegi) · Gate 2 (Makanan laut) · Gate 3/6 (Buah/Sayur) · Gate 4 (Parkir/Sashimi) · Laluan air 110m di tengah",
                 "specialties": "Omegi-tteok, buah Hallabong/limau, kimbap ikan sauri, sashimi Jeju, mi siput laut bomal",
                 "muslim_note": "Elakkan 'ladu kacang (땅콩만두)' (berinti babi) dan sate/kroket babi hitam. Laluan mudah: Gate 4 (makanan laut) → Gate 3 (buah) → Gate 1 (omegi-tteok).",
+            },
+        },
+        "heritage": {
+            "source_url": "https://www.visitjeju.net",
+            "localized": {
+                "ko": {
+                    "source_label": "출처: VisitJeju · 한국관광공사",
+                    "highlights": (
+                        {
+                            "label": "1960년대 서귀포의 장터",
+                            "text": "1960년대 초 서귀포 중심가에 자연스럽게 열린 남부 최대 상설시장입니다. 1980년대 제주 감귤 산업의 호황과 함께 전성기를 누리며 지역민의 생활 중심지로 자리 잡았습니다.",
+                        },
+                        {
+                            "label": "제주올레 6코스와의 만남",
+                            "text": "2009년 제주올레 6코스가 시장 안을 통과하게 되면서 '서귀포매일올레시장'으로 이름을 바꾸고, 도보 여행자와 주민이 함께 어울리는 문화관광형 시장으로 재탄생했습니다.",
+                        },
+                        {
+                            "label": "왕(王)자형 아케이드와 생태수로",
+                            "text": "2000년대 현대화를 거쳐 620~710m 자동 개폐 아케이드와 중앙 110m 생태수로 쉼터를 갖추어 비나 햇볕 걱정 없이 걸을 수 있으며, 바로 옆 이중섭거리까지 이어집니다.",
+                        },
+                    ),
+                },
+                "en": {
+                    "source_label": "Source: VisitJeju · Korea Tourism Organization",
+                    "highlights": (
+                        {
+                            "label": "Born in the 1960s",
+                            "text": "Seogwipo's largest permanent market grew organically in the early 1960s and thrived through the 1980s Jeju citrus boom as the southern coast's daily trading hub.",
+                        },
+                        {
+                            "label": "Where Olle Trail 6 Passes Through",
+                            "text": "In 2009, Jeju Olle Trail Route 6 was routed right through the market, earning its current name 'Maeil Olle Market' and turning it into a beloved stop for hikers and locals alike.",
+                        },
+                        {
+                            "label": "All-Weather Arcade & Koi Stream",
+                            "text": "Modernized in the 2000s with a 620–710m retractable roof in a 王-shaped layout, it features a 110m central resting stream and connects directly to Lee Jung-seop Culture Street.",
+                        },
+                    ),
+                },
+                "ar": {
+                    "source_label": "المصدر: VisitJeju · هيئة السياحة الكورية",
+                    "highlights": (
+                        {
+                            "label": "نشأة السوق في الستينيات",
+                            "text": "نشأ بشكل طبيعي مطلع ستينيات القرن الماضي في قلب سيوغويبو، وازدهر في الثمانينيات مع طفرة زراعة الحمضيات ليصبح أكبر سوق دائم في جنوب جيجو.",
+                        },
+                        {
+                            "label": "ملتقى مسار أولي السادس",
+                            "text": "في عام ٢٠٠٩ أصبح مسار المشي الشهير «جيجو أولي ٦» يعبر قلب السوق، فحمل اسمه الحالي «سوق أولي اليومي» وتحوّل إلى محطة ثقافية وسياحية نابضة بالحياة.",
+                        },
+                        {
+                            "label": "سقف يحمي من المطر وقناة مائية",
+                            "text": "يمتد بسقف آلي بطول ٦٢٠–٧١٠ متراً يقي من الشمس والمطر، وتتوسطه قناة مائية بيئية بطول ١١٠ أمتار للاستراحة على مقربة من شارع الفنون لي جونغ-سيوب.",
+                        },
+                    ),
+                },
+                "id": {
+                    "source_label": "Sumber: VisitJeju · Organisasi Pariwisata Korea",
+                    "highlights": (
+                        {
+                            "label": "Tumbuh Sejak 1960-an",
+                            "text": "Pasar permanen terbesar di Seogwipo yang tumbuh alami sejak awal 1960-an dan mencapai masa jayanya pada 1980-an seiring pesatnya industri jeruk Jeju.",
+                        },
+                        {
+                            "label": "Dilintasi Jalur Olle 6",
+                            "text": "Pada 2009, jalur jalan kaki Jeju Olle Rute 6 melewati bagian dalam pasar sehingga namanya berubah menjadi Maeil Olle Market dan berkembang sebagai pasar wisata budaya.",
+                        },
+                        {
+                            "label": "Arkade Beratap & Saluran Air",
+                            "text": "Dilengkapi atap otomatis sepanjang 620–710m yang nyaman saat hujan maupun terik, lengkap dengan saluran air ekologi 110m di tengah dan akses jalan kaki ke Jalan Lee Jung-seop.",
+                        },
+                    ),
+                },
+                "ms": {
+                    "source_label": "Sumber: VisitJeju · Pertubuhan Pelancongan Korea",
+                    "highlights": (
+                        {
+                            "label": "Wujud Sejak 1960-an",
+                            "text": "Pasar kekal terbesar di Seogwipo yang berkembang secara semula jadi pada awal 1960-an dan memuncak pada 1980-an bersama kegemilangan industri sitrus Jeju.",
+                        },
+                        {
+                            "label": "Laluan Denai Olle 6",
+                            "text": "Pada 2009, denai pejalan kaki Jeju Olle Laluan 6 merentasi pasar ini lalu melahirkan nama Maeil Olle Market sebagai hab budaya pelawat dan penduduk tempatan.",
+                        },
+                        {
+                            "label": "Arked Berbumbung & Alur Air",
+                            "text": "Bumbung automatik 620–710m melindungi daripada hujan dan panas, manakala alur air ekologi 110m di tengah menyediakan ruang rehat berhampiran Jalan Lee Jung-seop.",
+                        },
+                    ),
+                },
             },
         },
         "recommended_vendors": (
@@ -605,6 +785,133 @@ CULTURE_SPOTS: tuple[dict[str, Any], ...] = (
             },
         ),
         "curated_vendor_ids": ("sunok", "olle_galchi"),
+        "heritage": {
+            "source_url": "https://www.jeju.go.kr/haenyeo",
+            "localized": {
+                "ko": {
+                    "source_label": "출처: 제주해녀박물관 · VisitJeju",
+                    "highlights": (
+                        {
+                            "label": "2016년 유네스코 인류무형문화유산",
+                            "text": "산소통 없이 한 숨으로 바다에 들어가 해산물을 채취하는 물질 기술과 자연을 지키는 생태 지식, 공동체 배려 문화를 인정받아 2016년 11월 유네스코에 등재되었습니다.",
+                        },
+                        {
+                            "label": "숨비소리와 불턱의 공동체",
+                            "text": "물 위로 올라와 숨을 고를 때 내는 휘파람 같은 호흡을 '숨비소리'라 부릅니다. 물질 전후 몸을 녹이던 돌담 쉼터 '불턱'은 물질 기술과 바다의 규율이 전해지던 소통의 공간이었습니다.",
+                        },
+                        {
+                            "label": "1932년 제주 해녀 항일운동",
+                            "text": "제주해녀박물관 앞 정원은 1932년 일제의 수탈에 맞서 일어선 국내 최대 규모 여성 항일운동의 집결지였습니다. 박물관과 주변 '숨비소리길'에서 그 기록을 만날 수 있습니다.",
+                        },
+                    ),
+                },
+                "en": {
+                    "source_label": "Source: Jeju Haenyeo Museum · VisitJeju",
+                    "highlights": (
+                        {
+                            "label": "UNESCO Intangible Heritage (2016)",
+                            "text": "Inscribed in November 2016 for its breath-hold diving tradition without oxygen tanks, sustainable ocean harvesting knowledge, and strong community solidarity.",
+                        },
+                        {
+                            "label": "Sumbisori & Bulteok",
+                            "text": "Rising to the surface, divers exhale a distinct whistle-like breath called 'sumbisori'. Around 'bulteok'—stone-walled hearth shelters by the sea—knowledge and rules of the sea passed across generations.",
+                        },
+                        {
+                            "label": "1932 Haenyeo Anti-Colonial Movement",
+                            "text": "The grounds outside the Jeju Haenyeo Museum were a major rallying point for the 1932 movement—Korea's largest women-led anti-colonial protest—commemorated along the coastal Sumbisori Trail.",
+                        },
+                    ),
+                },
+                "ar": {
+                    "source_label": "المصدر: متحف غواصات جيجو · VisitJeju",
+                    "highlights": (
+                        {
+                            "label": "تراث ثقافي عالمي في اليونسكو (٢٠١٦)",
+                            "text": "أُدرجت ثقافة غواصات جيجو (هاينيو) في نوفمبر ٢٠١٦ ضمن التراث الثقافي غير المادي لليونسكو تقديراً للغوص الحر دون أكسجين ومعرفتهن البيئية وروح التكافل المجتمعي.",
+                        },
+                        {
+                            "label": "صوت «سومبيسوري» ومواقد «بولتوك»",
+                            "text": "عند صعودهن للسطح يطلقن زفيراً يشبه الصفير يُعرف باسم «سومبيسوري». وفي «بولتوك» — ملاجئ حجرية دافئة على الساحل — تتوارث الأجيال مهارات الغوص وأعراف البحر.",
+                        },
+                        {
+                            "label": "حركة الغواصات التاريخية عام ١٩٣٢",
+                            "text": "شهدت ساحة متحف غواصات جيجو تجمعاً تاريخياً عام ١٩٣٢ في أكبر حركة نسائية سلمية ضد الاستعمار في كوريا، وتوثّقها معروضات المتحف وممشى «سومبيسوري» الساحلي.",
+                        },
+                    ),
+                },
+                "id": {
+                    "source_label": "Sumber: Museum Haenyeo Jeju · VisitJeju",
+                    "highlights": (
+                        {
+                            "label": "Warisan Takbenda UNESCO (2016)",
+                            "text": "Ditetapkan UNESCO pada November 2016 atas tradisi menyelam satu napas tanpa tabung oksigen, pengetahuan ekologi laut berkelanjutan, dan solidaritas komunitasnya.",
+                        },
+                        {
+                            "label": "Sumbisori & Bulteok",
+                            "text": "Saat muncul ke permukaan, para Haenyeo mengembuskan napas bersiul khas bernama 'sumbisori'. Di 'bulteok'—perapian berdinding batu tepi pantai—ilmu menyelam diwariskan lintas generasi.",
+                        },
+                        {
+                            "label": "Gerakan Perlawanan Haenyeo 1932",
+                            "text": "Halaman Museum Haenyeo Jeju merupakan titik kumpul bersejarah gerakan perlawanan perempuan terbesar di Korea pada 1932, yang kini dikenang bersama jalur pesisir Sumbisori.",
+                        },
+                    ),
+                },
+                "ms": {
+                    "source_label": "Sumber: Muzium Haenyeo Jeju · VisitJeju",
+                    "highlights": (
+                        {
+                            "label": "Warisan Tidak Ketara UNESCO (2016)",
+                            "text": "Diiktiraf UNESCO pada November 2016 atas tradisi selaman satu nafas tanpa tangki oksigen, ilmu pemuliharaan laut dan semangat komuniti yang erat.",
+                        },
+                        {
+                            "label": "Sumbisori & Bulteok",
+                            "text": "Ketika timbul ke permukaan, penyelam melepaskan hembusan bersiul unik digelar 'sumbisori'. Di 'bulteok'—tempat perapian batu di pantai—ilmu laut diwariskan turun-temurun.",
+                        },
+                        {
+                            "label": "Gerakan Haenyeo 1932",
+                            "text": "Perkarangan Muzium Haenyeo Jeju ialah lokasi perhimpunan bersejarah gerakan anti-penjajahan wanita terbesar di Korea pada 1932, berhampiran denai pesisir Sumbisori.",
+                        },
+                    ),
+                },
+            },
+        },
+        "market_details": {
+            "ko": {
+                "address": "제주특별자치도 제주시 구좌읍 해녀박물관길 26 (제주해녀박물관)",
+                "hours": "09:00~18:00 (매표 마감 17:00) · 매주 월요일(공휴일 시 익일), 1월 1일, 설·추석 당일 휴관",
+                "parking_transit": "박물관 무료 주차장 이용 가능 · 제주버스터미널 101·201번 버스 → 하도리/해녀박물관 정류장",
+                "zones": "1전시실(해녀의 삶·불턱 재현) · 2전시실(물질 도구·1932 항일운동) · 3전시실(바다와 생태) · 야외 해녀항일운동기념탑 & 숨비소리길",
+                "muslim_note": "해녀 해산물 식당은 포크프리 후보가 많으나, 미역국·조림의 맛술과 소고기 다시다 여부만 3초 카드로 확인하세요.",
+            },
+            "en": {
+                "address": "26 Haenyeobangmulgwan-gil, Gujwa-eup, Jeju-si (Jeju Haenyeo Museum)",
+                "hours": "09:00–18:00 (last entry 17:00) · Closed Mondays (or next weekday if holiday), Jan 1, Lunar New Year & Chuseok Day",
+                "parking_transit": "Free museum parking · Bus 101 or 201 from Jeju Bus Terminal to Hado-ri / Haenyeo Museum stop",
+                "zones": "Hall 1 (Daily life & bulteok hearth) · Hall 2 (Diving gear & 1932 movement) · Hall 3 (Ocean ecology) · Outdoor Memorial & Sumbisori Trail",
+                "muslim_note": "Coastal seafood kitchens offer many pork-free dishes—just check cooking mirin and beef seasoning with the 3-second card.",
+            },
+            "ar": {
+                "address": "26 Haenyeobangmulgwan-gil، غوجوا-أوب، مدينة جيجو (متحف غواصات جيجو)",
+                "hours": "09:00–18:00 (آخر دخول 17:00) · مغلق أيام الإثنين و١ يناير وأيام العيدين الكوريين",
+                "parking_transit": "موقف سيارات مجاني بالمتحف · حافلة 101 أو 201 من محطة حافلات جيجو حتى محطة متحف هاينيو",
+                "zones": "قاعة ١ (حياة الغواصات وموقد بولتوك) · قاعة ٢ (أدوات الغوص وحركة ١٩٣٢) · قاعة ٣ (بيئة البحر) · النصب التذكاري وممشى سومبيسوري",
+                "muslim_note": "مطاعم البحر القريبة تضم خيارات كثيرة بلا لحم خنزير — يكفي التحقق السريع من الميرين والبهارات ببطاقة ٣ ثوانٍ.",
+            },
+            "id": {
+                "address": "26 Haenyeobangmulgwan-gil, Gujwa-eup, Kota Jeju (Museum Haenyeo Jeju)",
+                "hours": "09:00–18:00 (tiket tutup 17:00) · Tutup setiap Senin, 1 Jan, hari H Seollal & Chuseok",
+                "parking_transit": "Parkir museum gratis · Bus 101 atau 201 dari Terminal Bus Jeju menuju halte Haenyeo Museum",
+                "zones": "Galeri 1 (Kehidupan & bulteok) · Galeri 2 (Alat selam & gerakan 1932) · Galeri 3 (Ekologi laut) · Monumen & Jalur Sumbisori",
+                "muslim_note": "Restoran seafood pesisir banyak yang bebas babi — cukup cek mirin masak dan bumbu kaldu daging dengan kartu 3 detik.",
+            },
+            "ms": {
+                "address": "26 Haenyeobangmulgwan-gil, Gujwa-eup, Bandar Jeju (Muzium Haenyeo Jeju)",
+                "hours": "09:00–18:00 (masuk akhir 17:00) · Tutup setiap Isnin, 1 Jan, hari Seollal & Chuseok",
+                "parking_transit": "Parkir muzium percuma · Bas 101 atau 201 dari Terminal Bas Jeju ke hentian Muzium Haenyeo",
+                "zones": "Galeri 1 (Kehidupan & bulteok) · Galeri 2 (Alat selam & gerakan 1932) · Galeri 3 (Ekologi laut) · Tugu & Denai Sumbisori",
+                "muslim_note": "Restoran makanan laut pesisir menawarkan banyak pilihan bebas babi — semak mirin dan perasa stok daging dengan kad 3 saat.",
+            },
+        },
     },
     {
         "id": "manjanggul",
@@ -685,6 +992,133 @@ CULTURE_SPOTS: tuple[dict[str, Any], ...] = (
             },
         ),
         "curated_vendor_ids": ("wardah", "bagdad", "uribong"),
+        "heritage": {
+            "source_url": "https://www.visitjeju.net",
+            "localized": {
+                "ko": {
+                    "source_label": "출처: VisitJeju · 제주세계자연유산",
+                    "highlights": (
+                        {
+                            "label": "2007년 유네스코 세계자연유산",
+                            "text": "거문오름에서 흘러내린 용암이 만든 총 길이 약 7.4km의 대형 용암동굴로, 2007년 '제주 화산섬과 용암동굴'로 유네스코 세계자연유산에 등재됐습니다. 제2입구에서 약 1km 구간이 일반에 공개됩니다.",
+                        },
+                        {
+                            "label": "1946년 부종휴 선생과 '꼬마탐험대'",
+                            "text": "1946년 김녕초등학교 교사 부종휴 선생과 5~6학년 제자 30여 명이 횃불과 짚신만으로 탐사에 나서 동굴을 세상에 알렸습니다. 이름은 옛 지명 '만쟁이 거멀'과 '매우 길다'는 뜻에서 유래했습니다.",
+                        },
+                        {
+                            "label": "7.6m 용암석주와 거북바위",
+                            "text": "공개 구간 끝에는 높이 약 7.6m의 세계적 규모 용암석주가 서 있고, 천장에서 떨어진 암석이 용암에 실려 굳어 제주도와 거북을 닮은 '거북바위(용암표석)'도 대표 볼거리입니다.",
+                        },
+                    ),
+                },
+                "en": {
+                    "source_label": "Source: VisitJeju · Jeju World Natural Heritage",
+                    "highlights": (
+                        {
+                            "label": "UNESCO World Natural Heritage (2007)",
+                            "text": "Part of the Geomunoreum Lava Tube System spanning ~7.4 km, inscribed by UNESCO in 2007 under 'Jeju Volcanic Island and Lava Tubes'. About 1 km from Entrance 2 is open to visitors.",
+                        },
+                        {
+                            "label": "1946 'Little Explorers' Discovery",
+                            "text": "In 1946, elementary teacher Bu Jong-hyu and ~30 fifth- and sixth-grade students explored the pitch-black tube with straw sandals and torches, introducing Manjanggul to the world.",
+                        },
+                        {
+                            "label": "7.6m Lava Column & Turtle Rock",
+                            "text": "The public trail ends at a 7.6-meter lava column—one of the largest on Earth—passing 'Turtle Rock', a fallen ceiling boulder carried and frozen by ancient lava in the shape of Jeju.",
+                        },
+                    ),
+                },
+                "ar": {
+                    "source_label": "المصدر: VisitJeju · التراث الطبيعي العالمي لجيجو",
+                    "highlights": (
+                        {
+                            "label": "تراث طبيعي عالمي لليونسكو (٢٠٠٧)",
+                            "text": "يمتد نفق الحمم البركانية نحو ٧.٤ كم ضمن منظومة غومون-أوروم، وأُدرج عام ٢٠٠٧ في قائمة اليونسكو للتراث الطبيعي العالمي، ويُفتح للزوار نحو كيلومتر واحد من المدخل الثاني.",
+                        },
+                        {
+                            "label": "اكتشاف «المستكشفين الصغار» عام ١٩٤٦",
+                            "text": "في عام ١٩٤٦ قاد المعلم بو جونغ-هيو نحو ٣٠ تلميذاً من الصفين الخامس والسادس بالمشاعل والحبال فقط لاستكشاف النفق المظلم وتعريف العالم بكهف مانجانغ-غول.",
+                        },
+                        {
+                            "label": "عمود الحمم (٧.٦م) وصخرة السلحفاة",
+                            "text": "تنتهي الجولة عند عمود حمم بركانية بارتفاع ٧.٦ أمتار يُعد من الأكبر عالمياً، مروراً بـ«صخرة السلحفاة» التي حملتها الحمم وتشكّلت بهيئة تشبه جزيرة جيجو.",
+                        },
+                    ),
+                },
+                "id": {
+                    "source_label": "Sumber: VisitJeju · Warisan Alam Dunia Jeju",
+                    "highlights": (
+                        {
+                            "label": "Warisan Alam Dunia UNESCO (2007)",
+                            "text": "Terowongan lava sepanjang ~7,4 km bagian dari sistem Geomunoreum yang ditetapkan UNESCO pada 2007. Sekitar 1 km dari Pintu 2 dibuka untuk kunjungan umum.",
+                        },
+                        {
+                            "label": "Penemuan 'Penjelajah Cilik' 1946",
+                            "text": "Pada 1946, guru SD Bu Jong-hyu bersama sekitar 30 murid kelas 5–6 menjelajahi gua gelap ini hanya bermodal obor dan sandal jerami hingga memperkenalkan Manjanggul ke dunia.",
+                        },
+                        {
+                            "label": "Pilar Lava 7,6m & Batu Kura-kura",
+                            "text": "Ujung jalur wisata menampilkan pilar lava setinggi 7,6 meter berskala dunia, melewati 'Batu Kura-kura' yang terbawa aliran lava purba dan menyerupai pulau Jeju.",
+                        },
+                    ),
+                },
+                "ms": {
+                    "source_label": "Sumber: VisitJeju · Warisan Alam Dunia Jeju",
+                    "highlights": (
+                        {
+                            "label": "Warisan Alam Dunia UNESCO (2007)",
+                            "text": "Terowong lava sepanjang ~7.4 km dalam sistem Geomunoreum yang diiktiraf UNESCO pada 2007. Kira-kira 1 km dari Pintu 2 dibuka kepada pengunjung.",
+                        },
+                        {
+                            "label": "Penemuan 'Penjelajah Cilik' 1946",
+                            "text": "Pada 1946, guru sekolah rendah Bu Jong-hyu bersama kira-kira 30 muridnya meneroka gua ini dengan obor dan tali sahaja lalu memperkenalkannya kepada dunia.",
+                        },
+                        {
+                            "label": "Tiang Lava 7.6m & Batu Penyu",
+                            "text": "Penghujung laluan mempamerkan tiang lava setinggi 7.6 meter bertaraf dunia, melintasi 'Batu Penyu' yang hanyut bersama lava purba menyerupai bentuk pulau Jeju.",
+                        },
+                    ),
+                },
+            },
+        },
+        "market_details": {
+            "ko": {
+                "address": "제주특별자치도 제주시 구좌읍 만장굴길 182 (김녕리)",
+                "hours": "09:00~18:00 · 매월 첫째 주 수요일 휴관 (정밀 안전점검·보수 후 2026년 5월 30일 재개방, 문의 064-710-7903)",
+                "parking_transit": "만장굴 공영주차장 이용 가능 · 제주버스터미널 201번(동일주) → 만장굴입구 하차 후 711-1·711-2번 환승",
+                "zones": "제2입구 → 용암유석·용암발가락 → 거북바위(용암표석) → 7.6m 용암석주 종점 (왕복 약 2km, 50분 소요)",
+                "muslim_note": "관람 약 50분 · 동굴 안은 연중 11~21℃로 서늘하고 미끄럽습니다. 관람 후 원도심 유명 식당 방문 전 숨은 돼지 육수를 확인하세요.",
+            },
+            "en": {
+                "address": "182 Manjanggul-gil, Gujwa-eup, Jeju-si (Gimnyeong-ri)",
+                "hours": "09:00–18:00 · Closed 1st Wednesday of every month (reopened May 30, 2026 after safety restoration; info +82-64-710-7903)",
+                "parking_transit": "Public parking on-site · Bus 201 from Jeju Bus Terminal → transfer to 711-1 or 711-2 at Manjanggul Entrance",
+                "zones": "Entrance 2 → Lava flowstone & lava toe → Turtle Rock → 7.6m Lava Column turnaround (~2 km round trip, ~50 min)",
+                "muslim_note": "Allow ~50 min · Inside stays 11–21°C with damp floors; wear non-slip shoes and inspect Jeju City broths for hidden pork afterward.",
+            },
+            "ar": {
+                "address": "182 Manjanggul-gil، غوجوا-أوب، مدينة جيجو",
+                "hours": "09:00–18:00 · مغلق أول أربعاء من كل شهر (أُعيد افتتاحه في ٣٠ مايو ٢٠٢٦ بعد أعمال الصيانة، للاستفسار: 064-710-7903)",
+                "parking_transit": "موقف عام متوفر · حافلة 201 من محطة جيجو ثم التحويل إلى 711-1 أو 711-2 عند مدخل مانجانغ-غول",
+                "zones": "المدخل ٢ ← تكوينات الحمم ← صخرة السلحفاة ← عمود الحمم ٧.٦م (نحو ٢ كم ذهاباً وإياباً، ~٥٠ دقيقة)",
+                "muslim_note": "مدة الجولة ~٥٠ دقيقة · الحرارة ١١–٢١ درجة والأرضية رطبة؛ ارتدِ حذاءً ثابتاً وافحص قوائم مطاعم وسط المدينة لاحقاً.",
+            },
+            "id": {
+                "address": "182 Manjanggul-gil, Gujwa-eup, Kota Jeju",
+                "hours": "09:00–18:00 · Tutup Rabu pertama tiap bulan (dibuka kembali 30 Mei 2026 pasca perbaikan keamanan; info 064-710-7903)",
+                "parking_transit": "Parkir umum tersedia · Bus 201 dari Terminal Bus Jeju → pindah 711-1/711-2 di Manjanggul Entrance",
+                "zones": "Pintu 2 → Aliran lava → Batu Kura-kura → Pilar Lava 7,6m (PP ~2 km, ~50 menit)",
+                "muslim_note": "Durasi ~50 menit · Suhu 11–21°C dan lantai lembap; pakai sepatu antiselip dan cek kaldu babi di restoran kota setelahnya.",
+            },
+            "ms": {
+                "address": "182 Manjanggul-gil, Gujwa-eup, Bandar Jeju",
+                "hours": "09:00–18:00 · Tutup Rabu pertama setiap bulan (dibuka semula 30 Mei 2026 selepas pembaikan keselamatan; info 064-710-7903)",
+                "parking_transit": "Parkir awam tersedia · Bas 201 dari Terminal Bas Jeju → tukar 711-1/711-2 di pintu masuk Manjanggul",
+                "zones": "Pintu 2 → Formasi lava → Batu Penyu → Tiang Lava 7.6m (pergi balik ~2 km, ~50 minit)",
+                "muslim_note": "Tempoh ~50 minit · Suhu 11–21°C dan lantai lembap; pakai kasut tidak licin dan semak stok babi di restoran bandar selepasnya.",
+            },
+        },
     },
 )
 
@@ -735,6 +1169,19 @@ def get_rafiq_extensions(target_lang: str = "ar_gulf") -> dict[str, Any]:
         ]
         details_map = spot.get("market_details")
         details = _pick_localized(details_map, target_lang) if details_map else None
+        heritage_raw = spot.get("heritage")
+        heritage = None
+        if heritage_raw:
+            hloc = _pick_localized(heritage_raw["localized"], target_lang)
+            if hloc:
+                heritage = {
+                    "source_label": hloc["source_label"],
+                    "source_url": heritage_raw.get("source_url", ""),
+                    "highlights": [
+                        {"label": h["label"], "text": h["text"]}
+                        for h in hloc.get("highlights", ())
+                    ],
+                }
         explore.append(
             {
                 "id": spot["id"],
@@ -744,6 +1191,7 @@ def get_rafiq_extensions(target_lang: str = "ar_gulf") -> dict[str, Any]:
                 "story": loc["story"],
                 "tip": loc["tip"],
                 "details": details,
+                "heritage": heritage,
                 "recommended_vendors": vendors,
                 "curated_vendors": curated,
             }

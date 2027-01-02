@@ -15,6 +15,7 @@ import gzip
 import json
 import os
 import re
+import threading
 from collections import OrderedDict
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -95,93 +96,112 @@ MODEL_BENCHMARKS: list[dict[str, Any]] = [
 
 
 class OptionalMLXTranslator:
-    """Lazy wrapper around our on-device 4-bit MLX Qwen3-0.6B model."""
+    """Thread-safe wrapper around local Apple Silicon 4-bit MLX Qwen3 (0.6B/4B) models."""
 
-    def __init__(self, model_dir: Path | None = None) -> None:
+    def __init__(self, model_dir: Path | None = None, cache_max_size: int = 256) -> None:
         self.model_dir = model_dir
         self._loaded = False
         self._model: Any = None
         self._tokenizer: Any = None
+        self._lock = threading.Lock()
+        self._cache_max_size = max(0, cache_max_size)
+        self._cache: OrderedDict[str, str] = OrderedDict()
+        dir_str = str(model_dir or "").lower()
+        self.source_label = "mlx_qwen3_4b" if "4b" in dir_str else "mlx_qwen3_0.6b"
 
     def load(self) -> bool:
-        if self._loaded:
-            return self._model is not None
-        self._loaded = True
-        if not self.model_dir or not self.model_dir.exists():
-            return False
-        try:
-            from mlx_lm import load  # type: ignore
+        with self._lock:
+            if self._loaded:
+                return self._model is not None
+            self._loaded = True
+            if not self.model_dir or not self.model_dir.exists():
+                return False
+            try:
+                from mlx_lm import load  # type: ignore
 
-            adapter_cfg_path = self.model_dir / "adapter_config.json"
-            if adapter_cfg_path.exists() and (self.model_dir / "adapters.safetensors").exists():
-                cfg = json.loads(adapter_cfg_path.read_text(encoding="utf-8"))
-                base_id = str(cfg.get("model") or "mlx-community/Qwen3-0.6B-4bit")
-                self._model, self._tokenizer = load(base_id, adapter_path=str(self.model_dir))
-            else:
-                self._model, self._tokenizer = load(str(self.model_dir))
-            return True
-        except Exception:
-            self._model = None
-            self._tokenizer = None
-            return False
+                adapter_cfg_path = self.model_dir / "adapter_config.json"
+                if adapter_cfg_path.exists() and (self.model_dir / "adapters.safetensors").exists():
+                    cfg = json.loads(adapter_cfg_path.read_text(encoding="utf-8"))
+                    base_id = str(cfg.get("model") or "mlx-community/Qwen3-0.6B-4bit")
+                    if "4b" in base_id.lower():
+                        self.source_label = "mlx_qwen3_4b"
+                    self._model, self._tokenizer = load(base_id, adapter_path=str(self.model_dir))
+                else:
+                    self._model, self._tokenizer = load(str(self.model_dir))
+                return True
+            except Exception:
+                self._model = None
+                self._tokenizer = None
+                return False
 
     def translate(self, text: str) -> str | None:
+        cleaned_in = (text or "").strip()
+        if not cleaned_in:
+            return None
+        if self._cache_max_size > 0 and cleaned_in in self._cache:
+            with self._lock:
+                if cleaned_in in self._cache:
+                    self._cache.move_to_end(cleaned_in)
+                    return self._cache[cleaned_in]
         if not self.load() or self._model is None or self._tokenizer is None:
             return None
-        try:
-            import re
+        with self._lock:
+            try:
+                from mlx_lm import generate  # type: ignore
+                from mlx_lm.sample_utils import make_logits_processors, make_sampler  # type: ignore
 
-            from mlx_lm import generate  # type: ignore
-            from mlx_lm.sample_utils import make_logits_processors, make_sampler  # type: ignore
+                # Pre-guard rare Jeju culinary terms that 4-bit models can misread
+                pre_guards = (
+                    ("돗궤기", "돼지고기"),
+                    ("돗고기", "돼지고기"),
+                    ("돗기름", "돼지기름"),
+                    ("돗비계", "돼지비계"),
+                    ("돗뼈", "돼지뼈"),
+                    ("돗 육수", "돼지 육수"),
+                    ("ᄀᆞ치", "같이"),
+                    ("빼곡", "빼고"),
+                )
+                guarded_input = cleaned_in
+                for src_tok, dst_tok in pre_guards:
+                    if src_tok in guarded_input:
+                        guarded_input = guarded_input.replace(src_tok, dst_tok)
 
-            # Pre-guard rare Jeju culinary terms that 0.6B 4-bit misreads as "도둑/돼서"
-            pre_guards = (
-                ("돗궤기", "돼지고기"),
-                ("돗고기", "돼지고기"),
-                ("돗기름", "돼지기름"),
-                ("돗비계", "돼지비계"),
-                ("돗뼈", "돼지뼈"),
-                ("돗 육수", "돼지 육수"),
-                ("ᄀᆞ치", "같이"),
-                ("빼곡", "빼고"),
-            )
-            guarded_input = text
-            for src_tok, dst_tok in pre_guards:
-                if src_tok in guarded_input:
-                    guarded_input = guarded_input.replace(src_tok, dst_tok)
-
-            messages = [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": guarded_input},
-            ]
-            prompt = self._tokenizer.apply_chat_template(
-                messages,
-                tokenize=False,
-                add_generation_prompt=True,
-                enable_thinking=False,
-            )
-            logits_processors = make_logits_processors(repetition_penalty=1.18)
-            out = generate(
-                self._model,
-                self._tokenizer,
-                prompt=prompt,
-                max_tokens=96,
-                sampler=make_sampler(temp=0.0),
-                logits_processors=logits_processors,
-                verbose=False,
-            )
-            cleaned = str(out).strip()
-            first_line = cleaned.splitlines()[0].strip() if cleaned else ""
-            # Guard against 4-bit token repetition loops (e.g. "놔서 놔서 놔서")
-            if not first_line or "\ufffd" in first_line or re.search(r"(\S+)\s+\1\s+\1", first_line):
+                messages = [
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": guarded_input},
+                ]
+                prompt = self._tokenizer.apply_chat_template(
+                    messages,
+                    tokenize=False,
+                    add_generation_prompt=True,
+                    enable_thinking=False,
+                )
+                logits_processors = make_logits_processors(repetition_penalty=1.18)
+                out = generate(
+                    self._model,
+                    self._tokenizer,
+                    prompt=prompt,
+                    max_tokens=96,
+                    sampler=make_sampler(temp=0.0),
+                    logits_processors=logits_processors,
+                    verbose=False,
+                )
+                cleaned = str(out).strip()
+                first_line = cleaned.splitlines()[0].strip() if cleaned else ""
+                # Guard against 4-bit token repetition loops (e.g. "놔서 놔서 놔서")
+                if not first_line or "\ufffd" in first_line or re.search(r"(\S+)\s+\1\s+\1", first_line):
+                    return None
+                if self._cache_max_size > 0:
+                    self._cache[cleaned_in] = first_line
+                    if len(self._cache) > self._cache_max_size:
+                        self._cache.popitem(last=False)
+                return first_line
+            except Exception:
                 return None
-            return first_line
-        except Exception:
-            return None
 
     def translate_with_source(self, text: str) -> tuple[str | None, str | None]:
         out = self.translate(text)
-        return (out, "mlx_qwen3_0.6b") if out else (None, None)
+        return (out, self.source_label) if out else (None, None)
 
 
 class RemoteJejuTranslator:
@@ -700,16 +720,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run JejuHufs integrated prototype server")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
-    parser.add_argument("--use-mlx", action="store_true", help="Enable local Qwen3-0.6B MLX inference")
+    parser.add_argument("--use-mlx", action="store_true", help="Enable local Qwen3-4B/0.6B MLX inference")
     parser.add_argument(
         "--mlx-dir",
-        default=str(Path(__file__).resolve().parents[3] / "outputs" / "mlx-qwen3-0.6b-v2_1-food"),
+        default=str(Path(__file__).resolve().parents[3] / "outputs" / "mlx-qwen3-4b-v2_1-food"),
     )
     args = parser.parse_args()
 
     if args.use_mlx:
         translator: Any = OptionalMLXTranslator(Path(args.mlx_dir))
-        mode_desc = "mlx_local"
+        print(f"Warming up MLX model from {args.mlx_dir} ...", flush=True)
+        loaded_ok = translator.load()
+        mode_desc = f"{translator.source_label}" if loaded_ok else "mlx_load_failed_fallback"
     elif os.environ.get("JEJU_MODEL_API_URL"):
         translator = RemoteJejuTranslator(os.environ.get("JEJU_MODEL_API_URL"), cache_max_size=256)
         mode_desc = "remote_hf_space"
