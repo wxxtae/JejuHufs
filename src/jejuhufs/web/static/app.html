@@ -5087,6 +5087,13 @@
       check: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
     };
 
+    const ASSET_VERSION = "20270102c";
+
+    function withAssetVersion(url) {
+      if (typeof url !== "string" || !url.startsWith("/assets/")) return url;
+      return `${url}${url.includes("?") ? "&" : "?"}v=${ASSET_VERSION}`;
+    }
+
     function isSafeHttpUrl(url) {
       return typeof url === "string" && /^https?:\/\//i.test(url.trim());
     }
@@ -5375,7 +5382,7 @@
         const media = document.createElement("div");
         media.className = "spot-hero-media";
         const img = document.createElement("img");
-        img.src = sp.image_url;
+        img.src = withAssetVersion(sp.image_url);
         img.alt = main;
         img.width = 800;
         img.height = 450;
@@ -5532,7 +5539,7 @@
           if (v.hero_image_url) {
             const thumb = document.createElement("img");
             thumb.className = "spot-vendor-thumb";
-            thumb.src = v.hero_image_url;
+            thumb.src = withAssetVersion(v.hero_image_url);
             thumb.alt = v.shop_name || "";
             thumb.width = 52;
             thumb.height = 52;
@@ -5774,7 +5781,7 @@
         const media = document.createElement("div");
         media.className = "vendor-hero-media";
         const img = document.createElement("img");
-        img.src = guide.hero_image_url;
+        img.src = withAssetVersion(guide.hero_image_url);
         img.alt = vendor.shop_name || "";
         img.width = 800;
         img.height = 450;
@@ -6045,7 +6052,7 @@
         if (sp.image_url) {
           const img = document.createElement("img");
           img.className = "explore-spot-thumb";
-          img.src = sp.image_url;
+          img.src = withAssetVersion(sp.image_url);
           img.alt = main;
           img.width = 800;
           img.height = 450;
@@ -6196,7 +6203,7 @@
           if (v.hero_image_url) {
             const thumb = document.createElement("img");
             thumb.className = "explore-vendor-thumb";
-            thumb.src = v.hero_image_url;
+            thumb.src = withAssetVersion(v.hero_image_url);
             thumb.alt = v.shop_name || "";
             thumb.width = 62;
             thumb.height = 62;

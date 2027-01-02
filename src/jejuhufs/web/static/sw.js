@@ -1,4 +1,4 @@
-const CACHE_NAME = "rafiq-jeju-v6";
+const CACHE_NAME = "rafiq-jeju-v8";
 const APP_SHELL = [
   "/",
   "/tokens.css?v=5",
