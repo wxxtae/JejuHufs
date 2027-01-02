@@ -1063,78 +1063,6 @@
       margin-bottom: 6px;
     }
 
-    .ext-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .ext-sheet {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-    }
-    .ext-sheet h2 {
-      margin: 0 0 8px;
-      font-size: 16.5px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .ext-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .ext-summary {
-      margin: 0;
-      font-size: 14px;
-      color: var(--text);
-    }
-    .ext-meta {
-      margin: 8px 0 0;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
-    .market-facts {
-      margin: 12px 0 0;
-      padding: 12px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-md);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .market-fact-row {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid var(--hairline);
-    }
-    .market-fact-row:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-    .market-fact-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin: 0;
-    }
-    .market-fact-value {
-      font-size: 12.5px;
-      color: var(--text);
-      line-height: 1.48;
-      margin: 0;
-    }
-    .market-fact-note {
-      font-size: 12.5px;
-      color: var(--text);
-      line-height: 1.5;
-      margin: 0;
-    }
     .staff-strip {
       margin-top: 12px;
       padding-top: 12px;
@@ -1194,115 +1122,6 @@
     .bridge-cta:hover {
       background: var(--accent);
       color: var(--text-on-accent);
-    }
-
-    .vendor-group {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--hairline);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .vendor-heading {
-      margin: 0;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-    .vendor-card {
-      background: var(--surface-subtle);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .vendor-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .vendor-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .vendor-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 8px;
-      border-radius: var(--radius-pill);
-      white-space: nowrap;
-    }
-    .vendor-area {
-      margin: 0;
-      font-size: 11.5px;
-      color: var(--text-secondary);
-    }
-    .vendor-pitch {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text);
-      line-height: 1.48;
-    }
-    .vendor-inspect-btn {
-      margin-top: 4px;
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: 1px solid var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-radius: var(--radius-md);
-      min-block-size: 42px;
-      padding: 0 12px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background var(--motion-fast), color var(--motion-fast);
-    }
-    .vendor-inspect-btn:hover {
-      background: var(--accent);
-      color: var(--text-on-accent);
-    }
-    .explore-oneliner {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-    .explore-open-btn {
-      margin-top: 12px;
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: 1px solid var(--hairline);
-      background: var(--surface-subtle);
-      color: var(--text);
-      border-radius: var(--radius-md);
-      min-block-size: 42px;
-      padding: 0 12px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
-    }
-    .explore-open-btn:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
     }
 
     /* Empty First-Screen Action Hub */
@@ -1431,81 +1250,402 @@
     .recent-section-title:first-child {
       margin-top: 0;
     }
-    .explore-modal-body {
-      margin-top: 8px;
-      max-height: 70dvh;
-      overflow-y: auto;
-      padding-inline-end: 2px;
-    }
-    .vendor-ref {
-      margin: 0;
-      font-size: 11.5px;
-      color: var(--text-secondary);
-    }
-
-    /* Explore Dedicated Restaurant & Food Showcase Page (Naver-Place List Aesthetic) */
-    .vendor-page-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .vendor-hero-card {
+    /* Explore Level 1: Flat Grouped Spots List */
+    .explore-spot-list {
       background: var(--surface);
       border: 1px solid var(--hairline);
       border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 14px;
+      overflow: hidden;
     }
-    .vendor-hero-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .vendor-hero-card h1 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.3;
-    }
-    .vendor-hero-area {
-      margin: 4px 0 0;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
-    .vendor-hero-pitch {
-      margin: 10px 0 0;
-      font-size: 13.5px;
+    .explore-spot-row {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--surface);
       color: var(--text);
-      line-height: 1.52;
+      min-block-size: 72px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: start;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background var(--motion-fast);
     }
-    .vendor-hero-meta {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--hairline);
+    .explore-spot-row:last-child {
+      border-bottom: none;
+    }
+    .explore-spot-row:hover {
+      background: var(--surface-hover);
+    }
+    .explore-spot-copy {
+      min-width: 0;
+      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
+    }
+    .explore-spot-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .explore-spot-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .explore-spot-trail {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .explore-count-pill {
       font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border-radius: var(--radius-pill);
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+
+    /* Explore Level 2: Dedicated Spot Detail View */
+    .spot-hero {
+      padding: 2px 2px 16px;
+    }
+    .spot-hero h1 {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.026em;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .spot-subtitle {
+      margin: 5px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
       color: var(--text-secondary);
     }
-    .vendor-hero-meta a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
+    .spot-notice {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
     }
-    .vendor-hero-meta a:hover {
-      text-decoration: underline;
+    .spot-notice-icon {
+      flex-shrink: 0;
+      color: var(--amber);
+      margin-top: 2px;
     }
-    .vendor-section-label {
-      margin: 0 2px 8px;
+    .spot-notice p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .spot-section {
+      margin-top: 6px;
+    }
+    .spot-sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+      margin-bottom: 8px;
+    }
+    .spot-sec-title {
+      margin: 0;
       font-size: 13px;
       font-weight: 700;
       color: var(--text-secondary);
+    }
+    .spot-sec-count {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .spot-vendor-list {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .spot-vendor-row {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      min-block-size: 66px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: start;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background var(--motion-fast);
+    }
+    .spot-vendor-row:last-child {
+      border-bottom: none;
+    }
+    .spot-vendor-row:hover {
+      background: var(--surface-hover);
+    }
+    .spot-vendor-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .spot-vendor-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .spot-vendor-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .spot-prayer-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--green-tint);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .spot-vendor-tag {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .spot-disclosure {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .spot-disclosure-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-block-size: 52px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: background var(--motion-fast);
+    }
+    .spot-disclosure-summary::-webkit-details-marker {
+      display: none;
+    }
+    .spot-disclosure-summary:hover {
+      background: var(--surface-hover);
+    }
+    .spot-disclosure-lead {
+      min-width: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .spot-disclosure-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .spot-disclosure-hint {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .spot-disclosure-chev {
+      flex-shrink: 0;
+      color: var(--text-secondary);
+      transition: transform var(--motion-fast);
+    }
+    .spot-disclosure[open] .spot-disclosure-chev {
+      transform: rotate(180deg);
+    }
+    .spot-disclosure-body {
+      padding: 0 16px 14px;
+      border-top: 1px solid var(--hairline);
+    }
+    .spot-facts-list {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .spot-fact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .spot-fact-row:last-child {
+      padding-bottom: 2px;
+      border-bottom: none;
+    }
+    .spot-fact-label {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .spot-fact-value {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .spot-story-body {
+      margin: 12px 0 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    /* Explore Level 3: Dedicated Vendor & Menu Detail View */
+    .vendor-hero {
+      margin-bottom: 20px;
+    }
+    .vendor-hero-media {
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background: var(--surface-subtle);
+      margin-bottom: 14px;
+    }
+    .vendor-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .vendor-identity {
+      padding: 0 2px;
+    }
+    .vendor-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .vendor-name-row h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.026em;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .vendor-lead {
+      margin: 6px 0 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+    .vendor-meta-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .vendor-meta-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+    .vendor-meta-icon {
+      flex-shrink: 0;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .vendor-meta-text {
+      min-width: 0;
+      flex: 1;
+    }
+    .vendor-map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+      margin-inline-start: 6px;
+    }
+    .vendor-map-link:hover {
+      text-decoration: underline;
+    }
+    .vendor-map-icon {
+      flex-shrink: 0;
+    }
+    h1[tabindex="-1"]:focus {
+      outline: none;
+    }
+    h1[tabindex="-1"]:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+    .explore-retry-btn {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      min-block-size: 40px;
+      padding: 0 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
+    }
+    .explore-retry-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
     }
     .place-menu-list {
       background: var(--surface);
@@ -1514,55 +1654,44 @@
       overflow: hidden;
     }
     .place-dish-item {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
       padding: 16px;
       border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
     .place-dish-item:last-child {
       border-bottom: none;
     }
-    .place-dish-info {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
     .place-dish-head {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
     }
     .place-dish-name {
       margin: 0;
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 700;
+      letter-spacing: -0.015em;
       color: var(--text);
       line-height: 1.32;
-    }
-    .place-dish-sub {
-      margin: 0;
-      font-size: 12px;
-      color: var(--text-secondary);
+      min-width: 0;
     }
     .place-dish-intro {
-      margin: 2px 0 0;
+      margin: 0;
       font-size: 13.5px;
       color: var(--text);
       line-height: 1.5;
     }
     .place-dish-note {
       margin: 0;
-      font-size: 12px;
+      font-size: 13px;
       color: var(--text-secondary);
-      line-height: 1.45;
+      line-height: 1.5;
     }
     .place-dish-footer {
-      margin-top: 6px;
+      margin-top: 4px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1584,11 +1713,11 @@
       background: var(--surface-subtle);
       color: var(--text);
       border-radius: var(--radius-pill);
-      min-block-size: 34px;
-      padding: 0 12px;
+      min-block-size: 38px;
+      padding: 0 13px;
       font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
       transition: border-color var(--motion-fast), color var(--motion-fast), background var(--motion-fast);
     }
@@ -1597,44 +1726,29 @@
       color: var(--accent);
       background: var(--accent-soft);
     }
-    .place-dish-thumb {
-      flex-shrink: 0;
-      width: 96px;
-      height: 96px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--hairline);
-      background: var(--surface-subtle);
-    }
-    .place-dish-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
     .place-dish-result {
-      margin-top: 8px;
-      padding: 9px 11px;
+      margin-top: 4px;
+      padding: 10px 12px;
       border-radius: var(--radius-md);
-      font-size: 12.5px;
-      line-height: 1.45;
+      font-size: 13px;
+      line-height: 1.48;
       border: 1px solid var(--hairline);
       background: var(--surface-subtle);
     }
     .place-dish-result.green {
-      border-color: var(--safe-fg);
-      color: var(--safe-fg);
-      background: var(--safe-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+      background: var(--green-tint);
     }
     .place-dish-result.red {
-      border-color: var(--danger-fg);
-      color: var(--danger-fg);
-      background: var(--danger-bg);
+      border-color: var(--red-border);
+      color: var(--red);
+      background: var(--red-tint);
     }
     .place-dish-result.yellow {
-      border-color: var(--warn-fg);
-      color: var(--warn-fg);
-      background: var(--warn-bg);
+      border-color: var(--amber-border);
+      color: var(--amber);
+      background: var(--amber-tint);
     }
 
     /* Fixed Mobile Bottom Tab Bar (Thumb-Zone First) */
@@ -1974,10 +2088,13 @@
       <!-- VIEW 2: Quick 3-Second Stall Cards (No Menu Board Needed) -->
       <section id="quickView" class="view" hidden aria-live="polite"></section>
 
-      <!-- VIEW 3: Explore (Cultural Stories + Curated Nearby Restaurant Recommendations) -->
+      <!-- VIEW 3: Explore (Level 1 Spots List) -->
       <section id="exploreView" class="view" hidden aria-live="polite"></section>
 
-      <!-- VIEW 3B: Explore Dedicated Restaurant & Food Showcase Page -->
+      <!-- VIEW 3A: Explore Spot Detail (Level 2 Places & Collapsible Visit Info) -->
+      <section id="exploreSpotView" class="view" hidden aria-live="polite"></section>
+
+      <!-- VIEW 3B: Explore Dedicated Restaurant & Food Showcase Page (Level 3) -->
       <section id="exploreVendorView" class="view" hidden aria-live="polite"></section>
     </main>
   </div>
@@ -2062,15 +2179,6 @@
     </div>
     <p class="modal-note" id="recentModalHint"></p>
     <div class="recent-list" id="recentList" role="list"></div>
-  </dialog>
-
-  <!-- Native Dialog 4: Place Story & Nearby Restaurant Recommendations -->
-  <dialog id="exploreModal" closedby="any">
-    <div class="modal-head">
-      <h2 id="exploreModalTitle"></h2>
-      <button type="button" class="close-btn" id="closeExploreModal">닫기</button>
-    </div>
-    <div class="explore-modal-body" id="exploreModalBody"></div>
   </dialog>
 
   <script>
@@ -2710,12 +2818,16 @@
       mode: "eat",
       view: "board",
       exploreSubView: "spots",
+      exploreSpotId: null,
       exploreVendorId: null,
       exploreVendorGuide: null,
-      exploreVendorSpot: null,
       exploreVendorDishIdx: 0,
       exploreVendorResultByIdx: {},
       exploreVendorLoading: false,
+      exploreVendorReqSeq: 0,
+      extLoading: false,
+      extError: false,
+      extReqSeq: 0,
       scanResult: null,
       extResult: null,
       selectedIndex: 2,
@@ -2973,14 +3085,15 @@
         btn.innerHTML = `<span>${opt.label}</span>`;
         btn.addEventListener("click", () => {
           state.targetLang = opt.code;
+          state.exploreVendorResultByIdx = {};
           const pop = $("langPopover");
           if (pop && typeof pop.hidePopover === "function") pop.hidePopover();
           const tasks = [loadExtensions()];
           if (state.hasActiveBoard) tasks.push(runScan(true));
-          if (state.exploreSubView === "vendor" && state.exploreVendorId) {
+          if (state.mode === "explore" && state.exploreSubView === "vendor" && state.exploreVendorId) {
             tasks.push(loadExploreVendorGuide(state.exploreVendorId));
           }
-          Promise.all(tasks);
+          Promise.all(tasks).catch(() => {});
         });
         list.appendChild(btn);
       });
@@ -2997,7 +3110,6 @@
         samplesLabel: "예시로 먼저 보기",
         recentSection: "최근 스캔한 식당",
         sampleSection: "예시 메뉴판",
-        placesCount: (n) => `정보 · 점포 ${n}곳`,
         voiceListening: "음성 듣는 중... 다시 누르면 중지됩니다.",
         voiceDenied: "마이크 권한이 거부되었습니다. 브라우저 설정에서 허용하거나 직접 입력해 주세요.",
         voiceNoSpeech: "음성이 감지되지 않았습니다. 다시 눌러 말씀해 주세요.",
@@ -3012,7 +3124,6 @@
         samplesLabel: "Try a sample",
         recentSection: "Recent scans",
         sampleSection: "Sample menus",
-        placesCount: (n) => `Info · ${n} places`,
         voiceListening: "Listening... tap again to stop.",
         voiceDenied: "Microphone access denied. Allow it in browser settings or type instead.",
         voiceNoSpeech: "No speech detected. Tap again and speak.",
@@ -3027,7 +3138,6 @@
         samplesLabel: "جرّب قائمة تجريبية",
         recentSection: "المطاعم التي فحصتها مؤخراً",
         sampleSection: "قوائم تجريبية",
-        placesCount: (n) => `التفاصيل · ${n} متاجر`,
         voiceListening: "جارٍ الاستماع... اضغط مرة أخرى للإيقاف.",
         voiceDenied: "تم رفض صلاحية الميكروفون. اسمح بها في الإعدادات أو اكتب سؤالك.",
         voiceNoSpeech: "لم يُلتقط صوت. اضغط مرة أخرى وتحدّث.",
@@ -3042,7 +3152,6 @@
         samplesLabel: "Coba contoh menu",
         recentSection: "Riwayat pindai terbaru",
         sampleSection: "Contoh menu",
-        placesCount: (n) => `Info · ${n} tempat`,
         voiceListening: "Mendengarkan... ketuk lagi untuk berhenti.",
         voiceDenied: "Izin mikrofon ditolak. Aktifkan di pengaturan browser atau ketik saja.",
         voiceNoSpeech: "Suara tidak terdeteksi. Ketuk lagi dan bicara.",
@@ -3057,7 +3166,6 @@
         samplesLabel: "Cuba menu contoh",
         recentSection: "Imbasan terkini",
         sampleSection: "Menu contoh",
-        placesCount: (n) => `Info · ${n} kedai`,
         voiceListening: "Mendengar... ketik lagi untuk berhenti.",
         voiceDenied: "Akses mikrofon ditolak. Benarkan dalam tetapan pelayar atau taip sahaja.",
         voiceNoSpeech: "Tiada suara dikesan. Ketik lagi dan bercakap.",
@@ -3153,7 +3261,6 @@
       $("recentModalTitle").textContent = c.recentTitle;
       $("recentModalHint").textContent = "";
       $("closeRecentModal").textContent = c.close;
-      $("closeExploreModal").textContent = c.close;
       $("scanModalTitle").textContent = c.scanTitle;
       $("scanModalHint").textContent = "";
       $("closeScanModal").textContent = c.close;
@@ -3337,15 +3444,34 @@
     async function loadExtensions() {
       const lang = apiLang();
       if (state.extCache[lang]) {
+        state.extReqSeq += 1;
+        state.extLoading = false;
+        state.extError = false;
         state.extResult = state.extCache[lang];
         render();
         return;
       }
-      const res = await fetch(`/api/extensions?lang=${encodeURIComponent(lang)}`);
-      const data = await res.json();
-      state.extCache[lang] = data;
-      state.extResult = data;
+      const reqId = ++state.extReqSeq;
+      state.extLoading = true;
+      state.extError = false;
       render();
+      try {
+        const res = await fetch(`/api/extensions?lang=${encodeURIComponent(lang)}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (reqId !== state.extReqSeq) return;
+        state.extCache[lang] = data;
+        state.extResult = data;
+        state.extError = false;
+      } catch (_err) {
+        if (reqId !== state.extReqSeq) return;
+        state.extError = true;
+      } finally {
+        if (reqId === state.extReqSeq) {
+          state.extLoading = false;
+          render();
+        }
+      }
     }
 
     function syncScanApplyState() {
@@ -3414,11 +3540,13 @@
       $("detailView").hidden = !(state.mode === "eat" && state.view === "detail");
       $("quickView").hidden = state.mode !== "quick";
       $("exploreView").hidden = !(state.mode === "explore" && state.exploreSubView === "spots");
+      $("exploreSpotView").hidden = !(state.mode === "explore" && state.exploreSubView === "spot");
       $("exploreVendorView").hidden = !(state.mode === "explore" && state.exploreSubView === "vendor");
       renderBoardView();
       if (state.mode === "eat" && state.view === "detail") renderDetail();
       if (state.mode === "quick") renderQuickView();
       if (state.mode === "explore" && state.exploreSubView === "spots") renderExploreView();
+      if (state.mode === "explore" && state.exploreSubView === "spot") renderExploreSpotView();
       if (state.mode === "explore" && state.exploreSubView === "vendor") renderExploreVendorView();
     }
 
@@ -3705,174 +3833,407 @@
       }
     }
 
-    function extractFirstSentence(text) {
-      if (!text) return "";
-      const m = text.match(/^.+?[.!?。](?=\s|$)/);
-      return m ? m[0].trim() : text.trim();
+    const EXPLORE_COPY = {
+      ko: {
+        placesHeading: "추천 점포",
+        placeCount: (n) => `${n}곳`,
+        menuHeading: "메뉴",
+        dishCount: (n) => `${n}개`,
+        visitInfoToggle: "방문 정보",
+        visitInfoHint: "주소, 운영시간, 주차",
+        storyToggle: "장소 이야기",
+        prayerBadge: "기도실",
+        mapLink: "지도",
+        retryBtn: "다시 시도",
+        loadingSpots: "장소 정보를 불러오는 중...",
+        loadErrorSpots: "장소 정보를 불러오지 못했습니다.",
+        loadError: "식당 정보를 불러오지 못했습니다. 다시 시도해 주세요.",
+        labels: {
+          address: "주소",
+          hours: "운영시간",
+          parking_transit: "주차, 교통",
+          zones: "구역 안내",
+        },
+      },
+      en: {
+        placesHeading: "Places to check",
+        placeCount: (n) => `${n}`,
+        menuHeading: "Menu",
+        dishCount: (n) => `${n} items`,
+        visitInfoToggle: "Visit info",
+        visitInfoHint: "Address, hours, parking",
+        storyToggle: "About this place",
+        prayerBadge: "Prayer room",
+        mapLink: "Map",
+        retryBtn: "Retry",
+        loadingSpots: "Loading places...",
+        loadErrorSpots: "Could not load places.",
+        loadError: "Could not load this restaurant. Please try again.",
+        labels: {
+          address: "Address",
+          hours: "Hours",
+          parking_transit: "Parking & transit",
+          zones: "Gates & zones",
+        },
+      },
+      ar: {
+        placesHeading: "أماكن مقترحة",
+        placeCount: (n) => `${n}`,
+        menuHeading: "القائمة",
+        dishCount: (n) => `${n} أطباق`,
+        visitInfoToggle: "معلومات الزيارة",
+        visitInfoHint: "العنوان، الأوقات، المواقف",
+        storyToggle: "عن هذا المكان",
+        prayerBadge: "مصلى",
+        mapLink: "الخريطة",
+        retryBtn: "إعادة المحاولة",
+        loadingSpots: "جارٍ تحميل الأماكن...",
+        loadErrorSpots: "تعذّر تحميل الأماكن.",
+        loadError: "تعذّر تحميل بيانات المطعم. يرجى المحاولة مرة أخرى.",
+        labels: {
+          address: "العنوان",
+          hours: "ساعات العمل",
+          parking_transit: "المواقف والمواصلات",
+          zones: "البوابات والأقسام",
+        },
+      },
+      id: {
+        placesHeading: "Tempat pilihan",
+        placeCount: (n) => `${n}`,
+        menuHeading: "Menu",
+        dishCount: (n) => `${n} menu`,
+        visitInfoToggle: "Info kunjungan",
+        visitInfoHint: "Alamat, jam, parkir",
+        storyToggle: "Tentang tempat ini",
+        prayerBadge: "Musala",
+        mapLink: "Peta",
+        retryBtn: "Coba lagi",
+        loadingSpots: "Memuat tempat...",
+        loadErrorSpots: "Gagal memuat daftar tempat.",
+        loadError: "Gagal memuat restoran. Silakan coba lagi.",
+        labels: {
+          address: "Alamat",
+          hours: "Jam buka",
+          parking_transit: "Parkir & transportasi",
+          zones: "Gerbang & zona",
+        },
+      },
+      ms: {
+        placesHeading: "Tempat pilihan",
+        placeCount: (n) => `${n}`,
+        menuHeading: "Menu",
+        dishCount: (n) => `${n} menu`,
+        visitInfoToggle: "Info lawatan",
+        visitInfoHint: "Alamat, waktu, parkir",
+        storyToggle: "Tentang tempat ini",
+        prayerBadge: "Ruang solat",
+        mapLink: "Peta",
+        retryBtn: "Cuba lagi",
+        loadingSpots: "Memuatkan tempat...",
+        loadErrorSpots: "Gagal memuatkan senarai tempat.",
+        loadError: "Gagal memuatkan restoran. Sila cuba lagi.",
+        labels: {
+          address: "Alamat",
+          hours: "Waktu operasi",
+          parking_transit: "Parkir & pengangkutan",
+          zones: "Pintu & zon",
+        },
+      },
+    };
+
+    function exploreCopy() {
+      if (state.targetLang.startsWith("ar_")) return EXPLORE_COPY.ar;
+      return EXPLORE_COPY[state.targetLang] || EXPLORE_COPY.en;
     }
 
-    function openExploreModal(sp) {
+    const EXPLORE_ICONS = {
+      chevRight: `<svg class="chev chev-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`,
+      chevBack: `<svg class="chev-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>`,
+      chevDown: `<svg class="spot-disclosure-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`,
+      alert: `<svg class="spot-notice-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+      mapPin: `<svg class="vendor-meta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      clock: `<svg class="vendor-meta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+      externalLink: `<svg class="vendor-map-icon chev-flip" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
+    };
+
+    function isSafeHttpUrl(url) {
+      return typeof url === "string" && /^https?:\/\//i.test(url.trim());
+    }
+
+    function extractFirstSentence(text) {
+      if (typeof text !== "string" || !text.trim()) return "";
+      const cleaned = text.trim();
+      const m = cleaned.match(/^[\s\S]+?[.!?。؛؟](?=(?:\s|$|["'”’)\]]))/);
+      if (!m) return cleaned;
+      const head = m[0].trim();
+      return head.endsWith("؛") ? head.slice(0, -1).trim() : head;
+    }
+
+    function splitSpotTitle(rawTitle) {
+      if (!rawTitle) return { main: "", sub: "" };
+      const sep = rawTitle.includes(" ← ") ? " ← " : rawTitle.includes(" — ") ? " — " : "";
+      if (!sep) return { main: rawTitle.trim(), sub: "" };
+      const idx = rawTitle.indexOf(sep);
+      return {
+        main: rawTitle.slice(0, idx).trim(),
+        sub: rawTitle.slice(idx + sep.length).trim(),
+      };
+    }
+
+    function extractKeyNotice(sp) {
+      if (!sp) return "";
+      if (sp.details && sp.details.muslim_note) {
+        return extractFirstSentence(sp.details.muslim_note);
+      }
+      return (sp.tip || "").trim();
+    }
+
+    function getSpotById(spotId) {
+      const spots = state.extResult && Array.isArray(state.extResult.explore) ? state.extResult.explore : [];
+      return spots.find((s) => s.id === spotId) || null;
+    }
+
+    function getSpotVendors(sp) {
+      if (!sp) return [];
+      if (Array.isArray(sp.curated_vendors) && sp.curated_vendors.length) return sp.curated_vendors;
+      return Array.isArray(sp.recommended_vendors) ? sp.recommended_vendors : [];
+    }
+
+    function openExploreSpotPage(spotId) {
+      state.mode = "explore";
+      state.exploreSubView = "spot";
+      state.exploreSpotId = spotId;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      const heading = $("exploreSpotView").querySelector("h1");
+      if (heading) heading.focus({ preventScroll: true });
+    }
+
+    function renderExploreErrorState(container, message, retryLabel, onRetry, isAr) {
+      const box = document.createElement("div");
+      box.className = isAr ? "empty-state ar" : "empty-state";
+      const msg = document.createElement("p");
+      msg.textContent = message;
+      box.appendChild(msg);
+      const retryBtn = document.createElement("button");
+      retryBtn.type = "button";
+      retryBtn.className = isAr ? "explore-retry-btn ar" : "explore-retry-btn";
+      retryBtn.textContent = retryLabel;
+      retryBtn.addEventListener("click", onRetry);
+      box.appendChild(retryBtn);
+      container.appendChild(box);
+    }
+
+    function renderExploreSpotView() {
+      const view = $("exploreSpotView");
       const c = ui();
+      const ex = exploreCopy();
       const isAr = state.targetLang.startsWith("ar_");
-      const modal = $("exploreModal");
-      const titleEl = $("exploreModalTitle");
-      const body = $("exploreModalBody");
-      modal.dir = c.dir;
-      modal.lang = c.langAttr;
-      titleEl.className = isAr ? "ar" : "";
-      titleEl.textContent = sp.title;
-      body.innerHTML = "";
+      view.innerHTML = "";
 
-      const storyEl = document.createElement("p");
-      storyEl.className = isAr ? "ext-summary ar" : "ext-summary";
-      storyEl.textContent = sp.story;
-      body.appendChild(storyEl);
+      const navBar = document.createElement("div");
+      navBar.className = "detail-nav";
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.className = "back-btn";
+      backBtn.innerHTML = `${EXPLORE_ICONS.chevBack}<span class="${isAr ? "ar" : ""}"></span>`;
+      backBtn.querySelector("span").textContent = c.exploreBack;
+      backBtn.addEventListener("click", () => {
+        state.exploreSubView = "spots";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      navBar.appendChild(backBtn);
+      view.appendChild(navBar);
 
-      const tipEl = document.createElement("p");
-      tipEl.className = isAr ? "ext-meta ar" : "ext-meta";
-      tipEl.textContent = sp.tip;
-      body.appendChild(tipEl);
-
-      if (sp.details && typeof sp.details === "object") {
-        const detailLabelsByLang = {
-          ko: {
-            address: "주소",
-            hours: "운영시간",
-            parking_transit: "주차 · 교통",
-            zones: "게이트 · 구역",
-            specialties: "대표 특산물",
-            muslim_note: "무슬림 방문 팁",
-          },
-          en: {
-            address: "Address",
-            hours: "Hours",
-            parking_transit: "Parking & Transit",
-            zones: "Gates & Zones",
-            specialties: "Specialties",
-            muslim_note: "Muslim Visitor Note",
-          },
-          ar: {
-            address: "العنوان",
-            hours: "ساعات العمل",
-            parking_transit: "المواقف والمواصلات",
-            zones: "البوابات والأقسام",
-            specialties: "أبرز المنتجات",
-            muslim_note: "ملاحظة للزوار المسلمين",
-          },
-          id: {
-            address: "Alamat",
-            hours: "Jam Buka",
-            parking_transit: "Parkir & Transportasi",
-            zones: "Gerbang & Zona",
-            specialties: "Khas Pasar",
-            muslim_note: "Catatan Wisatawan Muslim",
-          },
-          ms: {
-            address: "Alamat",
-            hours: "Waktu Operasi",
-            parking_transit: "Parkir & Pengangkutan",
-            zones: "Pintu & Zon",
-            specialties: "Keistimewaan",
-            muslim_note: "Nota Pelawat Muslim",
-          },
-        };
-        const labelKey = isAr ? "ar" : (detailLabelsByLang[state.targetLang] ? state.targetLang : "en");
-        const labels = detailLabelsByLang[labelKey];
-        const facts = document.createElement("dl");
-        facts.className = "market-facts";
-        ["address", "hours", "parking_transit", "zones", "specialties", "muslim_note"].forEach((field) => {
-          const val = sp.details[field];
-          if (!val) return;
-          const row = document.createElement("div");
-          row.className = "market-fact-row";
-          const dt = document.createElement("dt");
-          dt.className = isAr ? "market-fact-label ar" : "market-fact-label";
-          dt.textContent = labels[field];
-          const dd = document.createElement("dd");
-          dd.className = (field === "muslim_note" ? "market-fact-note" : "market-fact-value") + (isAr ? " ar" : "");
-          dd.textContent = val;
-          row.appendChild(dt);
-          row.appendChild(dd);
-          facts.appendChild(row);
-        });
-        if (facts.children.length) body.appendChild(facts);
+      const sp = getSpotById(state.exploreSpotId);
+      if (!sp) {
+        if (state.extLoading) {
+          const loading = document.createElement("div");
+          loading.className = isAr ? "empty-state ar" : "empty-state";
+          loading.textContent = ex.loadingSpots;
+          view.appendChild(loading);
+          return;
+        }
+        if (state.extError || !state.extResult) {
+          renderExploreErrorState(view, ex.loadErrorSpots, ex.retryBtn, () => loadExtensions(), isAr);
+          return;
+        }
+        state.exploreSubView = "spots";
+        render();
+        return;
       }
 
-      const vendors =
-        Array.isArray(sp.curated_vendors) && sp.curated_vendors.length
-          ? sp.curated_vendors
-          : Array.isArray(sp.recommended_vendors)
-            ? sp.recommended_vendors
-            : [];
-      if (vendors.length) {
-        const group = document.createElement("div");
-        group.className = "vendor-group";
+      const { main, sub } = splitSpotTitle(sp.title);
+      const hero = document.createElement("header");
+      hero.className = "spot-hero";
 
-        const heading = document.createElement("p");
-        heading.className = isAr ? "vendor-heading ar" : "vendor-heading";
-        heading.textContent = c.exploreVendorsHeading;
-        group.appendChild(heading);
+      const h1 = document.createElement("h1");
+      h1.tabIndex = -1;
+      if (isAr) h1.className = "ar";
+      h1.textContent = main;
+      hero.appendChild(h1);
+
+      const subText = sub || extractFirstSentence(sp.story);
+      if (subText) {
+        const subEl = document.createElement("p");
+        subEl.className = isAr ? "spot-subtitle ar" : "spot-subtitle";
+        subEl.textContent = subText;
+        hero.appendChild(subEl);
+      }
+
+      const noticeText = extractKeyNotice(sp);
+      if (noticeText) {
+        const notice = document.createElement("div");
+        notice.className = "spot-notice";
+        notice.innerHTML = EXPLORE_ICONS.alert;
+        const np = document.createElement("p");
+        if (isAr) np.className = "ar";
+        np.textContent = noticeText;
+        notice.appendChild(np);
+        hero.appendChild(notice);
+      }
+      view.appendChild(hero);
+
+      const vendors = getSpotVendors(sp);
+      if (vendors.length) {
+        const sec = document.createElement("section");
+        sec.className = "spot-section";
+
+        const secHead = document.createElement("div");
+        secHead.className = "spot-sec-head";
+        const secTitle = document.createElement("h2");
+        secTitle.className = isAr ? "spot-sec-title ar" : "spot-sec-title";
+        secTitle.textContent = ex.placesHeading;
+        const secCount = document.createElement("span");
+        secCount.className = isAr ? "spot-sec-count ar" : "spot-sec-count";
+        secCount.textContent = ex.placeCount(vendors.length);
+        secHead.appendChild(secTitle);
+        secHead.appendChild(secCount);
+        sec.appendChild(secHead);
+
+        const list = document.createElement("div");
+        list.className = "spot-vendor-list";
 
         vendors.forEach((v) => {
-          const vCard = document.createElement("div");
-          vCard.className = "vendor-card";
-
-          const head = document.createElement("div");
-          head.className = "vendor-head";
-          const nameEl = document.createElement("strong");
-          nameEl.className = "vendor-title";
-          nameEl.dir = "ltr";
-          nameEl.lang = "ko";
-          nameEl.textContent = v.shop_name;
-          const tagEl = document.createElement("span");
-          tagEl.className = isAr ? "vendor-tag ar" : "vendor-tag";
-          tagEl.textContent = v.tag;
-          head.appendChild(nameEl);
-          head.appendChild(tagEl);
-          vCard.appendChild(head);
-
-          if (v.area || v.hours) {
-            const areaEl = document.createElement("p");
-            areaEl.className = "vendor-area";
-            areaEl.dir = "ltr";
-            areaEl.lang = "ko";
-            areaEl.textContent = [v.area, v.hours].filter(Boolean).join(" · ");
-            vCard.appendChild(areaEl);
-          }
-
-          if (v.reference_label) {
-            const refEl = document.createElement("p");
-            refEl.className = isAr ? "vendor-ref ar" : "vendor-ref";
-            refEl.textContent = v.reference_label;
-            vCard.appendChild(refEl);
-          }
-
-          const pitchEl = document.createElement("p");
-          pitchEl.className = isAr ? "vendor-pitch ar" : "vendor-pitch";
-          pitchEl.textContent = v.pitch;
-          vCard.appendChild(pitchEl);
-
-          const inspectBtn = document.createElement("button");
-          inspectBtn.type = "button";
-          inspectBtn.className = isAr ? "vendor-inspect-btn ar" : "vendor-inspect-btn";
+          const row = document.createElement("button");
+          row.type = "button";
+          row.className = "spot-vendor-row";
           const targetVendorId = v.vendor_id || v.board_id;
-          inspectBtn.dataset.boardId = targetVendorId;
-          inspectBtn.textContent = c.exploreInspectCta;
-          inspectBtn.addEventListener("click", () => {
-            modal.close();
+          row.dataset.boardId = targetVendorId;
+
+          const info = document.createElement("span");
+          info.className = "spot-vendor-info";
+
+          const titleRow = document.createElement("span");
+          titleRow.className = "spot-vendor-title-row";
+          const nameEl = document.createElement("span");
+          nameEl.className = "spot-vendor-name";
+          const nameBdi = document.createElement("bdi");
+          nameBdi.dir = "ltr";
+          nameBdi.lang = "ko";
+          nameBdi.textContent = v.shop_name;
+          nameEl.appendChild(nameBdi);
+          titleRow.appendChild(nameEl);
+
+          if (v.prayer_room) {
+            const pPill = document.createElement("span");
+            pPill.className = isAr ? "spot-prayer-pill ar" : "spot-prayer-pill";
+            pPill.textContent = ex.prayerBadge;
+            titleRow.appendChild(pPill);
+          }
+          info.appendChild(titleRow);
+
+          if (v.tag) {
+            const tagEl = document.createElement("span");
+            tagEl.className = isAr ? "spot-vendor-tag ar" : "spot-vendor-tag";
+            tagEl.textContent = v.tag;
+            info.appendChild(tagEl);
+          }
+
+          row.appendChild(info);
+          row.insertAdjacentHTML("beforeend", EXPLORE_ICONS.chevRight);
+          row.addEventListener("click", () => {
             openExploreVendorPage(targetVendorId, sp);
           });
-          vCard.appendChild(inspectBtn);
-          group.appendChild(vCard);
+          list.appendChild(row);
         });
 
-        body.appendChild(group);
+        sec.appendChild(list);
+        view.appendChild(sec);
       }
 
-      modal.showModal();
+      if (sp.details && typeof sp.details === "object") {
+        const rows = ["address", "hours", "parking_transit", "zones"]
+          .map((field) => ({ field, val: sp.details[field] }))
+          .filter((item) => Boolean(item.val));
+        if (rows.length) {
+          const disc = document.createElement("details");
+          disc.className = "spot-disclosure";
+
+          const summary = document.createElement("summary");
+          summary.className = "spot-disclosure-summary";
+          const lead = document.createElement("span");
+          lead.className = "spot-disclosure-lead";
+          const dtTitle = document.createElement("span");
+          dtTitle.className = isAr ? "spot-disclosure-title ar" : "spot-disclosure-title";
+          dtTitle.textContent = ex.visitInfoToggle;
+          const dtHint = document.createElement("span");
+          dtHint.className = isAr ? "spot-disclosure-hint ar" : "spot-disclosure-hint";
+          dtHint.textContent = ex.visitInfoHint;
+          lead.appendChild(dtTitle);
+          lead.appendChild(dtHint);
+          summary.appendChild(lead);
+          summary.insertAdjacentHTML("beforeend", EXPLORE_ICONS.chevDown);
+          disc.appendChild(summary);
+
+          const body = document.createElement("div");
+          body.className = "spot-disclosure-body";
+          const dl = document.createElement("dl");
+          dl.className = "spot-facts-list";
+          rows.forEach(({ field, val }) => {
+            const row = document.createElement("div");
+            row.className = "spot-fact-row";
+            const dt = document.createElement("dt");
+            dt.className = isAr ? "spot-fact-label ar" : "spot-fact-label";
+            dt.textContent = ex.labels[field];
+            const dd = document.createElement("dd");
+            dd.className = isAr ? "spot-fact-value ar" : "spot-fact-value";
+            dd.textContent = val;
+            row.appendChild(dt);
+            row.appendChild(dd);
+            dl.appendChild(row);
+          });
+          body.appendChild(dl);
+          disc.appendChild(body);
+          view.appendChild(disc);
+        }
+      } else if (sp.story) {
+        const disc = document.createElement("details");
+        disc.className = "spot-disclosure";
+
+        const summary = document.createElement("summary");
+        summary.className = "spot-disclosure-summary";
+        const dtTitle = document.createElement("span");
+        dtTitle.className = isAr ? "spot-disclosure-title ar" : "spot-disclosure-title";
+        dtTitle.textContent = ex.storyToggle;
+        summary.appendChild(dtTitle);
+        summary.insertAdjacentHTML("beforeend", EXPLORE_ICONS.chevDown);
+        disc.appendChild(summary);
+
+        const body = document.createElement("div");
+        body.className = "spot-disclosure-body";
+        const storyP = document.createElement("p");
+        storyP.className = isAr ? "spot-story-body ar" : "spot-story-body";
+        storyP.textContent = sp.story;
+        body.appendChild(storyP);
+        disc.appendChild(body);
+        view.appendChild(disc);
+      }
     }
 
-    async function loadExploreVendorGuide(vendorId) {
+    async function loadExploreVendorGuide(vendorId, focusHeading = false) {
+      const reqId = ++state.exploreVendorReqSeq;
       state.exploreVendorLoading = true;
       render();
       try {
@@ -3880,12 +4241,21 @@
           `/api/vendor-guide?board_id=${encodeURIComponent(vendorId)}&lang=${encodeURIComponent(apiLang())}`
         );
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        state.exploreVendorGuide = await res.json();
+        const data = await res.json();
+        if (reqId !== state.exploreVendorReqSeq) return;
+        state.exploreVendorGuide = data;
       } catch (_err) {
+        if (reqId !== state.exploreVendorReqSeq) return;
         state.exploreVendorGuide = null;
       } finally {
-        state.exploreVendorLoading = false;
-        render();
+        if (reqId === state.exploreVendorReqSeq) {
+          state.exploreVendorLoading = false;
+          render();
+          if (focusHeading && state.mode === "explore" && state.exploreSubView === "vendor") {
+            const heading = $("exploreVendorView").querySelector("h1");
+            if (heading) heading.focus({ preventScroll: true });
+          }
+        }
       }
     }
 
@@ -3893,32 +4263,33 @@
       state.mode = "explore";
       state.exploreSubView = "vendor";
       state.exploreVendorId = vendorId;
-      state.exploreVendorSpot = sp || null;
+      state.exploreSpotId = (sp && sp.id) || state.exploreSpotId || null;
       state.exploreVendorGuide = null;
       state.exploreVendorResultByIdx = {};
-      loadExploreVendorGuide(vendorId);
+      loadExploreVendorGuide(vendorId, true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderExploreVendorView() {
       const view = $("exploreVendorView");
       const c = ui();
+      const ex = exploreCopy();
       const isAr = state.targetLang.startsWith("ar_");
       view.innerHTML = "";
 
+      const parentSpot = getSpotById(state.exploreSpotId);
+      const backLabel = parentSpot ? splitSpotTitle(parentSpot.title).main : c.exploreBack;
+
       const navBar = document.createElement("div");
-      navBar.className = "vendor-page-nav";
+      navBar.className = "detail-nav";
       const backBtn = document.createElement("button");
       backBtn.type = "button";
       backBtn.className = "back-btn";
-      backBtn.innerHTML = `
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="15 18 9 12 15 6"/>
-        </svg>
-        <span class="${isAr ? "ar" : ""}">${c.exploreBack}</span>
-      `;
+      backBtn.innerHTML = `${EXPLORE_ICONS.chevBack}<span class="${isAr ? "ar" : ""}"></span>`;
+      backBtn.querySelector("span").textContent = backLabel;
       backBtn.addEventListener("click", () => {
-        state.exploreSubView = "spots";
+        state.exploreVendorReqSeq += 1;
+        state.exploreSubView = parentSpot ? "spot" : "spots";
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
@@ -3935,127 +4306,174 @@
 
       const guide = state.exploreVendorGuide;
       if (!guide) {
-        const err = document.createElement("div");
-        err.className = "empty-state";
-        err.textContent = "식당 정보를 불러오지 못했습니다. 다시 시도해 주세요.";
-        view.appendChild(err);
+        renderExploreErrorState(
+          view,
+          ex.loadError,
+          ex.retryBtn,
+          () => loadExploreVendorGuide(state.exploreVendorId, false),
+          isAr
+        );
         return;
       }
 
       const vendor = guide.vendor || {};
-      const hero = document.createElement("section");
-      hero.className = "vendor-hero-card";
+      const hero = document.createElement("header");
+      hero.className = "vendor-hero";
 
-      const heroTop = document.createElement("div");
-      heroTop.className = "vendor-hero-top";
-      const titleEl = document.createElement("h1");
-      titleEl.dir = "ltr";
-      titleEl.lang = "ko";
-      titleEl.textContent = vendor.shop_name || "";
-      heroTop.appendChild(titleEl);
-      if (vendor.tag) {
-        const tagEl = document.createElement("span");
-        tagEl.className = isAr ? "vendor-tag ar" : "vendor-tag";
-        tagEl.textContent = vendor.tag;
-        heroTop.appendChild(tagEl);
+      if (guide.hero_image_url) {
+        const media = document.createElement("div");
+        media.className = "vendor-hero-media";
+        const img = document.createElement("img");
+        img.src = guide.hero_image_url;
+        img.alt = vendor.shop_name || "";
+        img.width = 800;
+        img.height = 450;
+        img.decoding = "async";
+        img.setAttribute("fetchpriority", "high");
+        media.appendChild(img);
+        hero.appendChild(media);
       }
-      hero.appendChild(heroTop);
+
+      const identity = document.createElement("div");
+      identity.className = "vendor-identity";
+
+      const nameRow = document.createElement("div");
+      nameRow.className = "vendor-name-row";
+      const titleEl = document.createElement("h1");
+      titleEl.tabIndex = -1;
+      const titleBdi = document.createElement("bdi");
+      titleBdi.dir = "ltr";
+      titleBdi.lang = "ko";
+      titleBdi.textContent = vendor.shop_name || "";
+      titleEl.appendChild(titleBdi);
+      nameRow.appendChild(titleEl);
+      if (vendor.prayer_room) {
+        const pPill = document.createElement("span");
+        pPill.className = isAr ? "spot-prayer-pill ar" : "spot-prayer-pill";
+        pPill.textContent = ex.prayerBadge;
+        nameRow.appendChild(pPill);
+      }
+      identity.appendChild(nameRow);
+
+      const leadText = typeof vendor.pitch === "string" ? vendor.pitch.trim() : "";
+      if (leadText) {
+        const leadEl = document.createElement("p");
+        leadEl.className = isAr ? "vendor-lead ar" : "vendor-lead";
+        leadEl.textContent = leadText;
+        identity.appendChild(leadEl);
+      }
 
       if (vendor.area || vendor.hours) {
-        const areaEl = document.createElement("p");
-        areaEl.className = "vendor-hero-area";
-        areaEl.dir = "ltr";
-        areaEl.lang = "ko";
-        areaEl.textContent = [vendor.area, vendor.hours].filter(Boolean).join(" · ");
-        hero.appendChild(areaEl);
-      }
+        const metaList = document.createElement("div");
+        metaList.className = "vendor-meta-list";
 
-      if (vendor.pitch) {
-        const pitchEl = document.createElement("p");
-        pitchEl.className = isAr ? "vendor-hero-pitch ar" : "vendor-hero-pitch";
-        pitchEl.textContent = vendor.pitch;
-        hero.appendChild(pitchEl);
-      }
-
-      if (vendor.reference_label || (guide.spot && guide.spot.title)) {
-        const meta = document.createElement("div");
-        meta.className = "vendor-hero-meta";
-        if (vendor.reference_label) {
-          const refLine = document.createElement("div");
-          if (isAr) refLine.className = "ar";
-          if (vendor.reference_url) {
+        if (vendor.area) {
+          const areaRow = document.createElement("div");
+          areaRow.className = "vendor-meta-row";
+          areaRow.innerHTML = EXPLORE_ICONS.mapPin;
+          const areaWrap = document.createElement("span");
+          areaWrap.className = "vendor-meta-text";
+          const areaBdi = document.createElement("bdi");
+          areaBdi.dir = "ltr";
+          areaBdi.lang = "ko";
+          areaBdi.textContent = vendor.area;
+          areaWrap.appendChild(areaBdi);
+          if (isSafeHttpUrl(vendor.reference_url)) {
             const link = document.createElement("a");
-            link.href = vendor.reference_url;
+            link.className = isAr ? "vendor-map-link ar" : "vendor-map-link";
+            link.href = vendor.reference_url.trim();
             link.target = "_blank";
             link.rel = "noopener noreferrer";
-            link.textContent = vendor.reference_label;
-            refLine.appendChild(link);
-          } else {
-            refLine.textContent = vendor.reference_label;
+            const linkText = document.createElement("span");
+            linkText.textContent = ex.mapLink;
+            link.appendChild(linkText);
+            link.insertAdjacentHTML("beforeend", EXPLORE_ICONS.externalLink);
+            areaWrap.appendChild(link);
           }
-          meta.appendChild(refLine);
+          areaRow.appendChild(areaWrap);
+          metaList.appendChild(areaRow);
         }
-        if (guide.spot && guide.spot.title) {
-          const spotLine = document.createElement("div");
-          if (isAr) spotLine.className = "ar";
-          spotLine.textContent = guide.spot.title;
-          meta.appendChild(spotLine);
+
+        if (vendor.hours) {
+          const hoursRow = document.createElement("div");
+          hoursRow.className = "vendor-meta-row";
+          hoursRow.innerHTML = EXPLORE_ICONS.clock;
+          const hoursWrap = document.createElement("span");
+          hoursWrap.className = "vendor-meta-text";
+          const hoursBdi = document.createElement("bdi");
+          hoursBdi.dir = "ltr";
+          hoursBdi.lang = "ko";
+          hoursBdi.textContent = vendor.hours;
+          hoursWrap.appendChild(hoursBdi);
+          hoursRow.appendChild(hoursWrap);
+          metaList.appendChild(hoursRow);
         }
-        hero.appendChild(meta);
+
+        identity.appendChild(metaList);
       }
+
+      hero.appendChild(identity);
       view.appendChild(hero);
 
-      const secLabel = document.createElement("p");
-      secLabel.className = isAr ? "vendor-section-label ar" : "vendor-section-label";
-      secLabel.textContent = c.exploreMenuSection;
-      view.appendChild(secLabel);
+      const dishes = Array.isArray(guide.dishes) ? guide.dishes : [];
+      const secHead = document.createElement("div");
+      secHead.className = "spot-sec-head";
+      const secLabel = document.createElement("h2");
+      secLabel.className = isAr ? "spot-sec-title ar" : "spot-sec-title";
+      secLabel.textContent = ex.menuHeading;
+      const secCount = document.createElement("span");
+      secCount.className = isAr ? "spot-sec-count ar" : "spot-sec-count";
+      secCount.textContent = ex.dishCount(dishes.length);
+      secHead.appendChild(secLabel);
+      secHead.appendChild(secCount);
+      view.appendChild(secHead);
 
       const list = document.createElement("section");
       list.className = "place-menu-list";
 
-      (guide.dishes || []).forEach((dish, idx) => {
+      dishes.forEach((dish, idx) => {
         const row = document.createElement("article");
         row.className = "place-dish-item";
-
-        const info = document.createElement("div");
-        info.className = "place-dish-info";
+        row.dataset.dishIdx = String(idx);
 
         const head = document.createElement("div");
         head.className = "place-dish-head";
         const nameEl = document.createElement("h3");
         nameEl.className = "place-dish-name";
-        nameEl.dir = "ltr";
-        nameEl.lang = "ko";
-        nameEl.textContent = dish.menu_name;
+        const nameBdi = document.createElement("bdi");
+        nameBdi.dir = "ltr";
+        nameBdi.lang = "ko";
+        nameBdi.textContent = dish.menu_name;
+        nameEl.appendChild(nameBdi);
         const pill = document.createElement("span");
         pill.className = `badge ${dish.traffic_light}`;
         pill.textContent = c.status[dish.traffic_light] || dish.traffic_light;
         head.appendChild(nameEl);
         head.appendChild(pill);
-        info.appendChild(head);
+        row.appendChild(head);
 
-        if (dish.standard_ko && dish.standard_ko !== dish.menu_name) {
-          const subEl = document.createElement("p");
-          subEl.className = "place-dish-sub";
-          subEl.dir = "ltr";
-          subEl.lang = "ko";
-          subEl.textContent = dish.standard_ko;
-          info.appendChild(subEl);
-        }
-
-        if (dish.food_intro) {
+        const summText = (dish.localized_summary || "").trim();
+        const introRaw = (dish.food_intro || "").trim();
+        if (state.targetLang !== "ko" && introRaw && introRaw !== summText) {
           const introEl = document.createElement("p");
           introEl.className = isAr ? "place-dish-intro ar" : "place-dish-intro";
-          introEl.textContent = dish.food_intro;
-          info.appendChild(introEl);
+          introEl.textContent = extractFirstSentence(introRaw);
+          row.appendChild(introEl);
         }
 
-        if (dish.localized_summary) {
+        if (summText) {
           const noteEl = document.createElement("p");
           noteEl.className = isAr ? "place-dish-note ar" : "place-dish-note";
-          noteEl.textContent = dish.localized_summary;
-          info.appendChild(noteEl);
+          noteEl.textContent = summText;
+          row.appendChild(noteEl);
         }
+
+        const dishQuestions =
+          Array.isArray(dish.questions) && dish.questions.length
+            ? dish.questions
+            : Array.isArray(dish.suggested_questions) && dish.suggested_questions.length
+              ? dish.suggested_questions
+              : [];
 
         const footer = document.createElement("div");
         footer.className = "place-dish-footer";
@@ -4066,7 +4484,7 @@
           priceEl.textContent = dish.price;
           footer.appendChild(priceEl);
         }
-        if (Array.isArray(dish.questions) && dish.questions.length) {
+        if (dishQuestions.length) {
           const askBtn = document.createElement("button");
           askBtn.type = "button";
           askBtn.className = isAr ? "place-ask-btn ar" : "place-ask-btn";
@@ -4074,37 +4492,21 @@
           askBtn.addEventListener("click", () => {
             state.exploreVendorDishIdx = idx;
             openMerchantModal(
-              dish.questions[0],
+              dishQuestions[0],
               `${dish.menu_name} 확인 (사장님 3초 터치)`,
               "explore_vendor"
             );
           });
           footer.appendChild(askBtn);
         }
-        info.appendChild(footer);
+        if (footer.children.length) row.appendChild(footer);
 
         const verified = state.exploreVendorResultByIdx[idx];
         if (verified) {
           const resBox = document.createElement("div");
           resBox.className = `place-dish-result ${verified.updated_traffic_light}${isAr ? " ar" : ""}`;
           resBox.textContent = verified.tourist_reply;
-          info.appendChild(resBox);
-        }
-
-        row.appendChild(info);
-
-        if (dish.image_url) {
-          const thumb = document.createElement("div");
-          thumb.className = "place-dish-thumb";
-          const img = document.createElement("img");
-          img.src = dish.image_url;
-          img.alt = dish.menu_name;
-          img.width = 88;
-          img.height = 88;
-          img.loading = "lazy";
-          img.decoding = "async";
-          thumb.appendChild(img);
-          row.appendChild(thumb);
+          row.appendChild(resBox);
         }
 
         list.appendChild(row);
@@ -4123,42 +4525,68 @@
     function renderExploreView() {
       const view = $("exploreView");
       const c = ui();
+      const ex = exploreCopy();
       const isAr = state.targetLang.startsWith("ar_");
       const spots = state.extResult ? state.extResult.explore : [];
       view.innerHTML = `
         <section class="section-head">
           <h1 class="${isAr ? "ar" : ""}">${c.exploreTitle}</h1>
         </section>
-        <div class="ext-stack" id="exploreStack"></div>
       `;
-      const stack = view.querySelector("#exploreStack");
+      if (state.extLoading && !spots.length) {
+        const loading = document.createElement("div");
+        loading.className = isAr ? "empty-state ar" : "empty-state";
+        loading.textContent = ex.loadingSpots;
+        view.appendChild(loading);
+        return;
+      }
+      if (state.extError && !spots.length) {
+        renderExploreErrorState(view, ex.loadErrorSpots, ex.retryBtn, () => loadExtensions(), isAr);
+        return;
+      }
+      const stack = document.createElement("div");
+      stack.className = "explore-spot-list";
+      stack.id = "exploreStack";
+      view.appendChild(stack);
       spots.forEach((sp) => {
-        const card = document.createElement("article");
-        card.className = "ext-sheet";
+        const { main, sub } = splitSpotTitle(sp.title);
+        const vendorCount = getSpotVendors(sp).length;
 
-        const titleEl = document.createElement("h2");
-        if (isAr) titleEl.className = "ar";
-        titleEl.textContent = sp.title;
-        card.appendChild(titleEl);
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "explore-spot-row";
+        row.dataset.spotId = sp.id;
 
-        const oneLiner = document.createElement("p");
-        oneLiner.className = isAr ? "explore-oneliner ar" : "explore-oneliner";
-        oneLiner.textContent = extractFirstSentence(sp.story);
-        card.appendChild(oneLiner);
+        const copy = document.createElement("span");
+        copy.className = "explore-spot-copy";
 
-        const vendorCount =
-          Array.isArray(sp.curated_vendors) && sp.curated_vendors.length
-            ? sp.curated_vendors.length
-            : (Array.isArray(sp.recommended_vendors) ? sp.recommended_vendors.length : 0);
-        const openBtn = document.createElement("button");
-        openBtn.type = "button";
-        openBtn.className = isAr ? "explore-open-btn ar" : "explore-open-btn";
-        openBtn.dataset.spotId = sp.id;
-        openBtn.textContent = vendorCount ? hubCopy().placesCount(vendorCount) : c.exploreOpenBtn;
-        openBtn.addEventListener("click", () => openExploreModal(sp));
-        card.appendChild(openBtn);
+        const nameEl = document.createElement("span");
+        nameEl.className = isAr ? "explore-spot-name ar" : "explore-spot-name";
+        nameEl.textContent = main;
+        copy.appendChild(nameEl);
 
-        stack.appendChild(card);
+        const subText = sub || extractFirstSentence(sp.story);
+        if (subText) {
+          const subEl = document.createElement("span");
+          subEl.className = isAr ? "explore-spot-sub ar" : "explore-spot-sub";
+          subEl.textContent = subText;
+          copy.appendChild(subEl);
+        }
+        row.appendChild(copy);
+
+        const trail = document.createElement("span");
+        trail.className = "explore-spot-trail";
+        if (vendorCount) {
+          const pill = document.createElement("span");
+          pill.className = isAr ? "explore-count-pill ar" : "explore-count-pill";
+          pill.textContent = ex.placeCount(vendorCount);
+          trail.appendChild(pill);
+        }
+        trail.insertAdjacentHTML("beforeend", EXPLORE_ICONS.chevRight);
+        row.appendChild(trail);
+
+        row.addEventListener("click", () => openExploreSpotPage(sp.id));
+        stack.appendChild(row);
       });
     }
 
@@ -4187,53 +4615,72 @@
 
     async function sendMerchantReply(replyText, closeModal = false) {
       if (!replyText.trim()) return;
-      let modelTranslation = null;
-      let translationSource = null;
-      if (state.onDeviceStatus === "ready") {
-        state.voiceNote = "Qwen3-0.6B 온디바이스 해독 중...";
-        render();
-        try {
-          const decoded = await onDeviceEngine.translate(replyText);
-          if (decoded) {
-            modelTranslation = decoded;
-            translationSource = "browser_qwen3_0.6b";
+      const modalBtns = closeModal ? Array.from($("modalTouchStack").querySelectorAll("button")) : [];
+      modalBtns.forEach((b) => { b.disabled = true; });
+      try {
+        let modelTranslation = null;
+        let translationSource = null;
+        if (state.onDeviceStatus === "ready") {
+          state.voiceNote = "Qwen3-0.6B 온디바이스 해독 중...";
+          render();
+          try {
+            const decoded = await onDeviceEngine.translate(replyText);
+            if (decoded) {
+              modelTranslation = decoded;
+              translationSource = "browser_qwen3_0.6b";
+            }
+          } catch (_err) {
+            modelTranslation = null;
           }
-        } catch (_err) {
-          modelTranslation = null;
+          state.voiceNote = "";
         }
-        state.voiceNote = "";
-      }
-      const res = await fetch("/api/dialogue", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          speaker: "merchant",
-          text: replyText,
-          target_lang: apiLang(),
-          model_translation: modelTranslation,
-          translation_source: translationSource,
-        }),
-      });
-      const data = await res.json();
-      if (state.modalContext === "explore_vendor" && state.exploreVendorGuide) {
-        const idx = state.exploreVendorDishIdx;
-        state.exploreVendorResultByIdx[idx] = data;
-        if (state.exploreVendorGuide.dishes && state.exploreVendorGuide.dishes[idx]) {
-          state.exploreVendorGuide.dishes[idx].traffic_light = data.updated_traffic_light;
+        const res = await fetch("/api/dialogue", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            speaker: "merchant",
+            text: replyText,
+            target_lang: apiLang(),
+            model_translation: modelTranslation,
+            translation_source: translationSource,
+          }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const isExploreVendor =
+          state.mode === "explore" &&
+          state.exploreSubView === "vendor" &&
+          state.modalContext === "explore_vendor" &&
+          Boolean(state.exploreVendorGuide);
+        if (isExploreVendor) {
+          const idx = state.exploreVendorDishIdx;
+          state.exploreVendorResultByIdx[idx] = data;
+          if (state.exploreVendorGuide.dishes && state.exploreVendorGuide.dishes[idx]) {
+            state.exploreVendorGuide.dishes[idx].traffic_light = data.updated_traffic_light;
+          }
+        } else if (state.modalContext === "quick" && state.mode !== "eat") {
+          state.quickResult = data;
+        } else if (state.scanResult && state.scanResult.items[state.selectedIndex]) {
+          state.merchantResultByIdx[state.selectedIndex] = data;
+          state.scanResult.items[state.selectedIndex].traffic_light = data.updated_traffic_light;
         }
-      } else if (state.modalContext === "quick" && state.mode !== "eat") {
-        state.quickResult = data;
-      } else if (state.scanResult && state.scanResult.items[state.selectedIndex]) {
-        state.merchantResultByIdx[state.selectedIndex] = data;
-        state.scanResult.items[state.selectedIndex].traffic_light = data.updated_traffic_light;
-      }
-      if (closeModal) $("merchantModal").close();
-      render();
-      const scrollTarget =
-        (state.mode === "quick" && $("quickResultSlot")) ||
-        $("resultBannerSlot");
-      if (scrollTarget && scrollTarget.firstElementChild) {
-        scrollTarget.firstElementChild.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (closeModal) $("merchantModal").close();
+        render();
+        const scrollTarget = isExploreVendor
+          ? $("exploreVendorView").querySelector(
+              `[data-dish-idx="${state.exploreVendorDishIdx}"] .place-dish-result`
+            )
+          : (state.mode === "quick" && $("quickResultSlot")?.firstElementChild) ||
+            $("resultBannerSlot")?.firstElementChild;
+        if (scrollTarget) {
+          scrollTarget.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      } catch (_err) {
+        if (closeModal) {
+          $("merchantModalShop").textContent = "응답 처리 중 오류가 발생했습니다. 다시 시도해 주세요.";
+        }
+      } finally {
+        modalBtns.forEach((b) => { b.disabled = false; });
       }
     }
 
@@ -4605,23 +5052,22 @@
       if (e.target === recentModal) recentModal.close();
     });
 
-    const exploreModal = $("exploreModal");
-    $("closeExploreModal").addEventListener("click", () => exploreModal.close());
-    exploreModal.addEventListener("click", (e) => {
-      if (e.target === exploreModal) exploreModal.close();
-    });
-
     function closeAllModals() {
       stopActiveVoice();
-      ["merchantModal", "exploreModal", "recentModal", "scanModal"].forEach((id) => {
+      ["merchantModal", "recentModal", "scanModal"].forEach((id) => {
         const el = $(id);
         if (el && el.open) el.close();
       });
     }
 
+    $("merchantModal").addEventListener("close", () => {
+      state.modalContext = "dish";
+    });
+
     document.querySelectorAll("[data-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
         closeAllModals();
+        state.modalContext = "dish";
         state.mode = btn.dataset.mode;
         state.voiceNote = "";
         if (state.mode === "eat") state.view = "board";

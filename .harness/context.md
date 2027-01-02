@@ -26,4 +26,5 @@
 
 ## 추후 해야 할 것 (우선순위 순)
 - 2027-01-01 완료: 동문시장·서귀포 매일올레시장 Aside 실사 반영(실점포 9곳·땅콩만두 `red`), 첫 화면 액션 허브, 지옥 QA(XSS·모달 잔류·`"빼고는 못"` `red` 차단), 성능(SW v2·gzip -79.7%), 브라우저 ONNX 재방문 자동 로드 반영.
+- 2027-01-02 완료: '둘러보기' 3단계 정보 구조 개편 + PAG 편파 분리 QA(Steelman/Red-Team) 결함 수정(Eat 답변 가로채기, `sunok`/`olle_galchi` 질문 버튼 누락, 로딩/오류/레이스 가드, `vendor.pitch` 원문 유지, RTL `<bdi>`·아이콘 미러링, `isSafeHttpUrl`), `verify.sh` 32/32·E2E·시각 검수 통과.
 - 참고: HF Docker Space(`cpu-basic`)는 `402 Payment Required`(PRO 필요)로 `$0` 규칙상 미배포 — 무료 브라우저 ONNX(`wxxtae/jejuhufs-qwen3-0.6b-onnx`) + OpenGateway 조합으로 라이브 운영.
