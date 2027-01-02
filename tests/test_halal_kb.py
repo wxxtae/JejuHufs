@@ -231,7 +231,7 @@ class TestHalalGuardrail(unittest.TestCase):
         for lang in ("ar_gulf", "ar_egypt", "ar_levant", "id", "ms", "en", "ko"):
             ext = get_rafiq_extensions(lang)
             self.assertEqual(len(ext["shopping"]), 4)
-            self.assertEqual(len(ext["explore"]), 4)
+            self.assertEqual(len(ext["explore"]), 6)
             self.assertTrue(ext["halal_claim_blocked"])
             for s in ext["shopping"]:
                 self.assertNotIn("حلال", s["summary"])
@@ -244,7 +244,7 @@ class TestHalalGuardrail(unittest.TestCase):
 
         for lang in ("ar_msa", "ar_gulf", "ar_egypt", "ar_levant", "id", "ms", "en", "ko"):
             ext = get_rafiq_extensions(lang)
-            self.assertEqual(len(ext["explore"]), 4)
+            self.assertEqual(len(ext["explore"]), 6)
             for sp in ext["explore"]:
                 heritage = sp.get("heritage")
                 self.assertIsNotNone(heritage, f"{sp['id']} missing heritage in {lang}")
@@ -324,7 +324,7 @@ class TestHalalGuardrail(unittest.TestCase):
         ext = get_rafiq_extensions("ar_msa")
         self.assertEqual(ext["target_lang"]["code"], "ar_msa")
         self.assertEqual(len(ext["shopping"]), 4)
-        self.assertEqual(len(ext["explore"]), 4)
+        self.assertEqual(len(ext["explore"]), 6)
         for s in ext["shopping"]:
             self.assertNotIn("حلال", s["summary"])
         for sp in ext["explore"]:
@@ -412,6 +412,13 @@ class TestHalalGuardrail(unittest.TestCase):
             "wardah",
             "bagdad",
             "uribong",
+            "mt_everest",
+            "badajanchi",
+            "badapunggyeong",
+            "indian_kitchen",
+            "rajmahal",
+            "yatri",
+            "lamb_jeju",
         }
         expected_active_explore_ids = expected_ids - {"dongmun_snack"}
         self.assertEqual(set(CURATED_EXPLORE_VENDORS.keys()), expected_ids)

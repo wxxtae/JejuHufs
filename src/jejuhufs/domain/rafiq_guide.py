@@ -496,6 +496,8 @@ CULTURE_SPOTS: tuple[dict[str, Any], ...] = (
         },
         "curated_vendor_ids": (
             "asalam",
+            "mt_everest",
+            "badajanchi",
             "dongmun_jerahon",
             "dongmun_bingtteok",
             "dongmun_woori",
@@ -699,6 +701,7 @@ CULTURE_SPOTS: tuple[dict[str, Any], ...] = (
             },
         ),
         "curated_vendor_ids": (
+            "yatri",
             "olle_halmeoni",
             "olle_guksu",
             "olle_woojung",
@@ -784,7 +787,7 @@ CULTURE_SPOTS: tuple[dict[str, Any], ...] = (
                 },
             },
         ),
-        "curated_vendor_ids": ("sunok", "olle_galchi"),
+        "curated_vendor_ids": ("sunok", "badapunggyeong", "olle_galchi"),
         "heritage": {
             "source_url": "https://www.jeju.go.kr/haenyeo",
             "localized": {
@@ -1120,6 +1123,390 @@ CULTURE_SPOTS: tuple[dict[str, Any], ...] = (
             },
         },
     },
+    {
+        "id": "aewol_coast",
+        "name_ko": "애월 한담해안 · 노을 해안도로",
+        "bridge_tag": "걸프·오만 해변 산책로처럼 즐기는 화산 해안 일몰",
+        "localized": {
+            "ar_msa": {
+                "title": "ساحل أيوول هاندام ← ممشى الغروب البركاني على البحر الفيروزي",
+                "story": "يُعدّ ساحل أيوول في غرب جيجو من أجمل ممرات المشي البحرية حيث تلتقي الصخور البركانية السوداء بالمياه الفيروزية الصافية. بعد جولة الغروب، استكشف المطاعم الصديقة للمسلمين والمأكولات البحرية القريبة.",
+                "tip": "أجمل وقت قبل الغروب بساعة · راجع خيارات المطاعم أدناه وتأكد من خلوّ المرق من الكحول.",
+            },
+            "ar_gulf": {
+                "title": "ساحل أيوول هاندام ← ممشى غروب بحري يشبه كورنيش الخليج",
+                "story": "في غرب جيجو، يجمع ممشى هاندام بين الصخور البركانية السوداء والمياه الفيروزية والهدوء وقت الغروب. بعدها جرّب المطاعم الهندية والبحرية القريبة المفحوصة أدناه.",
+                "tip": "أفضل وقت قبل المغرب بساعة · افحص الصلصة والمكونات ببطاقة المطبخ السريعة.",
+            },
+            "ar_egypt": {
+                "title": "ساحل أيوول هاندام ← كورنيش غروب بركاني بمياه فيروزية",
+                "story": "من أحلى أماكن الغروب في غرب جيجو بين الصخور البركانية والمياه الصافية. بعد التمشية، تقدر تجرب المطاعم القريبة تحت وتفحص الأكل في ٣ ثواني.",
+                "tip": "أحلى وقت قبل الغروب بساعة · اتأكد من البهارات والصلصة قبل الطلب.",
+            },
+            "ar_levant": {
+                "title": "ساحل أيوول هاندام ← ممشى غروب بحري غرب جيجو",
+                "story": "ممشى ساحلي هادي غرب جيجو بتلتقي فيه الصخور البركانية بالمي الفيروزية وقت الغروب. وبعد المشي، جرّب المطاعم الهندية والبحرية القريبة تحت.",
+                "tip": "الوقت الأنسب قبل الغروب بساعة · افحص المكونات بسرعة قبل الطلب.",
+            },
+            "id": {
+                "title": "Pantai Handam Aewol — Jalur Sunset Pesisir Vulkanik Jeju",
+                "story": "Berada di pesisir barat Jeju, Jalur Pesisir Handam memadukan batu basal hitam, air laut toska jernih, dan pemandangan matahari terbenam. Lanjutkan makan di restoran ramah Muslim & seafood pilihan di bawah.",
+                "tip": "Waktu terbaik 1 jam sebelum sunset · Cek menu restoran Aewol & pesisir di bawah.",
+            },
+            "ms": {
+                "title": "Pantai Handam Aewol — Laluan Matahari Terbenam Pesisir Gunung Berapi",
+                "story": "Di pantai barat Jeju, Laluan Handam menggabungkan batuan basalt hitam, laut biru jernih dan panorama matahari terbenam. Teruskan menjamu selera di restoran mesra Muslim & makanan laut di bawah.",
+                "tip": "Masa terbaik 1 jam sebelum senja · Semak restoran Aewol & pesisir di bawah.",
+            },
+            "en": {
+                "title": "Aewol Handam Coast — Volcanic Turquoise Sunset Walk",
+                "story": "On Jeju's western shore, the Handam Coastal Trail traces black basalt cliffs beside crystal turquoise water and sunset cafés. Pair your walk with the Muslim-owned & coastal seafood kitchens below.",
+                "tip": "Best 1 hour before sunset · Check seasoning & grill separation in 3 seconds.",
+            },
+            "ko": {
+                "title": "애월 한담해안 — 에메랄드 바다와 현무암이 어우러진 노을 산책길",
+                "story": "제주 서쪽 대표 해안 산책로로 투명한 에메랄드 바다와 검은 용암 바위, 탁 트인 서해 일몰이 어우러집니다. 산책 후 애월·해안도로 무슬림 친화 식당과 해산물 맛집을 바로 확인해 보세요.",
+                "tip": "일몰 1시간 전 방문 추천 · 해안도로 이동 동선에 맞춰 아래 점포의 메뉴를 미리 확인해 보세요.",
+            },
+        },
+        "recommended_vendors": (
+            {
+                "board_id": "sunok",
+                "shop_name": "순옥이네명가 (도두동)",
+                "area": "제주시 도두 해안",
+                "localized": {
+                    "ar_msa": {"tag": "طريق الساحل", "pitch": "خيارات بحرية طازجة على طريق الساحل بين المطار وأيوول."},
+                    "ar_gulf": {"tag": "طريق الساحل", "pitch": "أكل بحري طازج على طريق الساحل بين المطار وأيوول."},
+                    "ar_egypt": {"tag": "طريق الساحل", "pitch": "أكل بحري طازج على طريق الساحل بين المطار وأيوول."},
+                    "ar_levant": {"tag": "طريق الساحل", "pitch": "مأكولات بحرية طازجة على طريق الساحل نحو أيوول."},
+                    "id": {"tag": "Jalur Pesisir", "pitch": "Seafood segar di jalur pesisir antara Bandara Jeju dan Aewol."},
+                    "ms": {"tag": "Laluan Pesisir", "pitch": "Makanan laut segar di laluan pesisir antara lapangan terbang dan Aewol."},
+                    "en": {"tag": "Coastal Route", "pitch": "Fresh coastal seafood along the scenic drive between Jeju Airport and Aewol."},
+                    "ko": {"tag": "해안도로 동선", "pitch": "공항에서 애월로 향하는 해안도로에서 만나는 제주 해산물 메뉴를 확인해 보세요."},
+                },
+            },
+        ),
+        "curated_vendor_ids": ("indian_kitchen", "badapunggyeong"),
+        "heritage": {
+            "source_url": "https://www.visitjeju.net",
+            "localized": {
+                "ko": {
+                    "source_label": "출처: VisitJeju · 제주관광공사",
+                    "highlights": (
+                        {
+                            "label": "구불구불 이어지는 1.2km 용암 해안길",
+                            "text": "애월항에서 곽지과물해변까지 이어지는 약 1.2km 해안 산책로로, 굽이치는 검은 현무암 바위와 투명한 바다 빛깔 덕분에 제주시 숨은 비경으로 꼽힙니다.",
+                        },
+                        {
+                            "label": "투명 카약과 서해 노을 명소",
+                            "text": "잔잔한 만 지형 덕분에 낮에는 투명 카약 체험이 활발하고, 해 질 녘에는 수평선 너머로 붉게 물드는 서부 해안 일몰을 감상할 수 있습니다.",
+                        },
+                        {
+                            "label": "공항~애월 해안도로 여행 동선",
+                            "text": "제주국제공항에서 서해안로를 따라 차로 약 30~40분 거리라 서부 여행 첫 일정이나 마지막 날 코스로 무슬림 친화 식당과 함께 묶기 좋습니다.",
+                        },
+                    ),
+                },
+                "en": {
+                    "source_label": "Source: VisitJeju · Jeju Tourism Organization",
+                    "highlights": (
+                        {
+                            "label": "1.2 km Winding Basalt Coast Trail",
+                            "text": "Stretching ~1.2 km from Aewol Port to Gwakji Beach, this curved lava-rock promenade hugs clear turquoise shallows and ranks among Jeju City's signature coastal vistas.",
+                        },
+                        {
+                            "label": "Clear Kayaks & Western Sunset",
+                            "text": "Sheltered coves make daytime transparent kayaking popular, while dusk turns the open western horizon into one of Jeju's top sunset viewpoints.",
+                        },
+                        {
+                            "label": "Easy Airport-to-West Route",
+                            "text": "Located 30–40 minutes west of Jeju Airport along the coastal road, pairing naturally with Aewol's Indian Kitchen and Dodu's coastal seafood stops.",
+                        },
+                    ),
+                },
+                "ar": {
+                    "source_label": "المصدر: VisitJeju · هيئة سياحة جيجو",
+                    "highlights": (
+                        {
+                            "label": "ممشى البازلت الساحلي (١.٢ كم)",
+                            "text": "يمتد نحو ١.٢ كم من ميناء أيوول إلى شاطئ غواكجي فوق صخور الحمم السوداء بمحاذاة المياه الفيروزية الصافية، ويُعد من أبرز المناظر الساحلية في جيجو.",
+                        },
+                        {
+                            "label": "الكاياك الشفاف وغروب الساحل الغربي",
+                            "text": "تسمح الخلجان الهادئة بتجربة الكاياك الشفاف نهاراً، بينما يتحول الأفق الغربي عند الغروب إلى أحد أجمل مشاهد المساء في الجزيرة.",
+                        },
+                        {
+                            "label": "مسار مريح من المطار إلى الغرب",
+                            "text": "يبعد نحو ٣٠–٤٠ دقيقة بالسيارة عن مطار جيجو عبر الطريق الساحلي، مما يسهل دمجه مع مطاعم أيوول الصديقة للمسلمين.",
+                        },
+                    ),
+                },
+                "id": {
+                    "source_label": "Sumber: VisitJeju · Organisasi Pariwisata Jeju",
+                    "highlights": (
+                        {
+                            "label": "Jalur Pesisir Basal 1,2 km",
+                            "text": "Membentang ~1,2 km dari Pelabuhan Aewol ke Pantai Gwakji di tepi tebing batu lava hitam dan air laut toska jernih.",
+                        },
+                        {
+                            "label": "Kayak Transparan & Sunset Barat",
+                            "text": "Teluk tenang cocok untuk kayak transparan di siang hari, sementara senja menghadirkan panorama matahari terbenam khas pesisir barat Jeju.",
+                        },
+                        {
+                            "label": "Rute Praktis Bandara ke Barat",
+                            "text": "Sekitar 30–40 menit berkendara dari Bandara Jeju lewat jalur pesisir, mudah dipadukan dengan restoran ramah Muslim di Aewol.",
+                        },
+                    ),
+                },
+                "ms": {
+                    "source_label": "Sumber: VisitJeju · Pertubuhan Pelancongan Jeju",
+                    "highlights": (
+                        {
+                            "label": "Laluan Pesisir Basalt 1.2 km",
+                            "text": "Merentang ~1.2 km dari Pelabuhan Aewol ke Pantai Gwakji menyusuri batuan lava hitam dan laut biru kehijauan yang jernih.",
+                        },
+                        {
+                            "label": "Kayak Lutsinar & Matahari Terbenam",
+                            "text": "Teluk tenang popular untuk kayak lutsinar pada waktu siang dan pemandangan senja di ufuk barat pada petang hari.",
+                        },
+                        {
+                            "label": "Laluan Mudah Lapangan Terbang ke Barat",
+                            "text": "Kira-kira 30–40 minit memandu dari Lapangan Terbang Jeju melalui jalan pesisir, sesuai digabung bersama restoran mesra Muslim di Aewol.",
+                        },
+                    ),
+                },
+            },
+        },
+        "market_details": {
+            "ko": {
+                "address": "제주특별자치도 제주시 애월읍 애월로1길 26-4 일대 (한담해안산책로)",
+                "hours": "상시 개방 (연중무휴 · 일몰 1시간 전 방문 권장)",
+                "parking_transit": "한담 공영주차장·곽지해변 주차장 이용 · 제주시외버스터미널 202번 → 한담동 정류소 하차",
+                "zones": "애월항 입구 → 한담해안산책로(1.2km) → 투명 카약 선착장 → 곽지해수욕장",
+                "muslim_note": "애월 카페거리 베이커리는 젤라틴·버터·주류 향료 여부를 확인하세요. 아래 WhereHalal 검증 식당(인디언 키친·바다풍경)을 우선 추천합니다.",
+            },
+            "en": {
+                "address": "26-4 Aewol-ro 1-gil, Aewol-eup, Jeju-si (Handam Coastal Trail)",
+                "hours": "Open 24/7 year-round (sunset viewing recommended 1 hr prior)",
+                "parking_transit": "Handam & Gwakji public lots · Bus 202 from Jeju Bus Terminal → Handam-dong stop",
+                "zones": "Aewol Port → 1.2 km Handam Coastal Walk → Clear kayak dock → Gwakji Beach",
+                "muslim_note": "At café bakeries check for gelatin or alcohol flavorings; use the WhereHalal-listed Indian Kitchen & Badapunggyeong below.",
+            },
+            "ar": {
+                "address": "26-4 Aewol-ro 1-gil، أيوول-أوب، مدينة جيجو (ممشى هاندام)",
+                "hours": "مفتوح طوال اليوم يومياً (يُفضل قبل الغروب بساعة)",
+                "parking_transit": "مواقف هاندام وغواكجي العامة · حافلة 202 من محطة جيجو إلى محطة Handam-dong",
+                "zones": "ميناء أيوول ← ممشى هاندام (١.٢ كم) ← رصيف الكاياك ← شاطئ غواكجي",
+                "muslim_note": "في مقاهي المخبوزات تحقّق من الجيلاتين ونكهات الكحول؛ واستعن بالمطاعم المفحوصة أدناه.",
+            },
+            "id": {
+                "address": "26-4 Aewol-ro 1-gil, Aewol-eup, Kota Jeju (Jalur Pesisir Handam)",
+                "hours": "Buka 24 jam setiap hari (disarankan 1 jam sebelum sunset)",
+                "parking_transit": "Parkir umum Handam & Gwakji · Bus 202 dari Terminal Jeju → halte Handam-dong",
+                "zones": "Pelabuhan Aewol → Jalur Handam 1,2 km → Dermaga kayak → Pantai Gwakji",
+                "muslim_note": "Di kafe roti cek gelatin atau perisa alkohol; prioritaskan Indian Kitchen & Badapunggyeong di bawah.",
+            },
+            "ms": {
+                "address": "26-4 Aewol-ro 1-gil, Aewol-eup, Bandar Jeju (Laluan Pesisir Handam)",
+                "hours": "Dibuka 24 jam setiap hari (disyorkan 1 jam sebelum senja)",
+                "parking_transit": "Parkir awam Handam & Gwakji · Bas 202 dari Terminal Jeju → hentian Handam-dong",
+                "zones": "Pelabuhan Aewol → Laluan Handam 1.2 km → Jeti kayak → Pantai Gwakji",
+                "muslim_note": "Di kafe pastri semak gelatin atau perisa alkohol; pilih Indian Kitchen & Badapunggyeong di bawah.",
+            },
+        },
+    },
+    {
+        "id": "yongduam_sinjeju",
+        "name_ko": "용두암 · 연동 신제주 도심",
+        "bridge_tag": "공항 10분 화산 관문과 신제주 무슬림 친화 식도락",
+        "localized": {
+            "ar_msa": {
+                "title": "صخرة رأس التنين (يونغدوام) ووسط شين-جيجو ← بوابة الجزيرة قرب المطار",
+                "story": "صخرة بركانية شهيرة تشكّلت من الحمم والرياح على بُعد ١٠ دقائق من مطار جيجو، وتجاور حي يوندونغ العصري الذي يضم عدة مطاعم هندية وعربية وبحرية مناسبة لأول أو آخر يوم في الرحلة.",
+                "tip": "مناسبة جداً قبل المغادرة أو بعد الوصول مباشرة · اختر من المطاعم القريبة من المطار أدناه.",
+            },
+            "ar_gulf": {
+                "title": "صخرة يونغدوام ووسط شين-جيجو ← أول محطة قرب المطار",
+                "story": "صخرة بركانية مشهورة على البحر تبعد ١٠ دقائق بس من مطار جيجو، وبجنبها حي يوندونغ اللي فيه مطاعم هندية ولحم ضأن وأكل بحري ممتازة لأول أو آخر يوم.",
+                "tip": "ممتازة بعد الوصول أو قبل المطار · شوف المطاعم القريبة أدناه.",
+            },
+            "ar_egypt": {
+                "title": "صخرة يونجدوام ووسط شين-جيجو ← أول محطة جنب المطار",
+                "story": "صخرة بركانية مشهورة على البحر على بُعد ١٠ دقايق من مطار جيجو، وجنبها منطقة يوندونج اللي فيها مطاعم هندي ولحمة ضاني وسمك لأول أو آخر يوم في السفر.",
+                "tip": "مثالية أول يوم أو قبل المطار · اختار من المطاعم القريبة تحت.",
+            },
+            "ar_levant": {
+                "title": "صخرة يونغدوام ووسط شين-جيجو ← بوابة جيجو قرب المطار",
+                "story": "صخرة بركانية شهيرة على الساحل على بُعد ١٠ دقائق من المطار، وقريبة من حي يوندونغ اللي بيضم مطاعم هندية ولحم ضأن ومأكولات بحرية.",
+                "tip": "مناسبة جداً عند الوصول أو قبل السفر · تفحص المطاعم القريبة تحت.",
+            },
+            "id": {
+                "title": "Batu Yongduam & Pusat Sinjeju — Gerbang Vulkanik 10 Menit dari Bandara",
+                "story": "Formasi batu lava ikonik berbentuk kepala naga hanya 10 menit dari Bandara Jeju, berdekatan dengan kawasan Yeon-dong yang memiliki restoran India, daging domba, dan seafood ramah Muslim.",
+                "tip": "Ideal untuk hari kedatangan atau sebelum terbang pulang · Cek restoran terdekat di bawah.",
+            },
+            "ms": {
+                "title": "Batu Yongduam & Pusat Sinjeju — Gerbang Gunung Berapi 10 Minit dari Lapangan Terbang",
+                "story": "Formasi batu lava ikonik berbentuk kepala naga hanya 10 minit dari Lapangan Terbang Jeju, berhampiran kawasan Yeon-dong dengan restoran India, kambing dan makanan laut mesra Muslim.",
+                "tip": "Sesuai pada hari ketibaan atau sebelum berlepas · Semak restoran berhampiran di bawah.",
+            },
+            "en": {
+                "title": "Yongduam Rock & Sinjeju — Jeju's Volcanic Gateway Near the Airport",
+                "story": "Carved by lava and sea winds just 10 minutes from Jeju Airport, Yongduam pairs seamlessly with nearby Yeon-dong's Muslim-owned Indian, lamb, and coastal seafood dining on arrival or departure day.",
+                "tip": "Ideal first or last stop near Jeju Airport · Browse nearby vetted kitchens below.",
+            },
+            "ko": {
+                "title": "용두암 · 신제주 연동 — 공항 10분 화산 관문과 도심 다이닝",
+                "story": "용암과 파도가 빚은 높이 10m 용머리 바위 '용두암'과 공항 10분 거리의 연동·신제주 도심입니다. 여행 첫날이나 출국 전 가볍게 들러 검증된 인도·양고기·해산물 식당을 이용하기 좋습니다.",
+                "tip": "공항 이동 전후 코스 추천 · 아래 WhereHalal 교차 검증 점포의 메뉴와 성분을 미리 확인해 보세요.",
+            },
+        },
+        "recommended_vendors": (
+            {
+                "board_id": "black_pork",
+                "shop_name": "연동 흑돼지 구이집",
+                "area": "제주시 연동",
+                "localized": {
+                    "ar_msa": {"tag": "ملاحظة حي يوندونغ", "pitch": "في شوارع يوندونغ تكثر مطاعم الشواء — افحص القائمة أولاً واختر المطاعم المفحوصة أدناه."},
+                    "ar_gulf": {"tag": "تنبيه يوندونغ", "pitch": "حي يوندونغ فيه مطاعم شواء كثيرة — اختر المطاعم المفحوصة أدناه أو افحص القائمة أول."},
+                    "ar_egypt": {"tag": "تنبيه يوندونج", "pitch": "منطقة يوندونج فيها مطاعم شواء كتير — اختار المطاعم المفحوصة تحت أو افحص المنيو الأول."},
+                    "ar_levant": {"tag": "ملاحظة يوندونغ", "pitch": "بيوندونغ في مطاعم شواء كتير — اختار المطاعم المفحوصة تحت أو افحص القائمة أولاً."},
+                    "id": {"tag": "Catatan Yeon-dong", "pitch": "Kawasan Yeon-dong ramai restoran BBQ — pilih restoran terverifikasi di bawah atau pindai menunya dulu."},
+                    "ms": {"tag": "Nota Yeon-dong", "pitch": "Kawasan Yeon-dong banyak kedai BBQ — pilih restoran di bawah atau imbas menunya dahulu."},
+                    "en": {"tag": "Yeon-dong Tip", "pitch": "Yeon-dong is packed with BBQ spots — stick to the vetted kitchens below or scan menus first."},
+                    "ko": {"tag": "연동 방문 팁", "pitch": "연동은 흑돼지 구이집이 밀집한 상권입니다. 아래 검증 점포를 우선 이용하거나 동행 시 반찬을 확인하세요."},
+                },
+            },
+        ),
+        "curated_vendor_ids": ("rajmahal", "lamb_jeju", "badajanchi"),
+        "heritage": {
+            "source_url": "https://www.visitjeju.net",
+            "localized": {
+                "ko": {
+                    "source_label": "출처: VisitJeju · 제주관광공사",
+                    "highlights": (
+                        {
+                            "label": "화산 용암이 빚은 높이 10m 용머리 바위",
+                            "text": "약 200만 년 전 화산 활동으로 굳은 용암이 파도와 바람에 깎여 용이 바다 위로 솟구치는 형상을 이룬 제주시 대표 해안 명소입니다.",
+                        },
+                        {
+                            "label": "한라산 신령의 옥구슬 전설",
+                            "text": "용궁의 사자가 한라산 신령의 옥구슬을 훔쳐 승천하려다 화살을 맞고 바위로 굳었다는 전설이 전해지며, 인근 용연 구름다리와 함께 산책 코스로 이어집니다.",
+                        },
+                        {
+                            "label": "공항 10분 · 연동·탑동 식도락 거점",
+                            "text": "제주국제공항과 차로 10분 거리라 입도 직후나 출국 전 들르기 좋고, 인근 연동(라지마할)과 탑동 해안(바다잔치)으로 바로 이동할 수 있습니다.",
+                        },
+                    ),
+                },
+                "en": {
+                    "source_label": "Source: VisitJeju · Jeju Tourism Organization",
+                    "highlights": (
+                        {
+                            "label": "10m Lava Rock Sculpted by Sea Winds",
+                            "text": "Formed by volcanic eruptions roughly two million years ago and eroded by waves into a rising dragon head, Yongduam is Jeju City's classic coastal landmark.",
+                        },
+                        {
+                            "label": "Legend of Mt. Hallasan's Jade Orb",
+                            "text": "Local folklore tells of a dragon turned to stone while ascending with a sacred Hallasan jade orb; a short coastal walk connects it to the Yongyeon Suspension Bridge.",
+                        },
+                        {
+                            "label": "10 Minutes from Jeju Airport",
+                            "text": "Its proximity to the airport makes it effortless to combine with Yeon-dong's Rajmahal, Jeju's lamb dining, or Tapdong's coastal seafood before flights.",
+                        },
+                    ),
+                },
+                "ar": {
+                    "source_label": "المصدر: VisitJeju · هيئة سياحة جيجو",
+                    "highlights": (
+                        {
+                            "label": "صخرة بركانية بارتفاع ١٠ أمتار",
+                            "text": "تشكّلت من الحمم البركانية قبل نحو مليوني عام ونحتتها الأمواج والرياح على هيئة رأس تنين يرتفع فوق البحر كأشهر معالم ساحل مدينة جيجو.",
+                        },
+                        {
+                            "label": "أسطورة جوهرة جبل هالا وجسر يونغيون",
+                            "text": "ترتبط الصخرة بأسطورة شعبية قديمة عن تنين تحجّر عند الساحل، ويتصل بها ممشى ساحلي قصير يؤدي إلى جسر يونغيون المعلّق.",
+                        },
+                        {
+                            "label": "١٠ دقائق من المطار وقرب مطاعم يوندونغ",
+                            "text": "قربها من مطار جيجو يجعلها مثالية للجمع مع مطاعم حي يوندونغ وتابدونغ الصديقة للمسلمين عند الوصول أو المغادرة.",
+                        },
+                    ),
+                },
+                "id": {
+                    "source_label": "Sumber: VisitJeju · Organisasi Pariwisata Jeju",
+                    "highlights": (
+                        {
+                            "label": "Batu Lava 10m Pahatan Ombak",
+                            "text": "Terbentuk dari letusan gunung berapi sekitar dua juta tahun lalu lalu terkikis ombak menyerupai kepala naga di pesisir Kota Jeju.",
+                        },
+                        {
+                            "label": "Legenda Permata Hallasan & Jembatan Yongyeon",
+                            "text": "Cerita rakyat mengisahkan naga yang membatu saat naik ke langit; jalur pantai pendek menghubungkannya ke Jembatan Gantung Yongyeon.",
+                        },
+                        {
+                            "label": "10 Menit dari Bandara Jeju",
+                            "text": "Dekat dengan bandara sehingga praktis dipadukan dengan restoran ramah Muslim di Yeon-dong dan pesisir Tapdong.",
+                        },
+                    ),
+                },
+                "ms": {
+                    "source_label": "Sumber: VisitJeju · Pertubuhan Pelancongan Jeju",
+                    "highlights": (
+                        {
+                            "label": "Batu Lava 10m Ukiran Ombak",
+                            "text": "Terbentuk daripada letusan gunung berapi jutaan tahun lalu dan terhakis ombak menyerupai kepala naga di pesisir Bandar Jeju.",
+                        },
+                        {
+                            "label": "Legenda Permata Hallasan & Jambatan Yongyeon",
+                            "text": "Kisah rakyat mengaitkannya dengan naga yang bertukar menjadi batu; laluan pesisir pendek menghubungkannya ke Jambatan Gantung Yongyeon.",
+                        },
+                        {
+                            "label": "10 Minit dari Lapangan Terbang Jeju",
+                            "text": "Berhampiran lapangan terbang dan mudah digabungkan dengan restoran mesra Muslim di Yeon-dong serta pesisir Tapdong.",
+                        },
+                    ),
+                },
+            },
+        },
+        "market_details": {
+            "ko": {
+                "address": "제주특별자치도 제주시 용두암길 15 (용담2동) · 연동 신제주 상권 인근",
+                "hours": "상시 개방 (연중무휴 · 야간 조명 점등)",
+                "parking_transit": "용두암 공영주차장 이용 · 제주국제공항 차 10분 / 버스 315·316·444번",
+                "zones": "용두암 전망대 → 해안 산책로 → 용연 구름다리 → 탑동 해변공연장·연동 누웨마루거리",
+                "muslim_note": "연동 번화가는 흑돼지 구이집이 많아 메뉴판 스캔을 권장합니다. 아래 WhereHalal 등재 식당(라지마할·제주 양고기·바다잔치)을 활용해 보세요.",
+            },
+            "en": {
+                "address": "15 Yongduam-gil, Jeju-si (near Yeon-dong / Sinjeju)",
+                "hours": "Open 24/7 year-round (lit at night)",
+                "parking_transit": "Yongduam public lot · 10 min by car from Jeju Airport or Bus 315/316/444",
+                "zones": "Yongduam overlook → Coastal walk → Yongyeon Bridge → Tapdong & Yeon-dong Nuwemaru St",
+                "muslim_note": "Yeon-dong has many pork BBQ shops; use the WhereHalal-listed Rajmahal, Lamb Restaurant, or Badajanchi below.",
+            },
+            "ar": {
+                "address": "15 Yongduam-gil، مدينة جيجو (قرب حي يوندونغ)",
+                "hours": "مفتوح طوال اليوم يومياً (مع إضاءة ليلية)",
+                "parking_transit": "موقف يونغدوام العام · ١٠ دقائق بالسيارة من مطار جيجو أو حافلات 315/316/444",
+                "zones": "مطل يونغدوام ← الممشى الساحلي ← جسر يونغيون ← ساحة تابونغ وحي يوندونغ",
+                "muslim_note": "تكثُر مطاعم الشواء في يوندونغ؛ اختر المطاعم المدرجة في WhereHalal أدناه أو افحص القائمة أولاً.",
+            },
+            "id": {
+                "address": "15 Yongduam-gil, Kota Jeju (dekat Yeon-dong / Sinjeju)",
+                "hours": "Buka 24 jam setiap hari (berlampu pada malam hari)",
+                "parking_transit": "Parkir umum Yongduam · 10 menit dari Bandara Jeju atau Bus 315/316/444",
+                "zones": "Anjungan Yongduam → Jalur pantai → Jembatan Yongyeon → Tapdong & Yeon-dong",
+                "muslim_note": "Yeon-dong banyak kedai BBQ babi; prioritaskan Rajmahal, Lamb Restaurant, atau Badajanchi di bawah.",
+            },
+            "ms": {
+                "address": "15 Yongduam-gil, Bandar Jeju (berhampiran Yeon-dong / Sinjeju)",
+                "hours": "Dibuka 24 jam setiap hari (bercahaya waktu malam)",
+                "parking_transit": "Parkir awam Yongduam · 10 minit dari Lapangan Terbang Jeju atau Bas 315/316/444",
+                "zones": "Tinjauan Yongduam → Laluan pantai → Jambatan Yongyeon → Tapdong & Yeon-dong",
+                "muslim_note": "Yeon-dong mempunyai banyak kedai BBQ babi; pilih Rajmahal, Lamb Restaurant atau Badajanchi di bawah.",
+            },
+        },
+    },
 )
 
 
@@ -1229,34 +1616,35 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
         "vendor_id": "asalam",
         "board_id": None,
         "shop_name": "아살람 레스토랑 (Asalam)",
-        "area": "제주시 삼도동 (동문시장 인근)",
+        "area": "제주시 삼도2동 1-2 (동문시장 인근)",
+        "hours": "매일 12:00~22:00",
         "tier": "muslim_friendly",
         "prayer_room": True,
-        "reference_url": "https://www.visitjeju.net",
+        "reference_url": "https://www.wherehalal.com/outlets/jeju-asalam-restaurant",
         "localized": {
             "ko": {
                 "tag": "무슬림 친화 · 기도실 보유",
-                "reference_label": "출처: VisitJeju 무슬림 친화 식당 안내",
+                "reference_label": "출처: VisitJeju · WhereHalal(4.8/5) · HalalNavi 교차 확인",
                 "pitch": "동문시장 도보권의 예멘·중동 요리 전문점. 무슬림 친화 메뉴와 매장 내 소규모 기도 공간을 갖추고 있습니다.",
             },
             "en": {
                 "tag": "Muslim-Friendly · Prayer Space",
-                "reference_label": "Ref: VisitJeju Muslim Visitors Guide",
+                "reference_label": "Ref: VisitJeju · WhereHalal (4.8/5) · HalalNavi",
                 "pitch": "Yemeni & Middle Eastern kitchen within walking distance of Dongmun Market, with an in-house prayer corner.",
             },
             "ar": {
                 "tag": "مطعم صديق للمسلمين · مصلى متوفر",
-                "reference_label": "المرجع: دليل VisitJeju للزوار المسلمين",
+                "reference_label": "المرجع: VisitJeju · WhereHalal (4.8/5) · HalalNavi",
                 "pitch": "مطعم عربي ويمني قريب من سوق دونغمون، يقدّم أطباقاً شرق أوسطية مع مساحة مخصصة للصلاة.",
             },
             "id": {
                 "tag": "Ramah Muslim · Musala Tersedia",
-                "reference_label": "Ref: Panduan VisitJeju untuk Wisatawan Muslim",
+                "reference_label": "Ref: VisitJeju · WhereHalal (4.8/5) · HalalNavi",
                 "pitch": "Restoran masakan Yaman & Timur Tengah dekat Pasar Dongmun, dilengkapi ruang salat kecil.",
             },
             "ms": {
                 "tag": "Mesra Muslim · Ruang Solat",
-                "reference_label": "Rujukan: Panduan VisitJeju Pelawat Muslim",
+                "reference_label": "Rujukan: VisitJeju · WhereHalal (4.8/5) · HalalNavi",
                 "pitch": "Restoran masakan Yaman & Timur Tengah berhampiran Pasar Dongmun dengan ruang solat.",
             },
         },
@@ -2235,31 +2623,31 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
         "area": "제주시 원도심",
         "tier": "muslim_friendly",
         "prayer_room": True,
-        "reference_url": "https://www.visitjeju.net",
+        "reference_url": "https://www.halal-navi.com/explore?venue_type=restaurant&country=KR",
         "localized": {
             "ko": {
                 "tag": "무슬림 친화 · 2층 기도실",
-                "reference_label": "출처: VisitJeju 무슬림 친화 식당 안내",
+                "reference_label": "출처: VisitJeju · HalalNavi(제주 49곳) 교차 안내",
                 "pitch": "홈무스·팔라펠·예멘식 치킨 스튜 등 중동 가정식을 즐길 수 있으며 2층에 기도실이 마련되어 있습니다.",
             },
             "en": {
                 "tag": "Muslim-Friendly · 2F Prayer Room",
-                "reference_label": "Ref: VisitJeju Muslim Visitors Guide",
+                "reference_label": "Ref: VisitJeju · HalalNavi (Jeju-do 49 listings)",
                 "pitch": "Warm Yemeni & Arab home cooking — hummus, falafel, and spiced stews — with a dedicated 2nd-floor prayer room.",
             },
             "ar": {
                 "tag": "صديق للمسلمين · مصلى بالطابق الثاني",
-                "reference_label": "المرجع: دليل VisitJeju للزوار المسلمين",
+                "reference_label": "المرجع: VisitJeju · HalalNavi (جيجو)",
                 "pitch": "مأكولات يمنية وعربية أصيلة مثل الحمص والفلافل وعقدة الدجاج، مع مصلى في الطابق الثاني.",
             },
             "id": {
                 "tag": "Ramah Muslim · Musala Lantai 2",
-                "reference_label": "Ref: Panduan VisitJeju untuk Wisatawan Muslim",
+                "reference_label": "Ref: VisitJeju · HalalNavi (Jeju-do)",
                 "pitch": "Masakan rumahan Yaman & Arab seperti hummus, falafel, dan kari ayam, lengkap dengan musala di lantai 2.",
             },
             "ms": {
                 "tag": "Mesra Muslim · Surau Tingkat 2",
-                "reference_label": "Rujukan: Panduan VisitJeju Pelawat Muslim",
+                "reference_label": "Rujukan: VisitJeju · HalalNavi (Jeju-do)",
                 "pitch": "Masakan tradisi Yaman & Arab seperti hummus, falafel dan stew ayam dengan ruang solat di tingkat 2.",
             },
         },
@@ -2339,31 +2727,31 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
         "area": "제주시청 · 연동 인근",
         "tier": "muslim_friendly",
         "prayer_room": False,
-        "reference_url": "https://www.visitjeju.net",
+        "reference_url": "https://www.halal-navi.com/explore?venue_type=restaurant&country=KR",
         "localized": {
             "ko": {
                 "tag": "무슬림 친화 · 인도·중동",
-                "reference_label": "출처: VisitJeju 무슬림 친화 식당 안내",
+                "reference_label": "출처: VisitJeju · HalalNavi(제주 49곳) 교차 안내",
                 "pitch": "제주시에서 오랜 기간 무슬림 여행객에게 사랑받는 북인도·중동 요리 전문점. 버터 치킨·탄두리·비리야니가 인기입니다.",
             },
             "en": {
                 "tag": "Muslim-Friendly · Indian & ME",
-                "reference_label": "Ref: VisitJeju Muslim Visitors Guide",
+                "reference_label": "Ref: VisitJeju · HalalNavi (Jeju-do 49 listings)",
                 "pitch": "Long-standing Jeju City favorite for butter chicken, tandoori, biryani, and fresh garlic naan.",
             },
             "ar": {
                 "tag": "صديق للمسلمين · هندي وشرق أوسطي",
-                "reference_label": "المرجع: دليل VisitJeju للزوار المسلمين",
+                "reference_label": "المرجع: VisitJeju · HalalNavi (جيجو)",
                 "pitch": "مطعم شهير في مدينة جيجو يقدّم الكاري الهندي ودجاج التندوري والبرياني وخبز النان الطازج.",
             },
             "id": {
                 "tag": "Ramah Muslim · India & Timur Tengah",
-                "reference_label": "Ref: Panduan VisitJeju untuk Wisatawan Muslim",
+                "reference_label": "Ref: VisitJeju · HalalNavi (Jeju-do)",
                 "pitch": "Restoran favorit di Kota Jeju dengan menu butter chicken, tandoori, biryani, dan naan hangat.",
             },
             "ms": {
                 "tag": "Mesra Muslim · India & Timur Tengah",
-                "reference_label": "Rujukan: Panduan VisitJeju Pelawat Muslim",
+                "reference_label": "Rujukan: VisitJeju · HalalNavi (Jeju-do)",
                 "pitch": "Restoran popular di Bandar Jeju dengan butter chicken, tandoori, biryani dan naan segar.",
             },
         },
@@ -2440,35 +2828,35 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
         "vendor_id": "uribong",
         "board_id": None,
         "shop_name": "우리봉식당",
-        "area": "제주시",
+        "area": "서귀포시 성산읍 일출로 273",
         "tier": "muslim_friendly",
         "prayer_room": False,
-        "reference_url": "https://korean.visitkorea.or.kr",
+        "reference_url": "https://www.wherehalal.com/outlets/ulibong",
         "localized": {
             "ko": {
-                "tag": "무슬림 친화 · 한식",
-                "reference_label": "출처: 한국관광공사(KTO) 무슬림 친화 식당 안내",
-                "pitch": "한국관광공사 무슬림 친화 식당으로 소개된 한식당. 제주에서 한식을 비교적 안심하고 즐기고 싶을 때 추천합니다.",
+                "tag": "무슬림 친화 · 한식·해산물",
+                "reference_label": "출처: KTO · WhereHalal · HalalNavi 교차 확인",
+                "pitch": "한국관광공사 및 WhereHalal에 등재된 성산 인근 한식·해산물 식당. 고등어구이·전복죽·성게미역국을 즐길 수 있습니다.",
             },
             "en": {
-                "tag": "Muslim-Friendly · Korean",
-                "reference_label": "Ref: Korea Tourism Organization (KTO) Muslim-Friendly List",
-                "pitch": "Korean dining venue listed in KTO's Muslim-friendly guide — a welcoming stop to taste local Korean dishes.",
+                "tag": "Muslim-Friendly · Korean Seafood",
+                "reference_label": "Ref: KTO · WhereHalal · HalalNavi",
+                "pitch": "Korean seafood venue near Seongsan cross-listed on KTO & WhereHalal — grilled mackerel, abalone porridge, and sea-urchin soup.",
             },
             "ar": {
-                "tag": "صديق للمسلمين · مأكولات كورية",
-                "reference_label": "المرجع: قائمة هيئة السياحة الكورية (KTO)",
-                "pitch": "مطعم كوري مدرج في دليل هيئة السياحة الكورية الصديق للمسلمين لتجربة الأطباق الكورية بأمان أكبر.",
+                "tag": "صديق للمسلمين · مأكولات كورية وبحرية",
+                "reference_label": "المرجع: KTO · WhereHalal · HalalNavi",
+                "pitch": "مطعم كوري ومأكولات بحرية قرب سونغسان مدرج في KTO وWhereHalal لتجربة السمك المشوي وعصيدة أذن البحر.",
             },
             "id": {
-                "tag": "Ramah Muslim · Masakan Korea",
-                "reference_label": "Ref: Daftar Ramah Muslim KTO (Korea Tourism Org)",
-                "pitch": "Restoran Korea yang terdaftar di panduan ramah Muslim KTO untuk mencicipi hidangan lokal dengan lebih tenang.",
+                "tag": "Ramah Muslim · Masakan Korea & Seafood",
+                "reference_label": "Ref: KTO · WhereHalal · HalalNavi",
+                "pitch": "Restoran Korea & seafood dekat Seongsan yang tercatat di KTO dan WhereHalal — makarel bakar, bubur abalon, dan sup bulu babi.",
             },
             "ms": {
-                "tag": "Mesra Muslim · Masakan Korea",
-                "reference_label": "Rujukan: Senarai Mesra Muslim KTO",
-                "pitch": "Restoran masakan Korea tersenarai dalam panduan mesra Muslim KTO untuk pengalaman makanan tempatan.",
+                "tag": "Mesra Muslim · Masakan Korea & Laut",
+                "reference_label": "Rujukan: KTO · WhereHalal · HalalNavi",
+                "pitch": "Restoran Korea & makanan laut berhampiran Seongsan tersenarai di KTO dan WhereHalal — ikan bakar, bubur abalon dan sup landak laut.",
             },
         },
         "custom_dishes": (
@@ -2514,6 +2902,499 @@ CURATED_EXPLORE_VENDORS: dict[str, dict[str, Any]] = {
                     "ar": "وجبة سمك وخضار — تأكد فقط من نظافة الشواية وخلوّ المرق من اللحوم.",
                     "id": "Set ikan & sayur — cukup pastikan panggangan terpisah dan kuah tanpa kaldu daging.",
                     "ms": "Set ikan & sayur — sahkan pemanggang berasingan dan sup tanpa stok daging.",
+                },
+            },
+        ),
+    },
+    "mt_everest": {
+        "vendor_id": "mt_everest",
+        "board_id": None,
+        "shop_name": "마운트 에베레스트 (MT. Everest)",
+        "area": "제주시 중앙로7길 9 (동문시장 도보권)",
+        "hours": "",
+        "tier": "muslim_friendly",
+        "prayer_room": False,
+        "reference_url": "https://www.wherehalal.com/outlets/mt-everest-indian-halal-jeju",
+        "localized": {
+            "ko": {
+                "tag": "무슬림 친화 · 인도·채식",
+                "reference_label": "출처: WhereHalal(4.8/5 · 리뷰 591) · HalalNavi 교차 확인",
+                "pitch": "제주시 중앙로 동문시장 인근의 인도·네팔 커리 전문점. WhereHalal 평점 4.8점으로 채식·닭고기·양고기 커리 선택지가 넓습니다.",
+            },
+            "en": {
+                "tag": "Muslim-Friendly · Indian & Veg",
+                "reference_label": "Ref: WhereHalal (4.8/5 · 591 reviews) · HalalNavi",
+                "pitch": "Highly rated Indian & Nepali kitchen near Jungang-ro & Dongmun Market (4.8/5 on WhereHalal) with broad vegetarian and chicken/lamb curry options.",
+            },
+            "ar": {
+                "tag": "صديق للمسلمين · هندي ونباتي",
+                "reference_label": "المرجع: WhereHalal (4.8/5 · 591 تقييماً) · HalalNavi",
+                "pitch": "مطعم هندي ونيبالي شهير قرب سوق دونغمون بتقييم ٤.٨ على WhereHalal، يقدّم تشكيلة واسعة من الكاري النباتي والدجاج والضأن.",
+            },
+            "id": {
+                "tag": "Ramah Muslim · India & Vegetarian",
+                "reference_label": "Ref: WhereHalal (4.8/5 · 591 ulasan) · HalalNavi",
+                "pitch": "Restoran India & Nepal berperingkat 4.8 di WhereHalal dekat Pasar Dongmun dengan banyak pilihan kari ayam, domba, dan vegetarian.",
+            },
+            "ms": {
+                "tag": "Mesra Muslim · India & Vegetarian",
+                "reference_label": "Rujukan: WhereHalal (4.8/5 · 591 ulasan) · HalalNavi",
+                "pitch": "Restoran India & Nepal bertaraf 4.8 di WhereHalal berhampiran Pasar Dongmun dengan pelbagai pilihan kari ayam, kambing dan vegetarian.",
+            },
+        },
+        "custom_dishes": (
+            {
+                "id": "everest_butter_chicken",
+                "menu_name": "치킨 티카 마살라 & 난",
+                "price": "15,000원",
+                "standard_ko": "향신료 토마토 크림 소스의 인도식 닭고기 커리와 갓 구운 난",
+                "traffic_light": "green",
+                "image_url": "/assets/foods/bagdad_curry.webp",
+                "food_intro": {
+                    "ko": "탄두리 오븐에 구운 닭고기를 진한 토마토·향신료 커리 소스에 끓여 따뜻한 난과 함께 먹는 대표 메뉴입니다.",
+                    "en": "Tandoor-roasted chicken simmered in a rich spiced tomato-cream gravy served with warm flatbread.",
+                    "ar": "دجاج مشوي في التندور مطهو بصلصة طماطم وكريمة متبّلة غنية يُقدّم مع خبز النان الدافئ.",
+                    "id": "Ayam panggang tandoor dalam saus kari tomat berempah kaya rasa disajikan dengan roti naan hangat.",
+                    "ms": "Ayam panggang tandoor dalam kuah kari tomato berempah pekat dihidang bersama roti naan panas.",
+                },
+                "localized_summary": {
+                    "ko": "WhereHalal 등재 포크프리 인도 커리 · 방문 시 당일 육류 원산지만 가볍게 확인하세요.",
+                    "en": "Listed on WhereHalal (Halal Ingredients tag) — confirm daily meat sourcing on arrival.",
+                    "ar": "مدرج في WhereHalal — يُنصح بتأكيد تفاصيل مصدر اللحم اليومي عند الوصول.",
+                    "id": "Terdaftar di WhereHalal (tag bahan sesuai) — konfirmasi pasokan daging harian saat tiba.",
+                    "ms": "Tersenarai di WhereHalal — sahkan sumber daging harian semasa berkunjung.",
+                },
+            },
+            {
+                "id": "everest_palak_paneer",
+                "menu_name": "팔락 파니르 (시금치 치즈 커리)",
+                "price": "14,000원",
+                "standard_ko": "부드러운 시금치 소스에 인도식 수제 치즈를 넣은 채식 커리",
+                "traffic_light": "green",
+                "image_url": None,
+                "food_intro": {
+                    "ko": "신선한 시금치를 곱게 갈아 향신료와 함께 끓이고 담백한 파니르 치즈를 더한 고소한 채식 커리입니다.",
+                    "en": "Velvety spiced spinach curry studded with soft cubes of Indian cottage cheese (paneer).",
+                    "ar": "كاري سبانخ ناعم ومتبّل مع مكعبات جبن البانير الهندي الطري — خيار نباتي مريح.",
+                    "id": "Kari bayam lembut berempah dengan potongan keju paneer khas India yang gurih.",
+                    "ms": "Kari bayam lembut berempah bersama ketulan keju paneer India — pilihan vegetarian yang selesa.",
+                },
+                "localized_summary": {
+                    "ko": "육류·알코올 미사용 채식 커리 · 유제품(치즈·크림) 알레르기만 참고하세요.",
+                    "en": "Meat-free & alcohol-free vegetarian curry — contains dairy (paneer/cream).",
+                    "ar": "طبق نباتي خالٍ من اللحوم والكحول — يحتوي على منتجات الألبان.",
+                    "id": "Kari vegetarian bebas daging & alkohol — mengandung susu/keju.",
+                    "ms": "Kari vegetarian tanpa daging & alkohol — mengandungi tenusu.",
+                },
+            },
+        ),
+    },
+    "badajanchi": {
+        "vendor_id": "badajanchi",
+        "board_id": None,
+        "shop_name": "바다잔치 (Badajanchi)",
+        "area": "제주시 탑동로 79 (탑동 해안)",
+        "hours": "",
+        "tier": "muslim_friendly",
+        "prayer_room": False,
+        "reference_url": "https://www.wherehalal.com/outlets/badajanchi",
+        "localized": {
+            "ko": {
+                "tag": "탑동 해안 · 제주 생선요리",
+                "reference_label": "출처: WhereHalal · 제주 무슬림 친화 해산물 교차 확인",
+                "pitch": "제주시 탑동 해안가에 위치한 제주 향토 생선 전문점. 고등어구이·옥돔구이·갈치조림 등 해산물 중심으로 무슬림 여행객에게 잘 알려져 있습니다.",
+            },
+            "en": {
+                "tag": "Tapdong Coast · Jeju Fish",
+                "reference_label": "Ref: WhereHalal · Jeju Muslim-Friendly Seafood",
+                "pitch": "Coastal Korean seafood kitchen on Tapdong-ro well known among Muslim travelers for grilled mackerel, red tilefish, and braised hairtail.",
+            },
+            "ar": {
+                "tag": "ساحل تابونغ · أسماك جيجو",
+                "reference_label": "المرجع: WhereHalal · مأكولات بحرية صديقة للمسلمين",
+                "pitch": "مطعم أسماك كوري على ساحل تابونغ معروف لدى الزوار المسلمين بالماكريل المشوي وسمك الأوكدوم وسمك السيف.",
+            },
+            "id": {
+                "tag": "Pesisir Tapdong · Ikan Jeju",
+                "reference_label": "Ref: WhereHalal · Seafood Ramah Muslim Jeju",
+                "pitch": "Restoran seafood Korea di tepi laut Tapdong-ro favorit wisatawan Muslim untuk makarel bakar, ikan okdom, dan layur.",
+            },
+            "ms": {
+                "tag": "Pesisir Tapdong · Ikan Jeju",
+                "reference_label": "Rujukan: WhereHalal · Makanan Laut Mesra Muslim",
+                "pitch": "Restoran makanan laut Korea di pesisir Tapdong-ro terkenal dengan ikan kembung bakar, okdom dan ikan timah.",
+            },
+        },
+        "custom_dishes": (
+            {
+                "id": "badajanchi_galchi",
+                "menu_name": "제주 갈치조림",
+                "price": "18,000원",
+                "standard_ko": "제주 은갈치와 무를 매콤하게 졸여낸 향토 생선조림",
+                "traffic_light": "yellow",
+                "image_url": "/assets/foods/galchi_jorim.webp",
+                "food_intro": {
+                    "ko": "탑동 바다 전망과 함께 즐기는 제주 은갈치조림으로, 부드러운 갈치살과 달큰한 무가 어우러집니다.",
+                    "en": "Jeju silver hairtail braised with sweet white radish in a savory chili sauce along Tapdong's coast.",
+                    "ar": "سمك السيف الفضي الطري من جيجو مطهو مع الفجل الأبيض في صلصة متبّلة غنية على ساحل تابونغ.",
+                    "id": "Ikan layur perak Jeju dimasak bersama lobak manis dalam bumbu merah gurih di tepi laut Tapdong.",
+                    "ms": "Ikan timah perak Jeju direneh bersama lobak putih dalam sos pedas gurih di pesisir Tapdong.",
+                },
+                "localized_summary": {
+                    "ko": "해산물 대표 메뉴 · 조림 양념에 맛술(미림)이 들어가는지만 3초 카드로 확인하세요.",
+                    "en": "Signature seafood braise — use the 3-second card to confirm no cooking alcohol (mirin) in the glaze.",
+                    "ar": "طبق بحري رئيسي — تحقّق ببطاقة ٣ ثوانٍ من خلوّ الصلصة من كحول الطبخ (الميرين).",
+                    "id": "Menu seafood andalan — cek apakah saus bebas mirin dengan kartu 3 detik.",
+                    "ms": "Hidangan laut utama — sahkan sos tanpa mirin dengan kad 3 saat.",
+                },
+            },
+            {
+                "id": "badajanchi_mackerel",
+                "menu_name": "고등어구이 · 옥돔구이",
+                "price": "16,000원",
+                "standard_ko": "겉은 바삭하고 속은 촉촉한 제주 생선 소금구이",
+                "traffic_light": "green",
+                "image_url": None,
+                "food_intro": {
+                    "ko": "기름진 제주 고등어와 담백한 옥돔을 노릇하게 구워내는 깔끔한 소금구이 메뉴입니다.",
+                    "en": "Crisp salt-grilled Jeju mackerel and red tilefish highlighting clean island fish flavor.",
+                    "ar": "سمك الماكريل وأوكدوم جيجو مشويان بالملح الخفيف بقشرة مقرمشة وطعم بحري نقي.",
+                    "id": "Ikan makarel dan okdom Jeju panggang garam dengan kulit renyah dan rasa laut murni.",
+                    "ms": "Ikan kembung dan okdom Jeju bakar garam berkulit rangup dengan rasa asli laut.",
+                },
+                "localized_summary": {
+                    "ko": "돼지고기·양념 없는 생선구이 후보 · 불판 교차 여부만 가볍게 확인하세요.",
+                    "en": "Pork-free plain grilled fish — just confirm separate grill/pan use.",
+                    "ar": "سمك مشوي خالٍ من لحم الخنزير والصلصات — تأكد فقط من نظافة الشواية.",
+                    "id": "Ikan bakar tanpa babi & saus — cukup pastikan panggangan terpisah.",
+                    "ms": "Ikan bakar tanpa babi & sos — sahkan pemanggang berasingan sahaja.",
+                },
+            },
+        ),
+    },
+    "badapunggyeong": {
+        "vendor_id": "badapunggyeong",
+        "board_id": None,
+        "shop_name": "바다풍경 (Badapunggyeong)",
+        "area": "제주시 서해안로 654 (도두·용담 해안도로)",
+        "hours": "",
+        "tier": "muslim_friendly",
+        "prayer_room": False,
+        "reference_url": "https://www.wherehalal.com/outlets/badapunggyeong",
+        "localized": {
+            "ko": {
+                "tag": "서해안로 · 전복해물탕",
+                "reference_label": "출처: WhereHalal · 제주 해안 해산물 교차 확인",
+                "pitch": "공항과 애월을 잇는 서해안로 오션뷰 해산물 전문점. WhereHalal에 등재된 전복 해물전골·생선구이 맛집입니다.",
+            },
+            "en": {
+                "tag": "Coastal Road · Abalone Hot Pot",
+                "reference_label": "Ref: WhereHalal · Jeju Coastal Seafood",
+                "pitch": "Ocean-view seafood kitchen along Seohaean-ro between Jeju Airport and Aewol, listed on WhereHalal for abalone seafood hot pot.",
+            },
+            "ar": {
+                "tag": "طريق الساحل · قدر أذن البحر",
+                "reference_label": "المرجع: WhereHalal · مأكولات بحرية على الساحل",
+                "pitch": "مطعم مأكولات بحرية مطل على البحر على طريق الساحل الغربي، مدرج في WhereHalal بطبق قدر أذن البحر الساخن.",
+            },
+            "id": {
+                "tag": "Jalan Pesisir · Sup Abalon",
+                "reference_label": "Ref: WhereHalal · Seafood Pesisir Jeju",
+                "pitch": "Restoran seafood pemandangan laut di Seohaean-ro antara bandara dan Aewol, terdaftar di WhereHalal untuk sup abalon seafood.",
+            },
+            "ms": {
+                "tag": "Jalan Pesisir · Sup Abalon",
+                "reference_label": "Rujukan: WhereHalal · Makanan Laut Pesisir",
+                "pitch": "Restoran makanan laut tepi laut di Seohaean-ro yang tersenarai di WhereHalal dengan hidangan periuk panas abalon.",
+            },
+        },
+        "custom_dishes": (
+            {
+                "id": "badapunggyeong_hotpot",
+                "menu_name": "전복 해물전골",
+                "price": "20,000원",
+                "standard_ko": "활전복·조개·문어를 듬뿍 넣어 끓여내는 제주 해물탕",
+                "traffic_light": "yellow",
+                "image_url": "/assets/foods/jeonbok_mulhoe.webp",
+                "food_intro": {
+                    "ko": "제주 활전복과 각종 조개·해산물을 맑고 얼큰한 바다 육수에 푸짐하게 끓여내는 대표 전골 요리입니다.",
+                    "en": "Generous Jeju seafood hot pot loaded with fresh abalone, clams, and local catch in a coastal broth.",
+                    "ar": "قدر مأكولات بحرية غني بأذن البحر الطازج والمحار من سواحل جيجو في مرق بحري دافئ.",
+                    "id": "Hot pot seafood melimpah berisi abalon segar, kerang, dan hasil laut Jeju dalam kuah laut hangat.",
+                    "ms": "Periuk panas makanan laut dengan abalon segar, kerang dan hasil laut Jeju dalam kuah laut yang harum.",
+                },
+                "localized_summary": {
+                    "ko": "전 메뉴 해산물 기반 · 국물 맛술·소고기 다시다 미사용 여부만 3초 카드로 확인하세요.",
+                    "en": "Seafood-based hot pot — confirm no mirin or beef seasoning in the broth via 3-second card.",
+                    "ar": "قدر بحري — تحقّق ببطاقة ٣ ثوانٍ من خلوّ المرق من الميرين أو توابل اللحم.",
+                    "id": "Kuah seafood — pastikan tanpa mirin atau kaldu sapi bubuk dengan kartu 3 detik.",
+                    "ms": "Sup makanan laut — sahkan tanpa mirin atau perasa daging lembu dengan kad 3 saat.",
+                },
+            },
+        ),
+    },
+    "indian_kitchen": {
+        "vendor_id": "indian_kitchen",
+        "board_id": None,
+        "shop_name": "인디언 키친 (Indian Kitchen)",
+        "area": "제주시 애월읍 애원로 191",
+        "hours": "",
+        "tier": "muslim_friendly",
+        "prayer_room": False,
+        "reference_url": "https://www.wherehalal.com/outlets/indian-kitchen",
+        "localized": {
+            "ko": {
+                "tag": "애월 · 무슬림 운영 인도요리",
+                "reference_label": "출처: WhereHalal(4.6/5 · 리뷰 1,396) 교차 확인",
+                "pitch": "애월 대표 무슬림 운영 인도 요리 전문점(WhereHalal 평점 4.6 · 리뷰 1,396건). 탄두리 치킨·양고기 비리야니·새우 커리가 인기입니다.",
+            },
+            "en": {
+                "tag": "Aewol · Muslim-Owned Indian",
+                "reference_label": "Ref: WhereHalal (4.6/5 · 1,396 reviews)",
+                "pitch": "Popular Muslim-owned Indian restaurant in Aewol (4.6/5 across 1,396 reviews on WhereHalal) serving tandoori chicken, lamb biryani, and shrimp curry.",
+            },
+            "ar": {
+                "tag": "أيوول · مطعم هندي بإدارة مسلمة",
+                "reference_label": "المرجع: WhereHalal (4.6/5 · 1,396 تقييماً)",
+                "pitch": "مطعم هندي شهير في أيوول بإدارة مسلمة وتقييم ٤.٦ على WhereHalal، يشتهر ببرياني الضأن ودجاج التندوري وكاري الروبيان.",
+            },
+            "id": {
+                "tag": "Aewol · Restoran India Milik Muslim",
+                "reference_label": "Ref: WhereHalal (4.6/5 · 1.396 ulasan)",
+                "pitch": "Restoran India milik Muslim terpopuler di Aewol (4.6/5 dari 1.396 ulasan di WhereHalal) dengan menu tandoori, biryani domba, dan kari udang.",
+            },
+            "ms": {
+                "tag": "Aewol · Restoran India Milik Muslim",
+                "reference_label": "Rujukan: WhereHalal (4.6/5 · 1,396 ulasan)",
+                "pitch": "Restoran India milik Muslim popular di Aewol (4.6/5 daripada 1,396 ulasan di WhereHalal) menyajikan ayam tandoori, briyani kambing dan kari udang.",
+            },
+        },
+        "custom_dishes": (
+            {
+                "id": "indian_kitchen_biryani",
+                "menu_name": "양고기 비리야니 & 탄두리 치킨",
+                "price": "17,000원",
+                "standard_ko": "향신료 바스마티 라이스 양고기 비리야니와 숯불 탄두리 치킨",
+                "traffic_light": "green",
+                "image_url": "/assets/foods/bagdad_curry.webp",
+                "food_intro": {
+                    "ko": "향긋한 바스마티 쌀에 부드러운 양고기와 인도 향신료를 쪄낸 비리야니와 화덕 탄두리 치킨 대표 메뉴입니다.",
+                    "en": "Fragrant spiced basmati rice layered with tender lamb alongside smoky tandoor-roasted chicken.",
+                    "ar": "برياني لحم ضأن طري مع أرز بسمتي معطّر بالتوابل الهندية إلى جانب دجاج التندوري المشوي.",
+                    "id": "Nasi basmati biryani rempah dengan daging domba empuk bersama ayam tandoori panggang arang.",
+                    "ms": "Nasi briyani basmati berempah bersama daging kambing lembut dan ayam tandoori panggang.",
+                },
+                "localized_summary": {
+                    "ko": "WhereHalal 무슬림 운영 등재 · 방문 시 당일 식재료 수급만 가볍게 확인하세요.",
+                    "en": "Listed as Muslim-owned on WhereHalal — confirm daily ingredient details on arrival.",
+                    "ar": "مدرج كمطعم بإدارة مسلمة في WhereHalal — يُنصح بتأكيد تفاصيل المكونات عند الزيارة.",
+                    "id": "Tercatat milik Muslim di WhereHalal — tetap konfirmasi detail bahan harian saat berkunjung.",
+                    "ms": "Tersenarai sebagai milik Muslim di WhereHalal — sahkan butiran ramuan semasa berkunjung.",
+                },
+            },
+            {
+                "id": "indian_kitchen_shrimp",
+                "menu_name": "새우 마살라 커리",
+                "price": "16,000원",
+                "standard_ko": "통통한 새우를 진한 인도 향신료 소스에 끓여낸 해산물 커리",
+                "traffic_light": "green",
+                "image_url": None,
+                "food_intro": {
+                    "ko": "탱글한 새우와 토마토·양파·인도 향신료를 깊게 졸여낸 고소한 해산물 커리입니다.",
+                    "en": "Plump shrimp simmered in an aromatic spiced onion-and-tomato masala curry.",
+                    "ar": "روبيان طري مطهو في صلصة ماسالا غنية بالطماطم والبصل والتوابل الهندية العطرية.",
+                    "id": "Udang segar dimasak dalam kuah kari masala tomat dan bawang yang harum.",
+                    "ms": "Udang segar direneh dalam kuah kari masala tomato dan bawang yang beraroma.",
+                },
+                "localized_summary": {
+                    "ko": "해산물 인도 커리 · 육류·돼지고기 미사용 메뉴입니다.",
+                    "en": "Pork-free seafood curry option — pair with steamed rice or plain naan.",
+                    "ar": "كاري بحري خالٍ من لحم الخنزير — مثالي مع الأرز أو خبز النان.",
+                    "id": "Kari seafood bebas babi — cocok disantap bersama nasi atau naan.",
+                    "ms": "Kari makanan laut tanpa babi — sesuai bersama nasi atau roti naan.",
+                },
+            },
+        ),
+    },
+    "rajmahal": {
+        "vendor_id": "rajmahal",
+        "board_id": None,
+        "shop_name": "라지마할 (Rajmahal)",
+        "area": "제주시 신광로 43 (연동 신제주)",
+        "hours": "",
+        "tier": "muslim_friendly",
+        "prayer_room": False,
+        "reference_url": "https://www.wherehalal.com/outlets/rajmahal",
+        "localized": {
+            "ko": {
+                "tag": "연동 신제주 · 무슬림 운영 인도·아랍",
+                "reference_label": "출처: WhereHalal(4.0/5 · 리뷰 624) · HalalNavi 교차 확인",
+                "pitch": "제주공항 10분 거리 연동 중심가의 무슬림 운영 인도·아랍 요리 전문점. 탄두리 치킨·양고기 탄두리·치킨 커리가 대표 메뉴입니다.",
+            },
+            "en": {
+                "tag": "Yeon-dong · Muslim-Owned Indian",
+                "reference_label": "Ref: WhereHalal (4.0/5 · 624 reviews) · HalalNavi",
+                "pitch": "Muslim-owned Indian & Arab kitchen in central Yeon-dong (10 min from Jeju Airport), known for tandoori chicken, tandoori lamb, and curries.",
+            },
+            "ar": {
+                "tag": "يوندونغ · هندي وعربي بإدارة مسلمة",
+                "reference_label": "المرجع: WhereHalal (4.0/5 · 624 تقييماً) · HalalNavi",
+                "pitch": "مطعم هندي وعربي بإدارة مسلمة في قلب حي يوندونغ قرب المطار، يقدم دجاج وضأن التندوري والكاري المتبّل.",
+            },
+            "id": {
+                "tag": "Yeon-dong · India & Arab Milik Muslim",
+                "reference_label": "Ref: WhereHalal (4.0/5 · 624 ulasan) · HalalNavi",
+                "pitch": "Restoran India & Arab milik Muslim di pusat Yeon-dong (10 menit dari bandara), terkenal dengan ayam & domba tandoori serta kari.",
+            },
+            "ms": {
+                "tag": "Yeon-dong · India & Arab Milik Muslim",
+                "reference_label": "Rujukan: WhereHalal (4.0/5 · 624 ulasan) · HalalNavi",
+                "pitch": "Restoran India & Arab milik Muslim di pusat Yeon-dong (10 minit dari lapangan terbang) dengan ayam & kambing tandoori serta kari.",
+            },
+        },
+        "custom_dishes": (
+            {
+                "id": "rajmahal_tandoori",
+                "menu_name": "탄두리 치킨 & 양고기 구이",
+                "price": "18,000원",
+                "standard_ko": "요거트와 향신료에 재워 탄두르 화덕에 구운 닭고기·양고기",
+                "traffic_light": "green",
+                "image_url": "/assets/foods/asalam_kebab.webp",
+                "food_intro": {
+                    "ko": "향신료와 요거트로 숙성한 닭고기·양고기를 화덕에서 담백하게 구워낸 연동 대표 무슬림 친화 메뉴입니다.",
+                    "en": "Yogurt-and-spice marinated chicken and lamb roasted smoky in a clay tandoor oven in Yeon-dong.",
+                    "ar": "دجاج ولحم ضأن متبّل بالزبادي والبهارات ومشوي في فرن التندور الفخاري في حي يوندونغ.",
+                    "id": "Ayam dan daging domba marinasi yogurt rempah yang dipanggang harum di oven tandoor.",
+                    "ms": "Ayam dan kambing perapan yogurt berempah dibakar harum di dalam ketuhar tandoor.",
+                },
+                "localized_summary": {
+                    "ko": "WhereHalal 무슬림 운영 등재 · 공항 이동 전후 식사로 편리합니다.",
+                    "en": "Listed as Muslim-owned on WhereHalal — convenient near Jeju Airport; confirm daily sourcing on arrival.",
+                    "ar": "مدرج كمطعم بإدارة مسلمة في WhereHalal — موقع مريح قرب المطار.",
+                    "id": "Tercatat milik Muslim di WhereHalal — lokasi praktis dekat Bandara Jeju.",
+                    "ms": "Tersenarai milik Muslim di WhereHalal — lokasi mudah berhampiran Lapangan Terbang Jeju.",
+                },
+            },
+        ),
+    },
+    "yatri": {
+        "vendor_id": "yatri",
+        "board_id": None,
+        "shop_name": "야뜨리 (Yatri Indian)",
+        "area": "서귀포시 서귀동 10-1 (매일올레시장 도보권)",
+        "hours": "",
+        "tier": "muslim_friendly",
+        "prayer_room": False,
+        "reference_url": "https://www.wherehalal.com/outlets/yatri-indian-restaurant-seogwipo",
+        "localized": {
+            "ko": {
+                "tag": "서귀포 · 인도·채식 (주류 병행 주의)",
+                "reference_label": "출처: WhereHalal(3.9/5 · 리뷰 245 · 주류 판매 표기)",
+                "pitch": "서귀포 올레시장 인근의 인도·채식 커리 전문점. WhereHalal에 무슬림 친화 식재료 사용으로 등재되어 있으나 매장 내 주류를 함께 판매하므로 엄격 기준 시 참고하세요.",
+            },
+            "en": {
+                "tag": "Seogwipo · Indian (Serves Alcohol)",
+                "reference_label": "Ref: WhereHalal (3.9/5 · 245 reviews · Serves Alcohol note)",
+                "pitch": "Indian & vegetarian kitchen near Seogwipo Olle Market. Listed on WhereHalal with suitable meat sourcing, but note the venue serves alcohol.",
+            },
+            "ar": {
+                "tag": "سيوغويبو · هندي (يقدّم الكحول — تنبيه)",
+                "reference_label": "المرجع: WhereHalal (3.9/5 · تنبيه: يقدّم الكحول)",
+                "pitch": "مطعم هندي ونباتي قرب سوق سيوغويبو أولي. مدرج في WhereHalal بخيارات نباتية ومكونات مناسبة، مع تنبيه واضح بأنه يقدّم مشروبات كحولية.",
+            },
+            "id": {
+                "tag": "Seogwipo · India (Ada Alkohol — Perhatian)",
+                "reference_label": "Ref: WhereHalal (3.9/5 · 245 ulasan · Catatan Alkohol)",
+                "pitch": "Restoran India & vegetarian dekat Pasar Olle Seogwipo. Terdaftar di WhereHalal, namun perlu diperhatikan tempat ini juga menjual alkohol.",
+            },
+            "ms": {
+                "tag": "Seogwipo · India (Ada Alkohol — Amaran)",
+                "reference_label": "Rujukan: WhereHalal (3.9/5 · 245 ulasan · Nota Alkohol)",
+                "pitch": "Restoran India & vegetarian berhampiran Pasar Olle Seogwipo. Tersenarai di WhereHalal, namun premis turut menjual alkohol.",
+            },
+        },
+        "custom_dishes": (
+            {
+                "id": "yatri_veg_curry",
+                "menu_name": "베지터블 커리 & 갈릭 난",
+                "price": "14,000원",
+                "standard_ko": "제철 채소와 인도 향신료로 끓여낸 채식 커리와 난",
+                "traffic_light": "yellow",
+                "image_url": "/assets/foods/bagdad_curry.webp",
+                "food_intro": {
+                    "ko": "서귀포 시내에서 즐길 수 있는 담백한 인도식 채소 커리와 화덕 난 메뉴입니다.",
+                    "en": "Fragrant mixed-vegetable Indian curry paired with oven-baked garlic naan in central Seogwipo.",
+                    "ar": "كاري خضار هندي عطري مع خبز النان بالثوم في وسط سيوغويبو.",
+                    "id": "Kari sayuran khas India yang harum disajikan bersama roti naan bawang putih di Seogwipo.",
+                    "ms": "Kari sayur India yang harum bersama roti naan bawang putih di pusat Seogwipo.",
+                },
+                "localized_summary": {
+                    "ko": "채식 커리 · 단, WhereHalal 기준 매장 내 주류 판매 업소이므로 엄격 기준 시 방문 전 확인하세요.",
+                    "en": "Vegetarian curry — note WhereHalal flags that this restaurant serves alcohol on site.",
+                    "ar": "كاري نباتي — يُرجى الانتباه إلى أن WhereHalal ينبّه لبيع الكحول في هذا المطعم.",
+                    "id": "Kari vegetarian — perhatikan catatan WhereHalal bahwa restoran ini menyajikan alkohol.",
+                    "ms": "Kari vegetarian — ambil maklum nota WhereHalal bahawa premis ini menghidangkan alkohol.",
+                },
+            },
+        ),
+    },
+    "lamb_jeju": {
+        "vendor_id": "lamb_jeju",
+        "board_id": None,
+        "shop_name": "제주 양고기 전문점 (Lamb Restaurant)",
+        "area": "제주시 성신로1길 23",
+        "hours": "",
+        "tier": "muslim_friendly",
+        "prayer_room": False,
+        "reference_url": "https://www.wherehalal.com/outlets/lamb-restaurant-jeju",
+        "localized": {
+            "ko": {
+                "tag": "제주시 · 양고기 구이 (4.9/5)",
+                "reference_label": "출처: WhereHalal(4.9/5 · 리뷰 47) 교차 확인",
+                "pitch": "제주시 성신로 인근의 양고기 전문 구이집(WhereHalal 평점 4.9/5). 돼지고기 대신 양고기 구이를 즐기고 싶을 때 방문 전 소스와 불판 교차를 3초 카드로 확인하세요.",
+            },
+            "en": {
+                "tag": "Jeju City · Lamb Grill (4.9/5)",
+                "reference_label": "Ref: WhereHalal (4.9/5 · 47 reviews)",
+                "pitch": "Top-rated Korean lamb grill spot in Jeju City (4.9/5 on WhereHalal). Great pork-free BBQ alternative — confirm marinade & grill details on arrival.",
+            },
+            "ar": {
+                "tag": "مدينة جيجو · مشاوي لحم الضأن (4.9/5)",
+                "reference_label": "المرجع: WhereHalal (4.9/5 · 47 تقييماً)",
+                "pitch": "مطعم مشاوي لحم ضأن كوري بتقييم ٤.٩ على WhereHalal في مدينة جيجو — خيار بديل للشواء، يُنصح بتأكيد التتبيلة عند الوصول.",
+            },
+            "id": {
+                "tag": "Kota Jeju · Panggang Domba (4.9/5)",
+                "reference_label": "Ref: WhereHalal (4.9/5 · 47 ulasan)",
+                "pitch": "Restoran panggang daging domba berperingkat 4.9 di WhereHalal di Kota Jeju — konfirmasi bumbu marinasi & panggangan saat tiba.",
+            },
+            "ms": {
+                "tag": "Bandar Jeju · Kambing Bakar (4.9/5)",
+                "reference_label": "Rujukan: WhereHalal (4.9/5 · 47 ulasan)",
+                "pitch": "Restoran kambing bakar bertaraf 4.9 di WhereHalal di Bandar Jeju — sahkan perapan dan pemanggang semasa berkunjung.",
+            },
+        },
+        "custom_dishes": (
+            {
+                "id": "lamb_jeju_grill",
+                "menu_name": "양갈비 · 양고기 숯불구이",
+                "price": "24,000원",
+                "standard_ko": "담백하고 부드러운 양갈비·양고기 숯불구이",
+                "traffic_light": "yellow",
+                "image_url": "/assets/foods/asalam_kebab.webp",
+                "food_intro": {
+                    "ko": "잡내 없이 부드럽게 손질한 양갈비와 양고기를 숯불에 구워 먹는 제주시 양고기 전문 메뉴입니다.",
+                    "en": "Tender charcoal-grilled lamb ribs and cuts served Korean BBQ style in Jeju City.",
+                    "ar": "أضلاع وشرائح لحم ضأن طرية مشوية على الفحم على الطريقة الكورية في مدينة جيجو.",
+                    "id": "Iga dan potongan daging domba empuk panggang arang ala BBQ Korea di Kota Jeju.",
+                    "ms": "Rusuk dan hirisan daging kambing lembut panggang arang gaya BBQ Korea di Bandar Jeju.",
+                },
+                "localized_summary": {
+                    "ko": "WhereHalal 등재 양고기 구이 · 당일 도축 인증서 유무와 찍어 먹는 소스의 맛술 여부를 3초 카드로 확인하세요.",
+                    "en": "Listed on WhereHalal (Halal Ingredients tag) — verify meat certificate & dipping sauce (mirin) with the 3-second card.",
+                    "ar": "مدرج في WhereHalal — تحقّق ببطاقة ٣ ثوانٍ من مصدر لحم الضأن وخلوّ صلصة التغميس من الميرين.",
+                    "id": "Terdaftar di WhereHalal — cek sertifikat daging domba & saus cocol bebas mirin dengan kartu 3 detik.",
+                    "ms": "Tersenarai di WhereHalal — sahkan sumber kambing & sos pencicah bebas mirin dengan kad 3 saat.",
                 },
             },
         ),

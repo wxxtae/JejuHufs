@@ -25,8 +25,7 @@
 - 제주어 전용 STT HF (`v2` 반영): `https://huggingface.co/wxxtae/jejuhufs-whisper-small-lora-v2`
 
 ## 추후 해야 할 것 (우선순위 순)
-- 2027-01-01 완료: 동문시장·서귀포 매일올레시장 Aside 실사 반영(실점포 9곳·땅콩만두 `red`), 첫 화면 액션 허브, 지옥 QA(XSS·모달 잔류·`"빼고는 못"` `red` 차단), 성능(SW v2·gzip -79.7%), 브라우저 ONNX 재방문 자동 로드 반영.
-- 2027-01-02 완료: '둘러보기' 3단계 정보 구조 개편 + PAG 편파 분리 QA(Steelman/Red-Team) 결함 수정(Eat 답변 가로채기, `sunok`/`olle_galchi` 질문 버튼 누락, 로딩/오류/레이스 가드, `vendor.pitch` 원문 유지, RTL `<bdi>`·아이콘 미러링, `isSafeHttpUrl`), `verify.sh` 32/32·E2E·시각 검수 통과.
-- 2027-01-02 완료: 첫 진입 브랜드 스플래시(하르방 로고+`RAFIQ`, 초기 API 3종 병렬 프리로드) + 음성/텍스트/스캔 단계별 AI 분석 로딩창(`#aiLoadingOverlay`, 5언어권·RTL) + `/api/metrics` 기반 서버 우선/온디바이스 자동 라우팅 구현 및 시각·E2E 검수 통과.
-- 2027-01-02 완료: 둘러보기 4개 장소(동문·올레·해녀·만장굴)에 공식 사이트 기반 정제 역사·이야기(`heritage` 3항목+출처) 및 전 장소 공식 방문 정보(`details`) 반영, `verify.sh` 33/33·시각 검수 통과.
-- 참고: HF Docker Space(`cpu-basic`)는 `402 Payment Required`(PRO 필요)로 `$0` 규칙상 미배포 — 무료 브라우저 ONNX(`wxxtae/jejuhufs-qwen3-0.6b-onnx`) + OpenGateway 조합으로 라이브 운영.
+- 2027-01-01~02 완료: 시장 실사·지옥 QA·스플래시/AI 로딩창·서버 우선 자동 라우팅·아랍어 폰트/자간 수정(`661336d` 배포 완료).
+- 2027-01-02 완료: 맥북 4B MLX 서버(`v2.1-food` + 단일 스레드 `ThreadPoolExecutor` 수정 + `caffeinate` + `cloudflared`) 라이브 기동(`1.87~2.20s` cold / `0ms` 캐시), HalalNavi+WhereHalal 3계층 교차 검증 반영, 둘러보기 6개 문화 장소(`aewol_coast`·`yongduam_sinjeju` 추가) 및 실점포 23곳(신규 7곳) DB·앱 통합 및 `verify.sh` 33/33·시각 검수 통과.
+- 다음: 사용자 재확인 후 `git push origin main` + Vercel `JEJU_MODEL_API_URL` 연결 + `vercel --prod --yes` 배포 및 실서버 E2E 검증.
+- 참고: HF Docker Space(`cpu-basic`)는 유료(`402`)로 미배포 — 맥북 MLX 4B 서버(시연·테스트용) + 무료 브라우저 ONNX(`0.6B`) 자동 폴백 구조로 `$0` 운영.
